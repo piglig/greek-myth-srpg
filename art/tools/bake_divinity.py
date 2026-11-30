@@ -3,10 +3,16 @@
 Six traced material masks (160 x 128) are also the guides for the existing motion strips.
 Pick the closest facing and transport its labels to each painted in-between with optical flow.
 """
+import argparse
 from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image, ImageOps
+
+import fire_materials as fire
+from bake_motion import SPEAR_GUIDES, between, prepare
+from bake_player_falls import bake as bake_fall, shield_layer
+from bake_raider_throw import bake as bake_throw
 
 ROOT = Path(__file__).resolve().parents[2]
 ART = ROOT / "art/originals"
@@ -73,7 +79,10 @@ def paint(pic, mask, tier, scale=1):
     blue=[(15,19,32),(22,39,59),(35,72,109),(54,112,158),(112,171,204),(186,219,231)]
     gold=[(37,28,27),(89,61,35),(155,107,49),(218,167,84),(252,221,152),(255,242,203)]
     if tier==1:
-        glaze(hem,[(21,35,49),(37,79,108),(58,124,167),(104,180,217),(168,218,238),(218,242,250)])
+        # These are the visible woven band and blade, traced separately from the
+        # cloak, shaft and facial features used by the higher stages.
+        glaze(cloth,[(15,57,91),(18,102,150),(33,150,203),(72,188,225),(146,218,240),(184,235,247)])
+        glaze(metal,[(47,90,112),(78,139,163),(135,195,216),(193,234,244),(232,251,255),(249,255,255)])
     else:
         if tier==3:
             glaze(inside,[(21,23,34),(59,56,65),(112,112,127),(184,183,191),(236,235,231),(251,249,240)])
@@ -94,7 +103,8 @@ def paint(pic, mask, tier, scale=1):
             # line of gold, as the gilding on a cult image, leaving the wrist cord warm and the spear its lightning.
             gilt=edge & (mask!=4) & ~metal
             rgb[gilt]=rgb[gilt]*.25+np.array([240,196,104])*.75
-    rgb[(mask==5)&inside]=[143,206,235] if tier<3 else [252,247,221]
+    if tier != 1:
+        rgb[(mask==5)&inside]=[143,206,235] if tier<3 else [252,247,221]
     data[:,:,:3]=np.clip(rgb,0,255).astype(np.uint8)
     return Image.fromarray(data)
 
@@ -104,10 +114,147 @@ def gray(pic):
     return (cv2.cvtColor(a[:,:,:3],cv2.COLOR_RGB2GRAY)* (a[:,:,3]>.5)).astype(np.uint8)
 
 
-def main():
+class MaterialBank:
+    """Match a drawing to a registered key, then move its labels onto the drawing."""
+
+    def __init__(self, refs):
+        self.refs = refs
+        self.samples = np.asarray([cv2.resize(g, (40,32), interpolation=cv2.INTER_AREA)
+                                   for g, _ in refs], np.float32)
+        self.flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
+        self.y, self.x = np.mgrid[:128,:160].astype(np.float32)
+
+    def match(self, g):
+        small = cv2.resize(g, (40,32), interpolation=cv2.INTER_AREA)
+        ref, mask = self.refs[np.argmin(((self.samples-small)**2).mean(axis=(1,2)))]
+        delta = self.flow.calc(g, ref, None)
+        return cv2.remap(mask, self.x+delta[:,:,0], self.y+delta[:,:,1], cv2.INTER_NEAREST)
+
+
+class FirePaint:
+    def __init__(self, original, base):
+        actors = [[], []]
+        directions = []
+        braced = []
+        self.heads = []
+        for key in fire.KEYS:
+            name, col, row = key
+            with Image.open(PIXEL / "hero" / (name + ".png")) as atlas:
+                box = (160*col, 128*row, 160*(col+1), 128*(row+1))
+                g = gray(atlas.crop(box).convert("RGBA"))
+            mask = fire.labels(key)
+            directions.extend([(g, mask), (cv2.flip(g,1), cv2.flip(mask,1))])
+            if name == "actors":
+                actors[row].append((g, mask))
+            if key in (("turns",0,1),("guard",23,1),("block",14,1)):
+                braced.append((g,mask))
+        self.directions = MaterialBank(directions)
+        self.braced = {}
+        for side in (1,2,6,7):
+            refs = []
+            for g,mask in braced:
+                # Match the same foreshortening and mirror as the mortal block.
+                if side in (2,6):
+                    scaled = []
+                    for plane in (g,mask):
+                        out = np.zeros_like(plane)
+                        out[:,10:151] = Image.fromarray(plane).resize((141,128),Image.Resampling.NEAREST)
+                        scaled.append(out)
+                    g,mask = scaled
+                if side in (6,7):
+                    g,mask = cv2.flip(g,1),cv2.flip(mask,1)
+                refs.append((g,mask))
+            self.braced[side] = MaterialBank(refs)
+        with Image.open(PIXEL / "hero/turns.png") as turns:
+            for row,(x,y) in enumerate(fire.TURN_HEADS):
+                self.heads.append(gray(turns.crop((x-6,128*row+y-7,x+7,128*row+y+7))))
+        self.actors = {}
+        self.motion = {}
+        bodies, shields = [], []
+        for side in (0,1):
+            bank = MaterialBank(actors[side])
+            poses = []
+            for col in range(base.width//160):
+                key = ("actors",col,side)
+                box = (160*col,128*side,160*(col+1),128*(side+1))
+                g = gray(base.crop(box))
+                mask = fire.labels(key) if key in fire.KEYS else bank.match(g)
+                fire.keep_head(mask,fire.HEADS[side][col])
+                raw = original.crop(tuple(v*2 for v in box))
+                # Preserve the alpha used by the mortal body before the separate
+                # shield is composited. It determines limb contacts in the fall.
+                alpha = np.asarray(raw)[:,:,3] >= 76
+                coverage = alpha.reshape(128,2,160,2).sum((1,3)) >= 2
+                body = np.zeros((128,160,4),np.uint8)
+                body[:,:,0] = mask
+                body[:,:,3] = coverage.astype(np.uint8)*255
+                plate = Image.fromarray(body)
+                shield = shield_layer(plate, -1 if side else 1)
+                if col == 0:
+                    bodies.append(plate)
+                    blank = Image.new("RGBA",shield.size)
+                    blank.putalpha(shield.getchannel("A"))
+                    shields.append(blank)
+                # Warp only material IDs using the same correspondence as the
+                # unshielded mortal painting. Its shaded head supplies the flow.
+                rgba, grayscale = prepare(raw)
+                stencil = cv2.resize(mask,(320,256),interpolation=cv2.INTER_NEAREST)
+                rgba[:,:,0] = (stencil==1)*rgba[:,:,3]
+                rgba[:,:,1] = (stencil==2)*rgba[:,:,3]
+                rgba[:,:,2] = 0
+                poses.append((rgba,grayscale))
+                if side == 0:
+                    mask[np.asarray(shield)[:,:,3]>0] = 0
+                self.actors[col,side] = mask
+            self.build_motion(poses,side)
+        self.fall = np.asarray(bake_fall(bodies,shields))[:,:,0]
+
+    def build_motion(self, poses, side):
+        landmarks = SPEAR_GUIDES[side]
+        for pair,(a,b) in enumerate(fire.MOTION):
+            guides = (landmarks[a],landmarks[b]) if a in landmarks and b in landmarks else None
+            for k,frame in enumerate(between(poses[a],poses[b],guides)):
+                pixels = cv2.resize(np.array(frame),(160,128),interpolation=cv2.INTER_AREA)
+                mask = np.zeros((128,160),np.uint8)
+                mask[pixels[:,:,0]>=115] = 1
+                mask[pixels[:,:,1]>=90] = 2
+                t = k/8
+                center = (1-t)*np.array(fire.HEADS[side][a])+t*np.array(fire.HEADS[side][b])
+                fire.keep_head(mask,center)
+                if side == 0:
+                    shield = shield_layer(Image.fromarray(pixels),1)
+                    mask[np.asarray(shield)[:,:,3]>0] = 0
+                idx = pair*8+k
+                self.motion[idx%16,side*7+idx//16] = mask
+
+    def mask(self, name, col, row, g):
+        if name == "actors":
+            return self.actors[col,row]
+        if name == "motion":
+            return self.motion[col,row]
+        if name == "fall":
+            return self.fall[row*128:(row+1)*128,col*160:(col+1)*160]
+        if name in ("guard","block") and row in self.braced:
+            # The shield rises independently of the shoulder. Track this clip
+            # against its own shield-up drawings to keep the bronze face clear.
+            return self.braced[row].match(g)
+        mask = self.directions.match(g)
+        # Guard and recoil translate the head within its facing. Register the
+        # mortal head locally; a shaft crossing the hair stays behind the face.
+        x,y = fire.TURN_HEADS[row]
+        if name == "turns":
+            t = col/8
+            return fire.keep_head(mask,(1-t)*np.array((x,y))+t*np.array(fire.TURN_HEADS[(row+1)%8]))
+        region = g[y-15:y+19,x-18:x+19]
+        scores = cv2.matchTemplate(region,self.heads[row],cv2.TM_CCOEFF_NORMED)
+        _,_,_,(dx,dy) = cv2.minMaxLoc(scores)
+        return fire.keep_head(mask,(x-12+dx,y-8+dy))
+
+
+def main(tiers):
     original=Image.open(ROOT/"prototype/art/original/actors/hero.png").convert("RGBA")
     base=Image.open(PIXEL/"hero/actors.png").convert("RGBA")
-    sheets=[Image.new("RGBA",(1536,1024)) for _ in range(3)]
+    sheets={tier: Image.new("RGBA",(1536,1024)) for tier in tiers}
     examples=[]
     for side in range(2):
         for col,key in enumerate(KEYS):
@@ -122,32 +269,38 @@ def main():
                 keep=(labels(i)==3).astype(np.uint8)*np.asarray(shield)[:,:,3]
                 shield.putalpha(Image.fromarray(keep))
                 src.alpha_composite(shield.resize(src.size,Image.Resampling.LANCZOS))
-            for tier,sheet in enumerate(sheets,1):
-                plate=ImageOps.mirror(paint(src,labels(i,2),tier,2))
+            for tier,sheet in sheets.items():
+                mask = fire.labels(("actors",key,side),2) if tier==1 else labels(i,2)
+                plate=ImageOps.mirror(paint(src,mask,tier,2))
                 plate=plate.resize((544,435),Image.Resampling.LANCZOS)
                 sheet.alpha_composite(plate,(col*512-16,side*512+37))
             g=gray(base.crop(tuple(v//2 for v in box)))
             for k,m in ((g,labels(i)),(np.fliplr(g),np.fliplr(labels(i)))):
                 examples.append((np.ascontiguousarray(k),np.ascontiguousarray(m)))
-    for tier,sheet in enumerate(sheets,1): sheet.save(ART/f"hero-tier{tier}.png")
-    samples=np.asarray([cv2.resize(g,(40,32),interpolation=cv2.INTER_AREA) for g,_ in examples],np.float32)
-    flow=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
-    yy,xx=np.mgrid[:128,:160].astype(np.float32)
+    for tier,sheet in sheets.items(): sheet.save(ART/f"hero-tier{tier}.png")
+    divine_bank = MaterialBank(examples) if any(tier!=1 for tier in tiers) else None
+    fire_paint = FirePaint(original,base) if 1 in tiers else None
     for source in sorted((PIXEL/"hero").glob("*.png")):
+        active = list(tiers)
+        if source.stem == "throw" and 1 in active:
+            # The grapple is rendered from keys 0, 3 and 4 of the finished actor
+            # sheet. Reuse that animation so its face and shield follow the base.
+            bake_throw(PIXEL/"hero-tier1", hero=True)
+            active.remove(1)
+        if not active:
+            continue
         src=Image.open(source).convert("RGBA")
-        results=[Image.new("RGBA",src.size) for _ in range(3)]
+        results={tier: Image.new("RGBA",src.size) for tier in active}
         for y in range(0,src.height,128):
             for x in range(0,src.width,160):
                 cell=src.crop((x,y,x+160,y+128))
                 if not cell.getchannel("A").getbbox():continue
                 g=gray(cell)
-                small=cv2.resize(g,(40,32),interpolation=cv2.INTER_AREA)
-                nearest=int(np.argmin(((samples-small)**2).mean(axis=(1,2))))
-                ref,mask=examples[nearest]
-                delta=flow.calc(g,ref,None)
-                transported=cv2.remap(mask,xx+delta[:,:,0],yy+delta[:,:,1],cv2.INTER_NEAREST)
-                for tier,sheet in enumerate(results,1): sheet.paste(paint(cell,transported,tier),(x,y))
-        for tier,sheet in enumerate(results,1):
+                shared = divine_bank.match(g) if any(t!=1 for t in active) else None
+                for tier,sheet in results.items():
+                    mask = fire_paint.mask(source.stem,x//160,y//128,g) if tier==1 else shared
+                    sheet.paste(paint(cell,mask,tier),(x,y))
+        for tier,sheet in results.items():
             folder=PIXEL/f"hero-tier{tier}"
             folder.mkdir(exist_ok=True)
             sheet.save(folder/source.name,compress_level=4)
@@ -155,4 +308,7 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tier", type=int, choices=(1, 2, 3), help="bake one divine stage")
+    tier = parser.parse_args().tier
+    main([tier] if tier else (1, 2, 3))

@@ -1,7 +1,7 @@
 """Pose painted limbs around fixed feet and keep the shield rim or bow rigid."""
 import cv2
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 from bake_falls import rotate, samples, eased_distance
 
 # Frame, pelvis displacement, chest rotation, and displacement of each ankle.
@@ -53,6 +53,22 @@ def bow_mask(cell,rear):
     mask=np.zeros((128,160),np.uint8)
     cv2.polylines(mask,[np.int32(line)],False,255,3)
     return (mask!=0)&(np.array(cell)[:,:,3]>0)
+
+def shield_layer(pic,side,raised=0):
+    a=np.asarray(pic)[:,:,3]
+    ys,xs=np.where(a[52:64,48:112]>180)
+    if len(xs)==0:return Image.new("RGBA",pic.size)
+    cx=int(np.median(xs)+48+side*(8+raised*9))
+    cy=73-raised*9
+    r=8+raised*2
+    lay=Image.new("RGBA",pic.size)
+    pen=ImageDraw.Draw(lay)
+    pen.ellipse((cx-r,cy-14,cx+r,cy+14),fill="#cb9b67",outline="#32282b")
+    pen.ellipse((cx-r+2,cy-12,cx+r-2,cy+12), fill="#894732",outline="#68483a")
+    pen.arc((cx-r+2,cy-12,cx+r-2,cy+12),185,280,fill="#e8bc7b")
+    pen.ellipse((cx-2,cy-3,cx+2,cy+2),fill="#cb9b67",outline="#68483a")
+    return lay
+
 
 def bake(plates,shields):
     hero=shields is not None

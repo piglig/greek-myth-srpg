@@ -5,6 +5,7 @@ import math
 import sys
 import cv2
 import numpy as np
+from bake_player_falls import shield_layer
 from PIL import Image, ImageDraw, ImageOps
 
 sys.path.insert(0,str(Path(sys.argv[1])/"shared"))
@@ -55,21 +56,6 @@ def cell(sheet,index,columns,w,h):
     x=index%columns*w
     y=index//columns*h
     return sheet.crop((x,y,x+w,y+h))
-
-def shield_layer(pic,side,raised=0):
-    a=np.asarray(pic)[:,:,3]
-    ys,xs=np.where(a[52:64,48:112]>180)
-    if len(xs)==0:return Image.new("RGBA",pic.size)
-    cx=int(np.median(xs)+48+side*(8+raised*9))
-    cy=73-raised*9
-    r=8+raised*2
-    lay=Image.new("RGBA",pic.size)
-    pen=ImageDraw.Draw(lay)
-    pen.ellipse((cx-r,cy-14,cx+r,cy+14),fill="#cb9b67",outline="#32282b")
-    pen.ellipse((cx-r+2,cy-12,cx+r-2,cy+12), fill="#894732",outline="#68483a")
-    pen.arc((cx-r+2,cy-12,cx+r-2,cy+12),185,280,fill="#e8bc7b")
-    pen.ellipse((cx-2,cy-3,cx+2,cy+2),fill="#cb9b67",outline="#68483a")
-    return lay
 
 def disk(pic,side,raised=0,back=False):
     lay=shield_layer(pic,side,raised)

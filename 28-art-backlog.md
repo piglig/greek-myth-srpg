@@ -866,6 +866,8 @@ ImageGen 参考图依次为 `portraits/hero.png`、`figures.png`、`pholoe-centa
 
 返工：「受火」上一版只有一条细蓝边，战场上看不出来，所以蓝边加宽、矛尖带蓝光。淡蓝的眼睛只留在半身像里（半身像已通过，不用重出），战场原画不要动脸。
 
+2026-11-30 已重交[受火六格原画](art/originals/hero-tier1.png)和[战场动作图集](prototype/art/pixel/hero-tier1/)，待美术复审。赭色披风下摆织入约四分之一幅宽的亮蓝带，矛尖呈淡蓝白色。用 Godot 战场相机、地形和角色着色器将凡人与受火并排，查看默认镜头的待机、背面行进和突刺，以及远镜头的待机。九张图集共 1,342 帧，均与凡人帧的透明轮廓一致，面部中心区域逐帧比对未见变色。[战场原尺寸对照图](art/originals/hero-pixel-study/hero-tier1-comparison.png)
+
 「僭神」的战场小人已加一圈金色描边（2026-11-25），免得大理石肤色在战场上像石像。描边由 `art/tools/bake_divinity.py` 生成，矛上的闪电和手腕红绳不描。
 
 ---

@@ -26,9 +26,10 @@ def render_pose(plates, guides, a, b, dest, t):
     rgba[:,:,3]=np.where(rgba[:,:,3]>=128,255,0)
     return Image.fromarray(rgba)
 
-def bake(folder):
+def bake(folder, *, hero=None):
     source=Image.open(folder/'actors.png').convert('RGBA')
-    hero=folder.name=='hero'
+    if hero is None:
+        hero=folder.name=='hero'
     fall=None if hero else Image.open(folder/'fall.png').convert('RGBA')
     sheet=Image.new('RGBA',(1280,1792))
     for rear in (0,1):
