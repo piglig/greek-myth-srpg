@@ -47,6 +47,9 @@ var walking := false:
 var _attacking := false
 var _direction := 0
 var held_pose := -1
+## The sheet shown is drawn facing the other way from the usual one: front row to the right,
+## back row to the left (a hired hero's arrival, support.png).
+var mirrored_sheet := false
 
 var unit_id := ""
 var size := 1
@@ -395,7 +398,7 @@ func _process(delta: float) -> void:
 	if not _has_pivot:
 		_shown_side = _turn_from if _turn_time < .065 else _turn_to
 	_sprite.scale.x = 1. - .17*sin(PI*_turn_time/.13)
-	_sprite.flip_h = bool(_shown_side.x)
+	_sprite.flip_h = bool(_shown_side.x) != mirrored_sheet
 	_sprite.frame_coords = Vector2i(pose,_shown_side.y)
 	var tile := Vector2(-1,-1)
 	if frame >= 0:

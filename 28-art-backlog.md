@@ -21,7 +21,7 @@
 
 第一批交付已审核，大部分通过。下面几项退回重做，对应条目已改回未完成，提示词已更新。
 
-> 所有待返工的条目都在原位置标了 **【返工】**，在本文搜「返工】」就能逐条找到，共 13 处：0.1 这一轮 10 处（福洛斯原画和半身像算两处，五枚图标各一处），0.1.1 这一轮 3 处。重画交付、审核通过后去掉标记并打勾。
+> 所有待返工的条目都在原位置标了 **【返工】**，在本文搜「返工】」就能逐条找到，重画交付、审核通过后去掉标记并打勾。2026-11-30 复审后还剩 2 处：焦土、碎阵图标（见 0.1.2）。
 
 
 | 项 | 位置 | 原因 |
@@ -34,7 +34,7 @@
 
 重做图标时守一条：一枚图标只画一个主体，不超过三个部件。
 
-2026-11-30 福洛斯已重交，待美术复审。[六格原画](art/originals/merc_lancer.png)采用深棕马身、黑尾、深色短须、藤叶冠与酒红披布。正面向右、背面向左，各有待机、小跑、持木矛前刺三姿，矛尖、尾与蹄均在格内。[半身像](art/originals/portraits/merc_lancer.png)以本次六格稿为人物参考，卡面与圆章裁图已同步。
+2026-11-30 福洛斯重交，复审通过（见 0.1.2）。[六格原画](art/originals/merc_lancer.png)采用深棕马身、黑尾、深色短须、藤叶冠与酒红披布。正面向右、背面向左，各有待机、小跑、持木矛前刺三姿，矛尖、尾与蹄均在格内。[半身像](art/originals/portraits/merc_lancer.png)以本次六格稿为人物参考，卡面与圆章裁图已同步。
 
 ## 0.1.1 第二批审核与接入（2026-11-26）
 
@@ -59,15 +59,37 @@
 - 特效七个：林火替换了原来的火焰，烧尽的格子留下焦桩；烧封、再生、毒涎、女祭司赐福、剧毒挂到了各自的事件上。
 - 神龛和三棵树：`art/tools/bake_lerna_props.py` 按战斗小人的像素密度缩小、减色，做成正对镜头的立牌（和人物一样）。2-2 对岸的神龛换成这张画；勒拿各关地图外的橄榄树换垂柳、枯树换枯树，浅水里一半黑桤木一半枯树，地图内林地格上的橄榄树换黑桤木（烧掉时一起没）。3-1 湖岸仍用原来的模型。相机转 90° 时立牌还是同一张画，树看不出问题；神龛在地图外，也可以接受。
 
-**还没接入的**：许德拉的身体（11 月 30 日已重交原画，待接入）；伊俄拉俄斯的原画和半身像（他还不是能上场的角色）。
+**还没接入的**：伊俄拉俄斯的原画和半身像（他还不是能上场的角色）。许德拉的身体 11 月 30 日重交后已接入，见 0.1.2。
 
-**2026-11-30 返工交付，待美术复审。** 三项仍保留原位置的返工标记，供复审核对。
+**2026-11-30 返工交付。** 复审结果见 0.1.2：许德拉身体、巨蟹头像通过；焦土再次退回。
 
 | 重交件 | 本次检查 |
 |---|---|
 | [许德拉身体](art/originals/hydra_body.png) | 35° 视角下只见完整盘身，颈根、切面和伤口已去除；透明边缘完整。 |
 | [焦土](art/originals/lerna-terrain/lerna-ash.png) | 在 2×2 拼铺中复核了白灰分布与横纵接缝。新版采用细碎、疏密不一的灰烬，已更新游戏读取的 WebP。 |
 | [巨蟹头像](art/originals/portraits/giant_crab.png) | 640×800 原画与 256×320 卡面底边均由蟹身填满；以 160×160 裁图复核圆章，两只眼柄和举起的钳子都可辨。 |
+
+## 0.1.2 第三批复审与接入（2026-11-30）
+
+11 月 30 日交来的返工 8 项和新素材 3 批逐张看过：原画对照规格和退回理由，图标缩到 24 像素、并和同一菜单里的图标放在一起看，地表贴成 2×2 并量了明暗起伏，特效叠在沙地上看，接入的部分在游戏里截图核对。两件退回，对应条目已改回未完成、提示词已改：
+
+| 项 | 位置 | 原因 |
+|---|---|---|
+| 焦土 | 0.3.3 | 格子没了，但改过了头：整张成了一片平的暗棕，没有灰烬、炭枝和白灰点，明暗起伏只有同组地表的一半不到（标准差 5，湿泥和林地 11–12），看着像牛皮纸，和同组的水粉笔触对不上 |
+| 碎阵图标 | 0.4 | 三道裂纹画成了浮在空中、带尖头的锯齿，和主角的雷步、雷躯是同一套闪电画法；它们在同一个招式菜单里，24 像素下碎阵会被当成又一个雷电招 |
+
+**通过的**：许德拉身体（断颈去干净了，和头颈同一画风）；巨蟹头像（画到底边，圆章里眼柄和钳子都认得出）；福洛斯六格原画和半身像（和喀戎完全分开）；伊达斯半身像（四边留白、胸口渐隐）；受火；铜羽鸟（和青铜秃鹫概念图对上了）；扫膝、指隙箭、劈盾、不信预言、青铜碎片五枚图标；五张支援动作图集和并肩、远射、劈盾、冲锋四枚召援图标；铜钹两态、敲响特效、敲铜钹和落地两枚图标。
+
+先用着、进游戏再看的：青铜碎片在 24 像素下有点像骰子；并肩中间一格的剑往前指（规格是收在身后，但盾挡得很明白）；冲锋第三格没有回头；铜钹画得更像渲染出来的道具，缩成像素立牌后看不出来。
+
+**已接入游戏的**：
+
+- 许德拉身体：`art/tools/bake_lerna_props.py` 烘成立牌（4 格宽），盖在 2-5 中央岩台的顶上，脚点放在岩台靠镜头的那条边，相机转动时跟着换边。
+- 铜羽鸟：按 `art/tools/bake_lerna.py` 重新出帧（需要 agent-sprite-forge 25203d0），替换上一版的水鸟。
+- 受火：蓝带原来只占披风的中间色调，映射出来是一整块平的亮青。`art/tools/bake_divinity.py` 把这段亮度拉开，褶子有了明暗，颜色略深，战场上仍然一眼能和凡人分开。九张图集和六格原画已重出。
+- 支援登场：召援时换上本人的 `support.png`，依次播放登场（从远离目标的一侧跑进来）、出手、离场三格。福洛斯的还没画，仍按原来的办法顶替。交来的 `support.png` 上排朝右，和其他动作表（上排朝左）方向相反，游戏里翻转显示，以后照这个方向交即可。
+- 3-1 铜钹：烘成立牌，和人物同一像素密度，敲过换成暗的那张；敲响时播放新的声波特效；指令图标换成敲铜钹；「落地」加进单位头顶的状态小标。
+- 焦土：退回期间先用这一版（至少不显格子）。游戏读取的 `ash.webp` 原来存成了无损，1.18 MB，已改成和同组一样的有损压缩（约 100 KB）。
 
 ## 0.2 第二章新增、暂借图标的六种材料（2026-11-25）
 
@@ -123,7 +145,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 Original PC tactical game sprite atlas on transparent background, precisely 2 columns and 1 row. The same severed stump of a hydra's neck in both cells, a thick scaled column cut off at knee height, seen from a high overhead 35 degree orthographic view. Left cell: the cut is raw and wet, dark red, with two small pale buds of new flesh already swelling from it. Right cell: the cut is burnt black and sealed, cracked like charcoal, with a few orange embers and a thin thread of smoke. Ancient Mediterranean gouache illustration, broad rich earthy color planes, wide empty gutter between the two. No text no dividers no backdrop or pedestal.
 ```
 
-#### [ ] **【返工】** 许德拉的身体 `hydra_body`（单张，2026-11-26 退回：颈根画成了断口）
+#### [x] 许德拉的身体 `hydra_body`（单张，2026-11-30 重交通过）
 
 放在地图中央，占 3×3 格，五个头围着它。它不动，不需要动作帧。
 
@@ -140,7 +162,7 @@ The coiled body of the Lernaean hydra with no heads, a great knot of thick scale
 | 完成 | 谁 | 文件名 | 接在共用后半段前面 |
 |---|---|---|---|
 | [x] | 沼蛇 | `portraits/marsh_snake.png` | `A large marsh water snake, thick mottled olive body, head raised and turned three-quarters, mouth slightly open showing one fang, a coil of its body behind the head.` |
-| [ ] | **【返工】** 巨蟹（2026-11-26 退回：太小、底下空了三成） | `portraits/giant_crab.png` | `A giant marsh crab seen close up, dark green shell crusted with mud, seen from the front three-quarters, two small stalked eyes, one oversized claw raised beside its face, the shell large in the picture and cut off by the bottom edge like a bust.` |
+| [x] | 巨蟹（2026-11-30 重交通过） | `portraits/giant_crab.png` | `A giant marsh crab seen close up, dark green shell crusted with mud, seen from the front three-quarters, two small stalked eyes, one oversized claw raised beside its face, the shell large in the picture and cut off by the bottom edge like a bust.` |
 | [x] | 许德拉之首 | `portraits/hydra_head.png` | `One head of the Lernaean hydra, heavy wedge-shaped serpent head with yellow eyes, pale olive and bone-coloured scales, a crest of spikes, jaws slightly parted, the thick neck filling the bottom of the picture.` |
 
 共用后半段把 `Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression.` 换成 `Head and upper body only, three-quarter view.`，其余不变。
@@ -199,7 +221,9 @@ A small ruined Greek shrine on a low stone platform of two worn steps: four slim
 | [x] | 水边和水底的湿泥 | `lerna-mud.png` | `Dark wet marsh mud, glossy in patches, with small stones, rotting leaves and a few water-filled hollows.` |
 | [x] | 陡坎的断面 | `lerna-bank.png` | `A cut earth bank seen face on: horizontal layers of brown clay, grey silt and a band of pebbles, with thin roots hanging out of it.` |
 | [x] | 林地的地面 | `lerna-litter.png` | `Damp forest floor under trees: dark green moss, brown fallen leaves, twigs and a few fern fronds lying flat.` |
-| [ ] | **【返工】** 烧过的焦土（2026-11-26 退回：白灰排成格子） | `lerna-ash.png` | `Burnt ground after a brush fire: black ash and grey cinders, charred twigs, pale flecks of white ash of different sizes scattered unevenly, some areas with none, no repeating pattern and no rows.` |
+| [ ] | **【返工】** 烧过的焦土（2026-11-26 退回：白灰排成格子；2026-11-30 再退：成了一片平的暗棕） | `lerna-ash.png` | `Burnt ground after a brush fire, painted with the same visible gouache brushwork as the other marsh grounds: black ash and grey cinders in uneven patches, scattered charred twigs, pale flecks of white ash of different sizes, dense in some places and absent in others, with clear light and dark variation across the ground. No repeating pattern, no rows, not a flat even colour.` |
+
+焦土第三次出图时把 `lerna-mud.png` 当参考图一起给，笔触和明暗起伏要和它一样。
 
 注意第三张"断面"不是从正上方看的，把共用后半段里的 `seen from directly above` 换成 `seen face on`。
 
@@ -248,8 +272,8 @@ A small ruined Greek shrine on a low stone platform of two worn steps: four slim
 - 文件放在各自的形象目录下，叫 `support.png`，例如 `prototype/art/pixel/merc_sword/support.png`。
 - **把这个人现有的原画当参考图一起给**（下面每条都写了是哪一张），衣服、配色、武器要和原画是同一个人。
 - 现有的待机、行走、攻击、倒地几张图不用重做。它们以后只在营地和招募页里用得上。
-- 召援事件当前仍播放常规攻击动作。五张专属动作图集已交付，待接入播放。
-- 福洛斯的返工原画已于 11 月 30 日重交（见 0.1）；「驮行」等新原画复审定稿后再出。
+- 五张已交的登场三连 11 月 30 日接入了召援事件（见 0.1.2）。交来的图上排朝右即可，游戏里会翻转。
+- 福洛斯的新原画 11 月 30 日复审通过，「驮行」和它的图标现在可以出，参考图用 `art/originals/merc_lancer.png`。
 
 #### [x] 伊菲克勒斯「并肩」 `merc_sword/support.png`
 
@@ -299,7 +323,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same centaur chieftain, glossy black horse body, muscular bearded human torso, wild dark hair, a gold sash across the chest, long bronze-tipped spear, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns rearing up on the hind legs with the spear raised before the charge, at full gallop with all four hooves off the ground and the spear couched level and pointing straight ahead, at full gallop looking back over the shoulder with the spear still level. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
-#### [ ] 六枚召援图标（已交 5/6）
+#### [ ] 六枚召援图标（通过 4/6：碎阵退回，驮行未出）
 
 按 2.1 的图标模板出。战斗里主角的招式菜单上用。
 
@@ -309,7 +333,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 | [x] | 远射（法勒洛斯） | `sup_phalerus` | `a single arrow in a high arc over a distant hill line` |
 | [x] | 劈盾（安开俄斯） | `sup_ancaeus` | `a double-headed axe splitting a round shield in two` |
 | [ ] | 驮行（福洛斯） | `sup_pholus` | `a centaur in profile with a small rider on his back` |
-| [x] | 碎阵（伊达斯） | `sup_idas` | `an axe head struck into cracked ground with three cracks spreading` |
+| [ ] | **【返工】** 碎阵（伊达斯）（2026-11-30 退回：裂纹画成了闪电） | `sup_idas` | `an axe head driven into a flat ground line, three jagged cracks running outward along the ground from where it struck, the cracks lying on the ground and not floating in the air, no arrow tips on the cracks, nothing that looks like lightning` |
 | [x] | 冲锋（欧律提翁） | `sup_eurytion` | `a level spear with three speed lines behind it` |
 
 2026-11-30 已交付伊菲克勒斯、法勒洛斯、安开俄斯、伊达斯、欧律提翁的支援原画和召援图标。五张原画位于 `art/originals/<形象标识>-support.png`，各为 1536×1024。各形象目录中的 `support.png` 为 3×2 透明像素图集，单帧 160×128，上排朝右、下排背面朝左。已对照原画核对 30 个姿势的动作、兵器和格边。五枚图标按技能标识导出 256×256 透明 PNG 及游戏 SVG，并用 Godot 招式菜单的绘制函数逐枚检查 24×24 剪影。[原画、六格动作与图标对照](art/originals/support-study/poses-and-icons.png)
@@ -318,7 +342,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 
 ## 0.5 第三章 3-1 湖岸缺的美术（2026-11-25）
 
-3-1 已经能打。鸟用的是上一版的图（返工见 0.1），湖岸用的是现成的布景。下列三项原稿已于 2026-11-30 交付，待接入 3-1。
+3-1 已经能打。鸟用的是上一版的图（返工见 0.1），湖岸用的是现成的布景。下列三项 2026-11-30 交付，已接入 3-1；鸟也已换成新画的铜羽鸟（见 0.1.2）。
 
 #### [x] 铜钹 `cymbal`（单张，另加一张敲过之后的）
 
@@ -407,7 +431,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same burly Arcadian Greek axeman, a brown bearskin worn over head and shoulders with the bear's muzzle as a hood, sea green tunic, thick bare arms, double-headed bronze axe, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with a wide axe swing. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
-#### [ ] **【返工】** 福洛斯 `merc_lancer`（稀有）
+#### [x] 福洛斯 `merc_lancer`（稀有，2026-11-30 重交通过）
 
 福洛厄山的半人马，好客的主人。四足。武器必须是长矛。
 
@@ -490,10 +514,10 @@ The Greek hero Heracles as a weary man in his forties, massive bare shoulders, h
 | [x] | 行商阿齐尔 | `npc_trader` |
 | [x] | 教习达蒙 | `npc_drill` |
 | [x] | 领路人伊俄 | `npc_guide` |
-| [ ] | **【返工】** 伊达斯 | `idas` |
+| [x] | 伊达斯（2026-11-30 重交通过） | `idas` |
 | [x] | 欧律提翁 | `eurytion` |
 | [x] | 安开俄斯 | `merc_captain` |
-| [ ] | **【返工】** 福洛斯 | `merc_lancer` |
+| [x] | 福洛斯（2026-11-30 重交通过） | `merc_lancer` |
 | [x] | 伊菲克勒斯 | `merc_sword` |
 | [x] | 法勒洛斯 | `merc_archer` |
 
@@ -502,7 +526,7 @@ The Greek hero Heracles as a weary man in his forties, massive bare shoulders, h
 - 伊达斯：和其他半身像用同一构图。在提示词末尾加 `Head and shoulders bust with clear empty margin on all four sides, the figure fading out softly at the chest, nothing touching the edge of the frame, the helmet crest fully inside the picture.`
 - 福洛斯：按 1.1 里改过的外貌重出（深色须发、藤叶冠、酒红披布）。
 
-2026-11-30 已重交[伊达斯半身像](art/originals/portraits/idas.png)，待美术复审。已与安开俄斯、欧律提翁并排放入同尺寸的 168×210 卡框检查。黑马鬃盔缨、斧刃和两肩均在画内，胸口下缘以水粉笔触渐隐，四边留透明空白。游戏卡面和圆章裁图已同步。
+2026-11-30 已重交[伊达斯半身像](art/originals/portraits/idas.png)，复审通过。已与安开俄斯、欧律提翁并排放入同尺寸的 168×210 卡框检查。黑马鬃盔缨、斧刃和两肩均在画内，胸口下缘以水粉笔触渐隐，四边留透明空白。游戏卡面和圆章裁图已同步。
 
 ### 1.4 营地场景
 
@@ -533,7 +557,7 @@ The Greek hero Heracles as a weary man in his forties, massive bare shoulders, h
 
 本节 162 项均已交付，采用项目原创的希腊陶绘单色剪影，尺寸规格见 6.3。
 
-2026-11-30 已重交五枚退回图标，待美术复审。按游戏的 24×24 二值剪影检查了低踢的屈腿与弧线、射向甲片 V 形缺口的箭、两半盾之间的斧刃、侧倒双耳酒杯的三滴酒，以及单孔且缺角的弯折铜片。[游戏 SVG](prototype/art/original/icons/) 和 [256×256 透明 PNG](art/originals/icons/) 已同步。
+2026-11-30 已重交五枚退回图标，复审通过。按游戏的 24×24 二值剪影检查了低踢的屈腿与弧线、射向甲片 V 形缺口的箭、两半盾之间的斧刃、侧倒双耳酒杯的三滴酒，以及单孔且缺角的弯折铜片。[游戏 SVG](prototype/art/original/icons/) 和 [256×256 透明 PNG](art/originals/icons/) 已同步。
 
 **图标模板**（所有图标共用，把 `{主体}` 换成表里的英文）：
 
@@ -621,7 +645,7 @@ A single game icon in the manner of ancient Greek black-figure vase painting: {�
 | [x] | 方阵贯刺 | `phalanx_thrust` | `three parallel spears pointing the same way` |
 | [x] | 铁臂 | `iron_arm` | `a flexed forearm with a clenched fist` |
 | [x] | 破势之拳 | `stagger_fist` | `a fist striking a cracked breastplate` |
-| [ ] | **【返工】** 扫膝 | `heel_strike` | `one bent leg kicking low to the side, a single short curved motion line under the foot` |
+| [x] | 扫膝 | `heel_strike` | `one bent leg kicking low to the side, a single short curved motion line under the foot` |
 | [x] | 角力呼吸 | `wrestler` | `a wrestler crouched in a ready stance, arms forward` |
 | [x] | 碎阵重击 | `breaker` | `a shield shattering into three pieces` |
 | [x] | 不坏之皮 | `impervious_hide` | `a man wearing a lion's head as a hood` |
@@ -651,7 +675,7 @@ A single game icon in the manner of ancient Greek black-figure vase painting: {�
 | 完成 | 名称 | 标识 | {主体} |
 |---|---|---|---|
 | [x] | 净化箭 | `purify_arrow` | `an arrow with a sprig of herb bound to its shaft` |
-| [ ] | **【返工】** 指隙箭 | `weak_point` | `one arrow pointing into a V-shaped notch in the edge of a single armour plate` |
+| [x] | 指隙箭 | `weak_point` | `one arrow pointing into a V-shaped notch in the edge of a single armour plate` |
 | [x] | 退敌箭 | `repel_arrow` | `an arrow knocking a figure backward` |
 | [x] | 射手座之矢 | `centaur_volley` | `a centaur drawing a bow, rearing` |
 | [x] | 战地医术 | `field_medicine` | `a staff with a single serpent twined round it` |
@@ -694,11 +718,11 @@ A single game icon in the manner of ancient Greek black-figure vase painting: {�
 | [x] | 绊足箭 | `snare_arrow` | `an arrow trailing a looped cord` |
 | [x] | 破甲箭 | `bodkin_arrow` | `a narrow needle-pointed arrowhead piercing a metal plate` |
 | [x] | 稳弓 | `pha_steady` | `a bow held level on a steady extended arm` |
-| [ ] | **【返工】** 劈盾 | `shield_split` | `a round shield broken into two clean halves with a single axe blade between them` |
+| [x] | 劈盾 | `shield_split` | `a round shield broken into two clean halves with a single axe blade between them` |
 | [x] | 回旋斧 | `axe_sweep` | `a double-headed axe with a circular motion line round it` |
 | [x] | 伐木式 | `felling_blow` | `an axe sunk into a tree trunk` |
 | [x] | 熊皮 | `anc_hide` | `a bear's head worn as a hood` |
-| [ ] | **【返工】** 不信预言 | `anc_defy` | `a wide two-handled wine cup lying on its side, three large drops falling from its rim` |
+| [x] | 不信预言 | `anc_defy` | `a wide two-handled wine cup lying on its side, three large drops falling from its rim` |
 | [x] | 践踏 | `trample` | `two horse hooves coming down on a small shield` |
 | [x] | 后蹄 | `hind_kick` | `a horse's hind legs kicking backward` |
 | [x] | 陈酒 | `old_wine` | `a wineskin pouring into a shallow cup` |
@@ -765,7 +789,7 @@ A single game icon in the manner of ancient Greek black-figure vase painting: {�
 | [x] | 野猪獠牙 | `boar_tusk` | `a single curved boar tusk` |
 | [x] | 野猪皮 | `boar_hide` | `a bristly boar hide spread flat` |
 | [x] | 钱袋 | `coin_pouch` | `a small coin purse with two coins beside it` |
-| [ ] | **【返工】** 青铜碎片 | `bronze_scrap` | `one bent rectangular metal plate with a torn corner and a single rivet hole` |
+| [x] | 青铜碎片 | `bronze_scrap` | `one bent rectangular metal plate with a torn corner and a single rivet hole` |
 | [x] | 破盾 | `broken_shield` | `a round shield with a large piece broken out of it` |
 | [x] | 箭束 | `arrows` | `a bundle of five arrows tied with cord` |
 | [x] | 麻绳 | `rope` | `a coil of rope` |
@@ -860,7 +884,7 @@ ImageGen 参考图依次为 `portraits/hero.png`、`figures.png`、`pholoe-centa
 | 完成 | 阶 | 文件名 | 接在共用前半段后面 |
 |---|---|---|---|
 | [x] | 凡人 | 现有原画 | 不用改 |
-| [ ] | **【返工】** 受火 | `hero-tier1.png` | `the ochre cloak gains a broad band of bright blue along its whole hem, about a quarter of the cloak's width, and the spearhead turns pale blue-white as if faintly glowing. Do not change the face or the eyes. Everything else stays earthy and human.` |
+| [x] | 受火（2026-11-30 重交通过） | `hero-tier1.png` | `the ochre cloak gains a broad band of bright blue along its whole hem, about a quarter of the cloak's width, and the spearhead turns pale blue-white as if faintly glowing. Do not change the face or the eyes. Everything else stays earthy and human.` |
 | [x] | 半神 | `hero-tier2.png` | `the cloak becomes deep blue with a gold border, the spearhead and shield rim become polished gold, and a thin rim of pale light outlines his whole figure. His skin is still warm and human.` |
 | [x] | 僭神 | `hero-tier3.png` | `nearly everything he wears and carries becomes blue and gold, his skin loses its warmth and turns pale as marble, his eyes glow faintly white, and thin threads of lightning cling to the spear. The red cord on his wrist remains the only warm colour left on him.` |
 
@@ -868,7 +892,7 @@ ImageGen 参考图依次为 `portraits/hero.png`、`figures.png`、`pholoe-centa
 
 返工：「受火」上一版只有一条细蓝边，战场上看不出来，所以蓝边加宽、矛尖带蓝光。淡蓝的眼睛只留在半身像里（半身像已通过，不用重出），战场原画不要动脸。
 
-2026-11-30 已重交[受火六格原画](art/originals/hero-tier1.png)和[战场动作图集](prototype/art/pixel/hero-tier1/)，待美术复审。赭色披风下摆织入约四分之一幅宽的亮蓝带，矛尖呈淡蓝白色。用 Godot 战场相机、地形和角色着色器将凡人与受火并排，查看默认镜头的待机、背面行进和突刺，以及远镜头的待机。九张图集共 1,342 帧，均与凡人帧的透明轮廓一致，面部中心区域逐帧比对未见变色。[战场原尺寸对照图](art/originals/hero-pixel-study/hero-tier1-comparison.png)
+2026-11-30 已重交[受火六格原画](art/originals/hero-tier1.png)和[战场动作图集](prototype/art/pixel/hero-tier1/)，复审通过；蓝带的明暗随后在 `bake_divinity.py` 里拉开（见 0.1.2）。赭色披风下摆织入约四分之一幅宽的亮蓝带，矛尖呈淡蓝白色。用 Godot 战场相机、地形和角色着色器将凡人与受火并排，查看默认镜头的待机、背面行进和突刺，以及远镜头的待机。九张图集共 1,342 帧，均与凡人帧的透明轮廓一致，面部中心区域逐帧比对未见变色。[战场原尺寸对照图](art/originals/hero-pixel-study/hero-tier1-comparison.png)
 
 「僭神」的战场小人已加一圈金色描边（2026-11-25），免得大理石肤色在战场上像石像。描边由 `art/tools/bake_divinity.py` 生成，矛上的闪电和手腕红绳不描。
 
@@ -931,7 +955,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 | [x] | 2 | 沼蛇 | `large marsh water snake, thick mottled olive body, head raised to strike, half coiled` |
 | [x] | 2 | 巨蟹 | `giant marsh crab the size of a shield wall, dark green shell crusted with mud, one oversized claw` |
 | [x] | 2 | 赫拉的女祭司 | `priestess of Hera, stern woman in a white robe with a peacock-blue stole, tall diadem, a staff topped with a pomegranate` |
-| [ ] | 3 | **【返工】** 铜羽鸟 | `Stymphalian bird, a heavy vulture-like bird of prey as tall as a man, short thick neck with a pale ruff, hooked bronze beak, every feather a plate of polished bronze with sharp edges, bronze talons, wings half raised. Not a heron, not a crane, no long legs, no long neck` |
+| [x] | 3 | 铜羽鸟（2026-11-30 重交通过） | `Stymphalian bird, a heavy vulture-like bird of prey as tall as a man, short thick neck with a pale ruff, hooked bronze beak, every feather a plate of polished bronze with sharp edges, bronze talons, wings half raised. Not a heron, not a crane, no long legs, no long neck` |
 | [x] | 3 | 鸟群 | `tight flock of five small dark marsh birds flying as one cluster` |
 | [ ] | 3 | 沼地佣兵 | `Greek mercenary spearman in mud-stained grey cloak, wicker shield, wide-brimmed felt hat` |
 | [ ] | 4 | 克里特卫兵 | `Minoan palace guard, bare chest, tight waist belt, kilt with a blue wave pattern, tall figure-eight shield and short spear` |
@@ -951,7 +975,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 
 返工：铜羽鸟上一版照旧提示词里的「鹤一样大、长喙」画成了水鸟，和概念图 `art/direction/stymphalus-bronze-vulture.png` 对不上。重出时把这张概念图当参考图一起给。鸟群已通过。
 
-2026-11-30 已按[青铜秃鹫概念图](art/direction/stymphalus-bronze-vulture.png)重交[铜羽鸟六格原画](art/originals/stymphalian_bird.png)，待美术复审。上排正面朝右，下排背面朝左，每排依次为半张翼待机、展翼飞行、伸爪俯冲。六格均保留粗短颈、浅色颈羽与层叠铜翼，已用项目切格脚本检查翼尖和爪尖。游戏仍使用上一版铜羽鸟像素帧。[鸟群](art/originals/marsh_flock.png)沿用已通过的五鸟同格稿。
+2026-11-30 已按[青铜秃鹫概念图](art/direction/stymphalus-bronze-vulture.png)重交[铜羽鸟六格原画](art/originals/stymphalian_bird.png)，待美术复审。上排正面朝右，下排背面朝左，每排依次为半张翼待机、展翼飞行、伸爪俯冲。六格均保留粗短颈、浅色颈羽与层叠铜翼，已用项目切格脚本检查翼尖和爪尖。复审通过，游戏里的像素帧已按这一版重出。[鸟群](art/originals/marsh_flock.png)沿用已通过的五鸟同格稿。
 
 首领的体型和部位各不相同，做到那一章时单独写规格。下面是先出概念图用的提示词（单张立绘，不是六格）：
 

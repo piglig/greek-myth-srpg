@@ -238,6 +238,31 @@ func turn_to_strike(point: Vector3):
 	await plant_and_turn(heading)
 
 
+## A hired hero's own arrival (art/pixel/<look>/support.png, 28-art-backlog §0.4): three
+## poses, running in, the act itself and going, in the layout of the six-pose sheet but drawn
+## facing the other way. False when his has not been painted yet.
+func use_support_sheet() -> bool:
+	var path := "res://art/pixel/%s/support.png" % painted_look
+	if not ResourceLoader.exists(path):
+		return false
+	var sheet: Texture2D = load(path)
+	_sprite.texture = sheet
+	_sprite.hframes = 3
+	var ink := _sprite.material_override as ShaderMaterial
+	ink.set_shader_parameter("sheet",sheet)
+	ink.set_shader_parameter("source_columns",3.)
+	mirrored_sheet = true
+	support_pose(0)
+	return true
+
+
+## Cut straight to a pose of the arrival sheet: these three have no in-betweens.
+func support_pose(pose: int) -> void:
+	held_pose = pose
+	_last_pose = pose
+	_transition = -1
+
+
 func set_painted_action_frame(frame: float) -> void:
 	_sprite.material_override.set_shader_parameter("painted_action_key",roundf(frame))
 

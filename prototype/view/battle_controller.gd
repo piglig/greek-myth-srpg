@@ -257,6 +257,7 @@ func _start_battle(battle_id: String, picks: Dictionary) -> void:
 		map_view.nemea = true
 		map_view.wetland = MapView.Wetland.LERNA if battle_id in ["2-2","2-3","2-4","2-5","2-S"] else (MapView.Wetland.STYMPHALUS if battle_id.begins_with("3-") else MapView.Wetland.NONE)
 		map_view.shrine = battle_id=="2-2"
+		map_view.hydra_body = battle_id=="2-5"
 		map_view.scale = Vector3(MapView.CHAPTER_CELL_PITCH,1.,MapView.CHAPTER_CELL_PITCH)
 		highlights.scale = map_view.scale
 		cam_rig.painted = true
@@ -1098,7 +1099,7 @@ func _play(events: Array, from_round := -1) -> void:
 				var spot := Vector2i(int(e.to[0]),int(e.to[1]))
 				Soundscape.cue("hit")
 				_popup(e.unit,"铜钹",Color("#e8b95a"))
-				BattleFX.spawn(_units_root,ROAR,map_view.anchor_world(state,spot,1)+Vector3.UP*.9,.5)
+				BattleFX.spawn(_units_root,CYMBAL_RING,_cymbal_heart(spot),.5)
 				_sync_cymbals()
 				await get_tree().create_timer(.35).timeout
 			"support":
@@ -1640,8 +1641,12 @@ func _recover_cover(hero: PixelUnit, home: Vector3, contact: bool) -> void:
 	hero.release_intercept()
 
 
-## The bronze cymbals of the lake shore: a disc hung on a post at each one's cell. A stand-in
-## until the painted one is made (28-art-backlog).
+## The bronze cymbals of the lake shore, hung in a wooden frame at each one's cell: the
+## painted ones (art/originals/cymbal.png, cymbal-rest.png), baked to the battle sprites'
+## pixel density by art/tools/bake_lerna_props.py and standing up to face the camera.
+const CYMBAL := preload("res://art/pixel/props/cymbal.png")
+const CYMBAL_REST := preload("res://art/pixel/props/cymbal_rest.png")
+const CYMBAL_RING := preload("res://art/original/fx/cymbal_ring.png")
 var _cymbal_views := {}
 
 func _raise_cymbals() -> void:
@@ -1649,47 +1654,35 @@ func _raise_cymbals() -> void:
 	_cymbal_views.clear()
 	if state == null: return
 	for cymbal: Dictionary in state.cymbals:
-		var stand := Node3D.new()
-		var post := MeshInstance3D.new()
-		var shaft := CylinderMesh.new()
-		shaft.top_radius = .035
-		shaft.bottom_radius = .05
-		shaft.height = 1.0
-		post.mesh = shaft
-		post.position.y = .5
-		var wood := StandardMaterial3D.new()
-		wood.albedo_color = Color("#5a4630")
-		post.material_override = wood
-		stand.add_child(post)
-		var disc := MeshInstance3D.new()
-		var plate := CylinderMesh.new()
-		plate.top_radius = .3
-		plate.bottom_radius = .3
-		plate.height = .035
-		disc.mesh = plate
-		disc.rotation_degrees = Vector3(90,0,25)
-		disc.position.y = .92
-		var bronze := StandardMaterial3D.new()
-		bronze.albedo_color = Color("#c98a3c")
-		bronze.metallic = .7
-		bronze.roughness = .35
-		disc.material_override = bronze
-		disc.name = "disc"
-		stand.add_child(disc)
+		var stand := Sprite3D.new()
+		stand.texture = CYMBAL
+		stand.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		stand.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		stand.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+		stand.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# The same world size per pixel as the people beside it (unit_view.gd).
+		stand.pixel_size = .015*MapView.CHAPTER_CELL_PITCH
+		stand.offset.y = CYMBAL.get_height()*.5
+		stand.modulate = Color(.9,.9,.88)
 		stand.position = map_view.anchor_world(state,cymbal.pos,1)+Vector3(.28,0,-.28)
 		_units_root.add_child(stand)
 		_cymbal_views[cymbal.pos] = stand
 	_sync_cymbals()
+
+## Where the ringing starts: the middle of the hanging disc.
+func _cymbal_heart(cell: Vector2i) -> Vector3:
+	var stand: Node3D = _cymbal_views.get(cell)
+	var foot := stand.position if stand != null else map_view.anchor_world(state,cell,1)
+	return foot+Vector3.UP*CYMBAL.get_height()*.47*.015*MapView.CHAPTER_CELL_PITCH
 
 ## A cymbal that has just rung hangs dull until it can ring again; and every flying unit is
 ## told whether it is on the ground.
 func _sync_cymbals() -> void:
 	if state == null: return
 	for cymbal: Dictionary in state.cymbals:
-		var stand: Node3D = _cymbal_views.get(cymbal.pos)
+		var stand: Sprite3D = _cymbal_views.get(cymbal.pos)
 		if stand == null: continue
-		var disc := stand.get_node("disc") as MeshInstance3D
-		(disc.material_override as StandardMaterial3D).albedo_color = Color("#c98a3c") if int(cymbal.rest) == 0 else Color("#6b5a44")
+		stand.texture = CYMBAL if int(cymbal.rest) == 0 else CYMBAL_REST
 	for id in state.order:
 		var u := state.unit(id)
 		if u.has_trait("flying") and unit_views.has(id) and unit_views[id] is PixelUnit:
@@ -1697,8 +1690,8 @@ func _sync_cymbals() -> void:
 
 ## A hired hero answers the call: he steps in beside the protagonist, on the side nearest
 ## where he is needed, strikes once and is gone. He is a figure only: the rules never had
-## him on the field. Drawn from the sheets he already has until his own arrival is painted
-## (28-art-backlog §0.4).
+## him on the field. His own arrival is three painted poses (28-art-backlog §0.4): he runs in,
+## acts, and goes. Whoever's arrival is not painted yet strikes with the sheets he has.
 func _support_arrives(e: Dictionary) -> void:
 	var kind := str(e.source)
 	var record: Dictionary = Checkpoint.RECRUITS.get(kind,{})
@@ -1731,18 +1724,39 @@ func _support_arrives(e: Dictionary) -> void:
 	figure.position = map_view.anchor_world(state,stand,1)
 	var mark := map_view.anchor_world(state,aim,1)
 	figure.face_point(mark)
-	figure.scale = Vector3.ONE*.6
-	var entrance := figure.create_tween()
-	entrance.tween_property(figure,"scale",Vector3.ONE,.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	await entrance.finished
-	figure.play_attack()
-	await get_tree().create_timer(.22).timeout
-	BattleFX.spawn(_units_root,ROAR,mark+Vector3.UP*.3,.3)
-	await get_tree().create_timer(.3).timeout
-	if _demo == "support_hold": return  # for a capture: leave him standing where he struck
-	var leaving := figure.create_tween()
-	leaving.tween_property(figure,"scale",Vector3.ONE*.01,.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	await leaving.finished
+	if figure.use_support_sheet():
+		# Running in: from a little way back, on the side away from the aim.
+		var away := (figure.position-mark).slide(Vector3.UP).normalized()*.55
+		var spot := figure.position
+		figure.position = spot+away
+		figure.scale = Vector3.ONE*.6
+		var run := figure.create_tween().set_parallel()
+		run.tween_property(figure,"position",spot,.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		run.tween_property(figure,"scale",Vector3.ONE,.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		await run.finished
+		figure.support_pose(1)
+		await get_tree().create_timer(.16).timeout
+		BattleFX.spawn(_units_root,ROAR,mark+Vector3.UP*.3,.3)
+		await get_tree().create_timer(.42).timeout
+		if _demo == "support_hold": return  # for a capture: leave him standing where he struck
+		figure.support_pose(2)
+		var going := figure.create_tween().set_parallel()
+		going.tween_property(figure,"position",spot+away,.26).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		going.tween_property(figure,"scale",Vector3.ONE*.01,.14).set_delay(.12).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		await going.finished
+	else:
+		figure.scale = Vector3.ONE*.6
+		var entrance := figure.create_tween()
+		entrance.tween_property(figure,"scale",Vector3.ONE,.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		await entrance.finished
+		figure.play_attack()
+		await get_tree().create_timer(.22).timeout
+		BattleFX.spawn(_units_root,ROAR,mark+Vector3.UP*.3,.3)
+		await get_tree().create_timer(.3).timeout
+		if _demo == "support_hold": return  # for a capture: leave him standing where he struck
+		var leaving := figure.create_tween()
+		leaving.tween_property(figure,"scale",Vector3.ONE*.01,.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		await leaving.finished
 	figure.queue_free()
 	UnitState.looks.erase(ghost.id)
 
@@ -2802,7 +2816,7 @@ func _actions_for(u: UnitState) -> Array:
 			for id in state.order:
 				var bird := state.unit(id)
 				if bird.alive and bird.team == Defs.Team.ENEMY and bird.has_trait("flying") and not bird.has_status("grounded") and absi(bird.pos.x-cymbal.pos.x)+absi(bird.pos.y-cymbal.pos.y) <= 3: falls += 1
-			out.append({"group":"skill","label":"敲铜钹","art":"act_push","brief":"相邻" if why == "" else "还要歇 %d 回合" % int(cymbal.rest),
+			out.append({"group":"skill","label":"敲铜钹","art":"act_strike","brief":"相邻" if why == "" else "还要歇 %d 回合" % int(cymbal.rest),
 				"words":"敲响铜钹：3 格内还在天上的敌人落地，到这一回合结束前谁都打得到。现在会落下 %d 只。敲过后铜钹要歇 2 回合。" % falls,
 				"kind":"do","action":{"type":"strike","target":cymbal.pos},"enabled":can_act and why == ""})
 	if not state.cave.is_empty():

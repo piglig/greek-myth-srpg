@@ -1,4 +1,5 @@
-"""Bake Lerna's painted shrine and three marsh trees into pixel standees.
+"""Bake the painted marsh props into pixel standees: Lerna's shrine, three marsh trees, the
+hydra's coiled body (2-5), and the lake shore's bronze cymbal, ready and resting (3-1).
 
     python art/tools/bake_lerna_props.py
 
@@ -21,6 +22,11 @@ PROPS = {
     'marsh_willow': ('marsh-willow.png', 3.2, 32),
     'marsh_alder': ('marsh-alder.png', 2.3, 32),
     'marsh_snag': ('marsh-snag.png', 2.1, 28),
+    # Piled over the 3x3 rock in the middle of 2-5, spilling a little past its edges.
+    'hydra_body': ('hydra_body.png', 4.0, 40),
+    # As tall as a man. Both states share the frame, so they bake to the same size.
+    'cymbal': ('cymbal.png', 1.2, 32),
+    'cymbal_rest': ('cymbal-rest.png', 1.2, 32),
 }
 
 

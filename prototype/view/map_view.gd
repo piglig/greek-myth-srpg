@@ -20,6 +20,8 @@ enum Wetland { NONE, LERNA, STYMPHALUS }
 var wetland := Wetland.NONE
 ## Whether the wetland has a shrine on its far bank (the reed marsh does).
 var shrine := false
+## Whether the hydra's coiled body lies on the rock in the middle (2-5).
+var hydra_body := false
 var nemea := false
 var village_sites := false
 var woodland := false
@@ -42,6 +44,7 @@ func build(g: BattleGrid) -> void:
 			var shore := preload("res://view/lerna_field.gd").new()
 			shore.pale_lake = wetland == Wetland.STYMPHALUS
 			shore.shrine = shrine
+			shore.hydra_body = hydra_body
 			field = shore
 		field.grid_lines = grid_lines
 		add_child(field)

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" fill="white">
+  <title>敲铜钹</title>
+  <path fill-rule="evenodd" d="M5 35C6 22 15 13 26 13c12 0 19 10 17 23-2 13-11 22-22 22S3 48 5 35Zm7 1c-1 8 2 14 8 17-10-1-13-10-11-19 2-8 6-13 13-16-5 5-9 11-10 18Zm6 0c-1 5 2 8 6 8 4-1 7-5 7-9s-2-7-6-7-7 4-7 8Z"/>
+  <path d="M22 36c0-3 2-5 4-5s3 2 2 5c0 3-2 5-4 5s-3-2-2-5Zm11-9 14-15q2-2 4 0t0 4L37 31q-1 4-4 5-4 1-5-2-1-4 5-7Z"/>
+  <path fill="none" stroke="white" stroke-width="3.8" stroke-linecap="round" d="M49 27q5 6 1 13m6-18q8 10 2 23"/>
+</svg>

@@ -4,6 +4,8 @@ extends NemeaField
 var pale_lake := false
 ## A ruined shrine on the far bank, where a crossing ends.
 var shrine := false
+## The hydra's coiled body on the rock in the middle of the marsh (2-5).
+var hydra_body := false
 
 ## Where the water stands, above the floor of a cell of height 0: a little, so that
 ## whoever stands in the shallows has wet feet, and low dry ground still clears it.
@@ -42,6 +44,7 @@ const SHRINE := preload("res://art/pixel/props/lerna_shrine.png")
 const WILLOW := preload("res://art/pixel/props/marsh_willow.png")
 const ALDER := preload("res://art/pixel/props/marsh_alder.png")
 const SNAG := preload("res://art/pixel/props/marsh_snag.png")
+const HYDRA_BODY := preload("res://art/pixel/props/hydra_body.png")
 ## Cells per pixel of a standee: the same as a battle sprite's.
 const STANDEE_PIXEL := .015
 
@@ -106,6 +109,7 @@ func build(battle_grid: BattleGrid, layer_height: float, _village := false, _woo
 	_strew_banks()
 	_dress_banks()
 	_shrine()
+	_hydra_body()
 	_drowned_columns()
 
 
@@ -465,6 +469,52 @@ func _shrine() -> void:
 	glow.omni_range = 4.2
 	glow.position = Vector3(foot.x,elevation(foot.x,foot.y)+1.2/global_basis.get_scale().y,foot.y)
 	add_child(glow)
+
+
+## The hydra's body (art/originals/hydra_body.png), coiled on the 3x3 rock in the middle of
+## 2-5. The heads stand round the rock on cells of their own and are not joined to it.
+var _body: Sprite3D
+var _body_rock := Vector3.ZERO
+
+func _hydra_body() -> void:
+	if not hydra_body:
+		return
+	# The rock is the highest ground on the map.
+	var top := 0
+	var rock: Array[Vector2i] = []
+	for z in grid.depth:
+		for x in grid.width:
+			var h := grid.height_at(Vector2i(x,z))
+			if h > top:
+				top = h
+				rock.clear()
+			if h == top:
+				rock.append(Vector2i(x,z))
+	var middle := Vector2.ZERO
+	for cell in rock:
+		middle += Vector2(cell)+Vector2(.5,.5)
+	middle /= rock.size()
+	_body_rock = Vector3(middle.x,top*map_layer_height,middle.y)
+	_body = _stand(HYDRA_BODY,1.,_body_rock,RandomNumberGenerator.new(),false)
+	_body.flip_h = false
+	_place_body()
+
+
+## A standee rises from its foot, and the foot of this drawing is the near edge of the coils.
+## So the foot goes on the rock's edge nearest the camera, whichever way it has turned.
+func _place_body() -> void:
+	var camera := get_viewport().get_camera_3d() if is_inside_tree() else null
+	var toward := Vector2(0,1)
+	if camera != null:
+		var back := global_basis.inverse()*camera.global_basis.z
+		if Vector2(back.x,back.z).length() > .01:
+			toward = Vector2(back.x,back.z).normalized()
+	_body.position = _body_rock+Vector3(toward.x,0,toward.y)*1.45
+
+
+func _process(_delta: float) -> void:
+	if _body != null:
+		_place_body()
 
 
 ## Columns of something older, half under: in the deep cells of the map, where nobody can

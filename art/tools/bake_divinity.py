@@ -73,15 +73,17 @@ def paint(pic, mask, tier, scale=1):
     # Break the upper seam in shadow; let the lower edge catch the light.
     above=np.roll(cloth,2*scale,axis=0)
     hem &= above | (lum>110)
-    def glaze(selection,stops):
+    def glaze(selection,stops,levels=(0,48,96,160,223,255)):
         for c in range(3):
-            rgb[:,:,c][selection]=np.interp(lum[selection],[0,48,96,160,223,255],[v[c] for v in stops])
+            rgb[:,:,c][selection]=np.interp(lum[selection],levels,[v[c] for v in stops])
     blue=[(15,19,32),(22,39,59),(35,72,109),(54,112,158),(112,171,204),(186,219,231)]
     gold=[(37,28,27),(89,61,35),(155,107,49),(218,167,84),(252,221,152),(255,242,203)]
     if tier==1:
         # These are the visible woven band and blade, traced separately from the
         # cloak, shaft and facial features used by the higher stages.
-        glaze(cloth,[(15,57,91),(18,102,150),(33,150,203),(72,188,225),(146,218,240),(184,235,247)])
+        # The woven hem sits in the ochre's middle tones (luminance 75-130), so its levels are
+        # spread over that span: the folds keep their shadow instead of one flat cyan.
+        glaze(cloth,[(8,28,60),(16,58,112),(30,110,178),(80,170,222),(160,218,242),(200,238,250)],(0,60,90,120,180,255))
         glaze(metal,[(47,90,112),(78,139,163),(135,195,216),(193,234,244),(232,251,255),(249,255,255)])
     else:
         if tier==3:
