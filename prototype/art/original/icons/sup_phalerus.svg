@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" fill="white">
+  <title>远射</title>
+  <path d="M3 40Q10 9 31 8l4 4Q16 12 3 40Z"/>
+  <g transform="rotate(35 44 18)">
+    <path d="m26 11 8 2 5 4h8l-2-6 17 9-18 7 3-6h-9l-5 4-8 1 6-7Z"/>
+  </g>
+  <path d="m3 55 14-14 9 6 10-13 18 14 7 6-17-5-8-8-9 12-10-6Z"/>
+</svg>

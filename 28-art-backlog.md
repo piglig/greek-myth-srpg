@@ -248,10 +248,10 @@ A small ruined Greek shrine on a low stone platform of two worn steps: four slim
 - 文件放在各自的形象目录下，叫 `support.png`，例如 `prototype/art/pixel/merc_sword/support.png`。
 - **把这个人现有的原画当参考图一起给**（下面每条都写了是哪一张），衣服、配色、武器要和原画是同一个人。
 - 现有的待机、行走、攻击、倒地几张图不用重做。它们以后只在营地和招募页里用得上。
-- 在这些图到位之前，游戏里用他现有的图顶替：英雄出现在主角身边，面朝目标做一次平时的攻击动作再消失。
+- 召援事件当前仍播放常规攻击动作。五张专属动作图集已交付，待接入播放。
 - 福洛斯的返工原画已于 11 月 30 日重交（见 0.1）；「驮行」等新原画复审定稿后再出。
 
-#### [ ] 伊菲克勒斯「并肩」 `merc_sword/support.png`
+#### [x] 伊菲克勒斯「并肩」 `merc_sword/support.png`
 
 冲到同伴身前，举盾护住对方。盾要举在身体前上方，一眼看得出是在挡，不是在砍。参考图：`art/originals/merc_sword.png`。
 
@@ -259,7 +259,7 @@ A small ruined Greek shrine on a low stone platform of two worn steps: four slim
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same ordinary Theban Greek foot soldier, sturdy but unremarkable build, short brown hair, undyed linen tunic, blue scarf and blue headband, small round wooden shield and short iron sword, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns running in at a sprint with the shield arm leading, planted in a low wide stance holding the round shield high and forward to cover someone behind him with the sword held back, stepping back out with the shield lowered and a glance over the shoulder. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
-#### [ ] 法勒洛斯「远射」 `merc_archer/support.png`
+#### [x] 法勒洛斯「远射」 `merc_archer/support.png`
 
 从很远的地方射来的一箭。出手那一格弓要拉满、身体后仰，和阿塔兰忒贴身的短射拉开。参考图：`art/originals/merc_archer.png`。
 
@@ -267,7 +267,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same slim Athenian Greek archer, pine green hood, tan leather jerkin, a quiver painted with a coiled snake, long recurved bow, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns dropping to one knee and nocking an arrow, at full draw with the bow tilted high for a long shot and the body leaning back, standing and lowering the bow with the string still quivering. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
-#### [ ] 安开俄斯「劈盾」 `merc_captain/support.png`
+#### [x] 安开俄斯「劈盾」 `merc_captain/support.png`
 
 一斧从上往下劈开对方的防御。蓄力要大，斧头举过头顶。参考图：`art/originals/merc_captain.png`。
 
@@ -283,7 +283,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same gentle middle-aged centaur, dark bay horse body with black mane and tail, sun-browned lean human torso, short dark brown beard streaked with grey, dark curly hair bound with a vine wreath, a wine-red sash and a wineskin slung at his side, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns galloping in with one arm reaching forward and down to offer a hand, standing braced with the horse back level and empty and the human torso twisted round holding the wineskin out behind him, cantering away with the lance tucked under one arm. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
-#### [ ] 伊达斯「碎阵」 `idas/support.png`
+#### [x] 伊达斯「碎阵」 `idas/support.png`
 
 全身的力气砸下去，要有"地都震了"的感觉。和他平时的劈砍相比，这一下是双脚离地跳起来砸。参考图：`art/originals/idas.png`。
 
@@ -291,7 +291,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same huge Greek strongman warrior, enormously broad shoulders and thick neck, bronze helmet with a tall black horsehair crest, saffron yellow cloak thrown back, bare chest crossed by a leather strap, heavy two-handed bronze axe, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns charging in with head lowered and the axe trailing behind, leaping with both feet off the ground and the axe swung back over the head at the peak of the jump, landed in a deep crouch with the axe head driven down in front of him and the cloak flaring. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
-#### [ ] 欧律提翁「冲锋」 `eurytion/support.png`
+#### [x] 欧律提翁「冲锋」 `eurytion/support.png`
 
 沿一条直线冲过去。三格都是全速奔跑，矛始终放平指向前方。参考图：`art/originals/eurytion.png`。
 
@@ -299,18 +299,20 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same centaur chieftain, glossy black horse body, muscular bearded human torso, wild dark hair, a gold sash across the chest, long bronze-tipped spear, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns rearing up on the hind legs with the spear raised before the charge, at full gallop with all four hooves off the ground and the spear couched level and pointing straight ahead, at full gallop looking back over the shoulder with the spear still level. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
-#### [ ] 六枚召援图标
+#### [ ] 六枚召援图标（已交 5/6）
 
 按 2.1 的图标模板出。战斗里主角的招式菜单上用。
 
 | 完成 | 名称 | 标识 | {主体} |
 |---|---|---|---|
-| [ ] | 并肩（伊菲克勒斯） | `sup_iphicles` | `a round shield held up in front of a smaller figure's outline` |
-| [ ] | 远射（法勒洛斯） | `sup_phalerus` | `a single arrow in a high arc over a distant hill line` |
-| [ ] | 劈盾（安开俄斯） | `sup_ancaeus` | `a double-headed axe splitting a round shield in two` |
+| [x] | 并肩（伊菲克勒斯） | `sup_iphicles` | `a round shield held up in front of a smaller figure's outline` |
+| [x] | 远射（法勒洛斯） | `sup_phalerus` | `a single arrow in a high arc over a distant hill line` |
+| [x] | 劈盾（安开俄斯） | `sup_ancaeus` | `a double-headed axe splitting a round shield in two` |
 | [ ] | 驮行（福洛斯） | `sup_pholus` | `a centaur in profile with a small rider on his back` |
-| [ ] | 碎阵（伊达斯） | `sup_idas` | `an axe head struck into cracked ground with three cracks spreading` |
-| [ ] | 冲锋（欧律提翁） | `sup_eurytion` | `a level spear with three speed lines behind it` |
+| [x] | 碎阵（伊达斯） | `sup_idas` | `an axe head struck into cracked ground with three cracks spreading` |
+| [x] | 冲锋（欧律提翁） | `sup_eurytion` | `a level spear with three speed lines behind it` |
+
+2026-11-30 已交付伊菲克勒斯、法勒洛斯、安开俄斯、伊达斯、欧律提翁的支援原画和召援图标。五张原画位于 `art/originals/<形象标识>-support.png`，各为 1536×1024。各形象目录中的 `support.png` 为 3×2 透明像素图集，单帧 160×128，上排朝右、下排背面朝左。已对照原画核对 30 个姿势的动作、兵器和格边。五枚图标按技能标识导出 256×256 透明 PNG 及游戏 SVG，并用 Godot 招式菜单的绘制函数逐枚检查 24×24 剪影。[原画、六格动作与图标对照](art/originals/support-study/poses-and-icons.png)
 
 ---
 

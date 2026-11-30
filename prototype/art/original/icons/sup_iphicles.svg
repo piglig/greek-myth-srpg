@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" fill="white">
+  <title>并肩</title>
+  <circle cx="46" cy="15" r="6.5"/>
+  <path d="M42 25q7-5 11 3l6 10-4 3-7-9 1 11 7 10-5 4-10-13-3 11-5-1 5-17Z"/>
+  <path fill-rule="evenodd" d="M4 32C6 18 15 10 24 13c10 2 13 14 10 26S23 58 14 55 2 43 4 32Zm9-10q-11 16-1 27-5-14 4-29Zm3 13a4 5 12 1 0 8 2 4 5 12 1 0-8-2Z"/>
+</svg>
