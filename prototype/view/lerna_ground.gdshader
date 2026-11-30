@@ -3,8 +3,8 @@ render_mode diffuse_lambert, specular_disabled;
 // The bed of the marsh and its banks. The water is a sheet of its own (lerna_water).
 // Three grounds: rippled sand where it is dry, mud with stones in it where the water
 // reaches, bedded earth where it is cut steep. Bog is painted over them. Lerna has its own
-// painted grounds (painted_floor, with forest litter and ash), which the lake at Stymphalus
-// borrows for now. The relief maps are ambientCG's (CC0).
+// gouache grounds (painted_floor, with forest litter and ash); the lake at Stymphalus still
+// uses the ambientCG photographs (CC0). The relief maps are ambientCG's in both.
 #include "res://view/pixel_pigment.gdshaderinc"
 uniform sampler2D silt : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D sand : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
@@ -22,9 +22,6 @@ uniform sampler2D floor_marks : filter_linear, repeat_disable;
 uniform vec2 field_size;
 uniform float water_level = .04;
 uniform vec3 dry_tint : source_color = vec3(.80,.74,.66);
-// The lake at Stymphalus borrows Lerna's painted grounds until its own are painted
-// (28-art-backlog 0.8.2), lightened toward the pearl-white shore it is meant to have.
-uniform float pearl = 0.;
 uniform bool grid_lines = true;
 varying vec3 ground_point;
 varying vec3 ground_up;
@@ -52,11 +49,12 @@ void fragment() {
 	vec3 mud_ink = texture(mud, p*.27).rgb;
 	vec3 rock_ink = texture(rock, along*.42).rgb;
 	if (painted_floor) {
-		// Painted for this field, its colours as drawn (26-art-bible 明亮的神话色彩); only the
-		// sand's pink cast is turned toward honey.
+		// Painted for this marsh. Keep its strokes, but bring its average colour to the
+		// warmer earth the rest of the field (reeds, water, light) was tuned against;
+		// as painted it reads pink beside them.
 		sand_ink *= vec3(.955,.99,.91);
-		sand_ink = mix(sand_ink, vec3(dot(sand_ink,vec3(.3,.59,.11)))*vec3(1.05,1.06,1.09)*1.08, pearl);
-		mud_ink = mix(mud_ink, vec3(dot(mud_ink,vec3(.3,.59,.11)))*vec3(.98,1.03,1.08)*1.15, .7*pearl);
+		mud_ink *= vec3(.96,.95,.79);
+		rock_ink *= vec3(.84,.92,.88);
 	} else {
 		sand_ink = mix(vec3(dot(sand_ink,vec3(.3,.59,.11))),sand_ink,.38)*dry_tint*1.12;
 		mud_ink *= vec3(.72,.70,.66);
@@ -71,7 +69,7 @@ void fragment() {
 	NORMAL = normalize((VIEW_MATRIX * vec4(lifted,0.)).xyz);
 	// Paler and drier the higher it stands; dark where the water has just been.
 	paint *= mix(.90,1.12,smoothstep(.15,1.4,above));
-	paint *= 1.-.22*damp*(1.-face);
+	paint *= 1.-.34*damp*(1.-face);
 	// Bog: dark, green, and flecked with duckweed, so nobody mistakes it for a path.
 	float bog = smoothstep(.34,.66,soak.g + .22*(grain-.32));
 	vec3 mire = vec3(.060,.082,.050) + ink*.30 + vec3(.0,.020,.0)*sin(9.*p.x+7.*p.y);
@@ -95,7 +93,7 @@ void fragment() {
 	}
 	// Under the water the bed keeps its grain and loses its warmth.
 	float under = smoothstep(.0,-.10,above);
-	paint = mix(paint, paint*vec3(.74,.90,.96), under);
+	paint = mix(paint, paint*vec3(.70,.86,.80), under);
 	if (grid_lines && all(greaterThanEqual(p,vec2(0.))) && all(lessThan(p,field_size))) {
 		vec2 edge = min(fract(p),1.-fract(p));
 		paint *= 1.-.15*(1.-smoothstep(0.,.022,min(edge.x,edge.y)));

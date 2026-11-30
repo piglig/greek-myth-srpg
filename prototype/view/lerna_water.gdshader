@@ -76,7 +76,7 @@ void fragment() {
 	float reach = .018+.016*lap;
 	float rim = (1.-smoothstep(reach,reach+.022,depth))*smoothstep(.0,.004,depth);
 	float torn = smoothstep(.30,.62,fbm(p*6.+vec2(TIME*.25,0.)));
-	tone = mix(tone,vec3(.86,.93,.94),.75*rim*torn);
+	tone = mix(tone,vec3(.60,.66,.61),.75*rim*torn);
 	cover = max(cover,.72*rim*torn);
 	ALBEDO = pigment_bands(tone,34.);
 	ALPHA = cover;

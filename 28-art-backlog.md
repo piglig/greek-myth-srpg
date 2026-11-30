@@ -11,7 +11,6 @@
 - **同一个人的原画和半身像要一起出**，先出原画，再把原画作为参考图出半身像，衣服和配色才对得上。
 - **图标是成批的**：每一批给一个模板，表里每一行是要填进去的主体。完整提示词 = 模板里的 `{主体}` 换成那一行。
 - **出不准是常事**。六格图最常见的毛病是六格不是同一个人、格子之间粘连、带了地面或文字。出现这些就重出，不要修。验收标准在第 6 节。
-- **画风句（2026-11-30 起）**：所有提示词里讲画法的那半句统一是 `Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (…) …, no muddy browns or greys, not photorealistic`。出来的图如果还是土灰、写实，就在末尾再强调一遍 `bright vivid colours, flat colour areas, no realistic texture`。规矩见 [26](26-art-bible.md)「明亮的神话色彩」，旧素材的重做见 0.8。
 - 所有 AI 生成的图交给我之后，我来切图、对齐、接进游戏。来源记在 `prototype/art/thirdparty/CREDITS.md`（工具名、日期）。
 
 排成三档：第一档是第一章现在就缺的，第二档提升质感，第三档到后续章节才用得上。
@@ -92,37 +91,6 @@
 - 3-1 铜钹：烘成立牌，和人物同一像素密度，敲过换成暗的那张；敲响时播放新的声波特效；指令图标换成敲铜钹；「落地」加进单位头顶的状态小标。
 - 焦土：退回期间先用这一版（至少不显格子）。游戏读取的 `ash.webp` 原来存成了无损，1.18 MB，已改成和同组一样的有损压缩（约 100 KB）。
 
-## 0.1.3 第四批复审与接入：明亮壁画风（2026-11-30）
-
-三组样张、铜羽鸟 A 案的动作表和头像、鸟王、第一章四张场景原画、勒拿五张地表逐张看过；原画看了透明边和格内位置，接进去的在 1-1、2-4、3-1 实机截图核对。
-
-| 项 | 结论 | 说明 |
-|---|---|---|
-| 主角六格样张 | 通过，作人物画风标准 | 红绳、矛、圆盾都在，一眼认得出。**还不能单独接入**：游戏里的主角由六格之外的五套图一起烘出（行走、攻击、转身、专招、举盾），只换六格会在一个动作里混两种画风。等 0.8.3 主角那一行的全套 |
-| 石灰岩、崖壁、洞口 | 通过 | 崖壁阴影是蓝紫色的，正是「阴影带颜色」 |
-| 涅墨亚气氛图 | 通过 | 作第一章配色参照；笔触比平涂勾线松，作气氛图没问题 |
-| 村庄道具 | 原画通过 | 1-1 现在用 3D 房屋，这张还没有接入的地方 |
-| 小铜鸟十格（A 案） | 通过，已接入 | 下排应是背面，交来的是朝左的侧面（看得到脸）；游戏里每只约 28 像素，不返工 |
-| 小鸟头像 | 通过 | |
-| 鸟王六格 | 有条件通过 | 轮廓外一圈淡粉白的残底（不透明像素里 7.5% 是这种白，小鸟只有 0.3%），接入 3-4 时我在烘焙里去掉，不必重画。羽冠画成一根根细毛、身上细节也多，比小鸟写实；它占 2×2 格，进游戏看过再定要不要改 |
-| 鸟王头像 | 通过 | 羽冠同样是细毛，头像尺寸大，不明显 |
-| 干岸、林地、岸壁 | 通过 | 岸壁的橙色条纹抢眼，在水边读成分层砂岩，可以 |
-| 湿泥 | **退回** | 灰褐的软写实泥地夹青绿水洼，正是这次要去掉的土灰；水洼大小、间距太匀，平铺看得出 |
-| 焦土 | **退回（改色）** | 明暗起伏解决了，但底色仍是灰褐，平铺有斜向条纹 |
-
-两件退回的提示词已改，见 0.3.3。
-
-**已接入游戏的**：
-
-- 铜羽鸟：`art/tools/bake_bronze_flock.py` 把十格缩成每格 48 像素，颜色吸回原画自己的十种（直接缩小会把金和青条纹混成橄榄绿），外加一圈深色勾边。`prototype/view/bronze_flock.gd` 每个单位画四只：天上排楔形，各自错开节拍扇翅（举、平、压、平）；生命每少四分之一掉下一只；被铜钹震下来就挤在一起站着；出手时俯冲；被打中时散开再收拢；全灭时剩下的一只只掉下去。旧秃鹫的图集不再显示。[状态截图](art/direction/fresco-samples/review/3-1-flock-states.webp)：上面一群剩两只，中下两群落地。
-- 渲染（0.8.1）：[1-1](art/direction/fresco-samples/review/render-1-1-before-after.webp)、[2-4](art/direction/fresco-samples/review/render-2-4-before-after.webp)、[3-1](art/direction/fresco-samples/review/render-3-1-before-after.webp) 改前改后。
-  - 环境光（即阴影的颜色）从蓝灰改成群青，日光改成暖白。
-  - 第一章地面不再把石灰岩的颜色抽掉四成；地图外的压暗从灰绿改成蓝紫。
-  - 勒拿地表按原画的颜色显示，只保留把沙地粉色转向蜜色的校正。
-  - 湖岸不再用 ambientCG 照片，先借勒拿的画，提亮成珍珠白；等 0.8.2 的湖岸地面。
-  - 水：勒拿是青绿，湖是天青，岸边浪花是白的。
-  - 立牌去掉 0.9 的压暗。
-
 ## 0.2 第二章新增、暂借图标的六种材料（2026-11-25）
 
 按 2.1 的图标共用提示词出，{主体} 如下。做好后文件名用标识交给我，我把借用关系去掉（材料的借用写在 `prototype/data/tables/goods.json` 的 `art` 一项里；剧毒是直接复制了蛇血的图标文件）。
@@ -166,7 +134,7 @@
 每个头是一个不会移动的单位，从地面立起来。按 6.1 的六格出，三列分别是待机、后仰蓄力、前探噬咬，没有行走。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same single head and neck of the Lernaean hydra rising straight out of the ground like a thick column, the neck as thick as a tree trunk and twice a man's height, pale olive and bone-coloured overlapping scales, a row of spikes down the back of the neck, heavy wedge-shaped serpent head with yellow eyes, no body and no legs, the base of the neck cut off cleanly at the ground line, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns swaying upright at rest, rearing back with jaws closed, lunging forward and down with jaws wide open. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, the whole neck and head fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same single head and neck of the Lernaean hydra rising straight out of the ground like a thick column, the neck as thick as a tree trunk and twice a man's height, pale olive and bone-coloured overlapping scales, a row of spikes down the back of the neck, heavy wedge-shaped serpent head with yellow eyes, no body and no legs, the base of the neck cut off cleanly at the ground line, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns swaying upright at rest, rearing back with jaws closed, lunging forward and down with jaws wide open. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, the whole neck and head fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 断颈 `hydra_stump`（两格）
@@ -174,7 +142,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 头倒下后留在原地的东西。左格是刚砍断、还会再生的；右格是被火封住、再也长不出来的。两格大小和位置一致。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 2 columns and 1 row. The same severed stump of a hydra's neck in both cells, a thick scaled column cut off at knee height, seen from a high overhead 35 degree orthographic view. Left cell: the cut is raw and wet, dark red, with two small pale buds of new flesh already swelling from it. Right cell: the cut is burnt black and sealed, cracked like charcoal, with a few orange embers and a thin thread of smoke. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, wide empty gutter between the two. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 2 columns and 1 row. The same severed stump of a hydra's neck in both cells, a thick scaled column cut off at knee height, seen from a high overhead 35 degree orthographic view. Left cell: the cut is raw and wet, dark red, with two small pale buds of new flesh already swelling from it. Right cell: the cut is burnt black and sealed, cracked like charcoal, with a few orange embers and a thin thread of smoke. Ancient Mediterranean gouache illustration, broad rich earthy color planes, wide empty gutter between the two. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 许德拉的身体 `hydra_body`（单张，2026-11-30 重交通过）
@@ -184,7 +152,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 2 co
 第一版退回：颈根画成了切断的平口，还有一根在流血。2-5 里五个头各自站在身体四周的格子上，并不接在身体上，所以身体**不要画颈根**，只画盘起来的身子。
 
 ```
-The coiled body of the Lernaean hydra with no heads, a great knot of thick scaled coils piled into a low mound three times as wide as a man is tall, pale olive and bone-coloured scales with a row of spikes along each coil, the coils smooth and whole with no neck roots, no cut ends, no wounds and no blood, half sunk in marsh mud with a few reeds against it. Seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, the whole mound inside the picture with empty margin on every side. No heads, no necks, no stumps, no characters, no text.
+The coiled body of the Lernaean hydra with no heads, a great knot of thick scaled coils piled into a low mound three times as wide as a man is tall, pale olive and bone-coloured scales with a row of spikes along each coil, the coils smooth and whole with no neck roots, no cut ends, no wounds and no blood, half sunk in marsh mud with a few reeds against it. Seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork. Transparent background, the whole mound inside the picture with empty margin on every side. No heads, no necks, no stumps, no characters, no text.
 ```
 
 #### [x] 三个头像：沼蛇、巨蟹、许德拉之首
@@ -208,13 +176,13 @@ The coiled body of the Lernaean hydra with no heads, a great knot of thick scale
 #### [x] 原画
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same young Greek charioteer about eighteen, slim and quick, short sun-bleached brown hair held back by a leather band, short white tunic with a rust-red border belted high, a charioteer's long leather wrist guards, a burning pine torch held high in the left hand and a short sword in the right, soot smudges on his forearms, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with a short sword thrust while the torch is held back. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same young Greek charioteer about eighteen, slim and quick, short sun-bleached brown hair held back by a leather band, short white tunic with a rust-red border belted high, a charioteer's long leather wrist guards, a burning pine torch held high in the left hand and a short sword in the right, soot smudges on his forearms, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with a short sword thrust while the torch is held back. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 半身像 `portraits/iolaus.png`
 
 ```
-A young Greek charioteer about eighteen, slim, short sun-bleached brown hair held back by a leather band, short white tunic with a rust-red border, a burning pine torch held up beside his face so its light falls warm on one cheek, soot on his forearm. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+A young Greek charioteer about eighteen, slim, short sun-bleached brown hair held back by a leather band, short white tunic with a rust-red border, a burning pine torch held up beside his face so its light falls warm on one cheek, soot on his forearm. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
 
 2026-11-25 原画交付：[六格原画](art/originals/iolaus.png)与[持火把半身像](art/originals/portraits/iolaus.png)。
@@ -226,7 +194,7 @@ A young Greek charioteer about eighteen, slim, short sun-bleached brown hair hel
 玩家要走到的地方，隔着沼泽要能认出来。概念图 `art/direction/lerna-marsh.png` 右上角就是它。
 
 ```
-A small ruined Greek shrine on a low stone platform of two worn steps: four slim Doric columns at the corners, two still standing and carrying a broken piece of lintel, one snapped off at half height, one fallen and lying in drums on the ground; a plain block altar in the middle and a bronze tripod bowl with a small fire burning in it beside the altar; moss in the cracks and reeds growing against the steps. Seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, the whole shrine inside the picture with empty margin on every side. No characters, no text.
+A small ruined Greek shrine on a low stone platform of two worn steps: four slim Doric columns at the corners, two still standing and carrying a broken piece of lintel, one snapped off at half height, one fallen and lying in drums on the ground; a plain block altar in the middle and a bronze tripod bowl with a small fire burning in it beside the altar; moss in the cracks and reeds growing against the steps. Seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork. Transparent background, the whole shrine inside the picture with empty margin on every side. No characters, no text.
 ```
 
 #### [x] 沼泽的树（三张，各单张）
@@ -241,21 +209,21 @@ A small ruined Greek shrine on a low stone platform of two worn steps: four slim
 
 每条后面接：
 
-> …seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, the whole tree inside the picture with empty margin on every side. No ground plane, no characters, no text.
+> …seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Ancient Mediterranean gouache illustration, broad colour planes, visible brushwork. Transparent background, the whole tree inside the picture with empty margin on every side. No ground plane, no characters, no text.
 
-#### [ ] 沼泽的五张地面（各 1024×1024，可平铺；湿泥、焦土返工中）
+#### [x] 沼泽的五张地面（各 1024×1024，可平铺）
 
 替换现在的三张照片贴图，并补上林地和焦土两种。每条后面接 3.3 的"地表材质共用的后半段"。
 
 | 完成 | 用在哪 | 文件名 | 提示词开头 |
 |---|---|---|---|
 | [x] | 干的岸和沙洲 | `lerna-sand.png` | `Pale grey-brown river sand with faint wind ripples, a few small shells and bits of dry reed.` |
-| [ ] | **【返工】** 水边和水底的湿泥（2026-11-30 退回：灰褐写实，水洼太匀） | `lerna-mud.png` | `Wet marsh mud in bright fresco colours: warm ochre and saffron earth with violet-blue shadows, glossy in patches, a few small pale stones and fallen leaves, and pools of clear malachite-green water of very different sizes, scattered unevenly, some close together and some far apart. No grey-brown, no muddy greys, no evenly spaced pools.` |
+| [x] | 水边和水底的湿泥 | `lerna-mud.png` | `Dark wet marsh mud, glossy in patches, with small stones, rotting leaves and a few water-filled hollows.` |
 | [x] | 陡坎的断面 | `lerna-bank.png` | `A cut earth bank seen face on: horizontal layers of brown clay, grey silt and a band of pebbles, with thin roots hanging out of it.` |
 | [x] | 林地的地面 | `lerna-litter.png` | `Damp forest floor under trees: dark green moss, brown fallen leaves, twigs and a few fern fronds lying flat.` |
-| [ ] | **【返工】** 烧过的焦土（2026-11-26 退回：白灰排成格子；2026-11-30 上午退：一片平的暗棕；2026-11-30 下午退：明暗对了，颜色还是灰褐，有斜纹） | `lerna-ash.png` | `Burnt ground after a brush fire in bright fresco colours: charcoal black and deep blue-violet ash in uneven patches, scattered charred twigs, pale flecks of white ash of different sizes, and a few small glowing vermilion embers, dense in some places and absent in others, with clear light and dark variation across the ground. No grey-brown, no diagonal stripes, no repeating pattern, not a flat even colour.` |
+| [ ] | **【返工】** 烧过的焦土（2026-11-26 退回：白灰排成格子；2026-11-30 再退：成了一片平的暗棕） | `lerna-ash.png` | `Burnt ground after a brush fire, painted with the same visible gouache brushwork as the other marsh grounds: black ash and grey cinders in uneven patches, scattered charred twigs, pale flecks of white ash of different sizes, dense in some places and absent in others, with clear light and dark variation across the ground. No repeating pattern, no rows, not a flat even colour.` |
 
-2026-11-30 已随其余四张地表按新方向重交焦土，保留返工标记待复审。白灰呈疏密不一的斑块，炭枝可辨。焦土与林地的原画明度标准差均约 17（8 位灰度），旧焦土约 5。[五张各自 2×2 平铺](art/direction/fresco-samples/review/lerna-five-tiled.webp)按干岸、湿泥、岸壁、林地、焦土从左向右排列。[2-4 烧前与烧后](art/direction/fresco-samples/review/lerna-2-4-before-after.webp)取自同一机位，火油罐引燃林地后经过两回合。
+焦土第三次出图时把 `lerna-mud.png` 当参考图一起给，笔触和明暗起伏要和它一样。
 
 注意第三张"断面"不是从正上方看的，把共用后半段里的 `seen from directly above` 换成 `seen face on`。
 
@@ -312,7 +280,7 @@ A small ruined Greek shrine on a low stone platform of two worn steps: four slim
 冲到同伴身前，举盾护住对方。盾要举在身体前上方，一眼看得出是在挡，不是在砍。参考图：`art/originals/merc_sword.png`。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same ordinary Theban Greek foot soldier, sturdy but unremarkable build, short brown hair, undyed linen tunic, blue scarf and blue headband, small round wooden shield and short iron sword, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns running in at a sprint with the shield arm leading, planted in a low wide stance holding the round shield high and forward to cover someone behind him with the sword held back, stepping back out with the shield lowered and a glance over the shoulder. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same ordinary Theban Greek foot soldier, sturdy but unremarkable build, short brown hair, undyed linen tunic, blue scarf and blue headband, small round wooden shield and short iron sword, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns running in at a sprint with the shield arm leading, planted in a low wide stance holding the round shield high and forward to cover someone behind him with the sword held back, stepping back out with the shield lowered and a glance over the shoulder. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 法勒洛斯「远射」 `merc_archer/support.png`
@@ -320,7 +288,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 从很远的地方射来的一箭。出手那一格弓要拉满、身体后仰，和阿塔兰忒贴身的短射拉开。参考图：`art/originals/merc_archer.png`。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same slim Athenian Greek archer, pine green hood, tan leather jerkin, a quiver painted with a coiled snake, long recurved bow, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns dropping to one knee and nocking an arrow, at full draw with the bow tilted high for a long shot and the body leaning back, standing and lowering the bow with the string still quivering. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same slim Athenian Greek archer, pine green hood, tan leather jerkin, a quiver painted with a coiled snake, long recurved bow, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns dropping to one knee and nocking an arrow, at full draw with the bow tilted high for a long shot and the body leaning back, standing and lowering the bow with the string still quivering. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 安开俄斯「劈盾」 `merc_captain/support.png`
@@ -328,7 +296,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 一斧从上往下劈开对方的防御。蓄力要大，斧头举过头顶。参考图：`art/originals/merc_captain.png`。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same burly Arcadian Greek axeman, a brown bearskin worn over head and shoulders with the bear's muzzle as a hood, sea green tunic, thick bare arms, double-headed bronze axe, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns striding in with the axe resting on one shoulder, the axe raised high overhead in both hands at the top of a huge downward chop, the axe buried low after the blow with the body bent over it. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same burly Arcadian Greek axeman, a brown bearskin worn over head and shoulders with the bear's muzzle as a hood, sea green tunic, thick bare arms, double-headed bronze axe, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns striding in with the axe resting on one shoulder, the axe raised high overhead in both hands at the top of a huge downward chop, the axe buried low after the blow with the body bent over it. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [ ] 福洛斯「驮行」 `merc_lancer/support.png`
@@ -336,7 +304,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 冲进来把一个同伴接上背，驮到几格外放下。第二格背上要留出一个人的位置，同伴由游戏另外叠上去，不要画进图里。参考图：`art/originals/merc_lancer.png`。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same gentle middle-aged centaur, dark bay horse body with black mane and tail, sun-browned lean human torso, short dark brown beard streaked with grey, dark curly hair bound with a vine wreath, a wine-red sash and a wineskin slung at his side, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns galloping in with one arm reaching forward and down to offer a hand, standing braced with the horse back level and empty and the human torso twisted round holding the wineskin out behind him, cantering away with the lance tucked under one arm. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same gentle middle-aged centaur, dark bay horse body with black mane and tail, sun-browned lean human torso, short dark brown beard streaked with grey, dark curly hair bound with a vine wreath, a wine-red sash and a wineskin slung at his side, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns galloping in with one arm reaching forward and down to offer a hand, standing braced with the horse back level and empty and the human torso twisted round holding the wineskin out behind him, cantering away with the lance tucked under one arm. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 伊达斯「碎阵」 `idas/support.png`
@@ -344,7 +312,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 全身的力气砸下去，要有"地都震了"的感觉。和他平时的劈砍相比，这一下是双脚离地跳起来砸。参考图：`art/originals/idas.png`。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same huge Greek strongman warrior, enormously broad shoulders and thick neck, bronze helmet with a tall black horsehair crest, saffron yellow cloak thrown back, bare chest crossed by a leather strap, heavy two-handed bronze axe, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns charging in with head lowered and the axe trailing behind, leaping with both feet off the ground and the axe swung back over the head at the peak of the jump, landed in a deep crouch with the axe head driven down in front of him and the cloak flaring. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same huge Greek strongman warrior, enormously broad shoulders and thick neck, bronze helmet with a tall black horsehair crest, saffron yellow cloak thrown back, bare chest crossed by a leather strap, heavy two-handed bronze axe, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns charging in with head lowered and the axe trailing behind, leaping with both feet off the ground and the axe swung back over the head at the peak of the jump, landed in a deep crouch with the axe head driven down in front of him and the cloak flaring. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 欧律提翁「冲锋」 `eurytion/support.png`
@@ -352,7 +320,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 沿一条直线冲过去。三格都是全速奔跑，矛始终放平指向前方。参考图：`art/originals/eurytion.png`。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same centaur chieftain, glossy black horse body, muscular bearded human torso, wild dark hair, a gold sash across the chest, long bronze-tipped spear, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns rearing up on the hind legs with the spear raised before the charge, at full gallop with all four hooves off the ground and the spear couched level and pointing straight ahead, at full gallop looking back over the shoulder with the spear still level. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same centaur chieftain, glossy black horse body, muscular bearded human torso, wild dark hair, a gold sash across the chest, long bronze-tipped spear, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns rearing up on the hind legs with the spear raised before the charge, at full gallop with all four hooves off the ground and the spear couched level and pointing straight ahead, at full gallop looking back over the shoulder with the spear still level. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [ ] 六枚召援图标（通过 4/6：碎阵退回，驮行未出）
@@ -381,7 +349,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 战场上的机关：一面挂在木架上的铜钹，一人高。现在是一根木杆挂一面铜盘的占位模型。要两张：能敲的（铜色发亮）和刚敲过在歇的（发暗、微微晃动的残影）。
 
 ```
-Single game prop on transparent background, high overhead 35 degree orthographic view: a large bronze cymbal as wide as a man's chest hanging by a leather thong from a weathered wooden frame of two posts and a crossbar, a short wooden striker tied to one post, the bronze bright and polished with a faint pattern of concentric rings. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, readable silhouette, the whole prop fits in frame with empty margins. No text no ground no backdrop.
+Single game prop on transparent background, high overhead 35 degree orthographic view: a large bronze cymbal as wide as a man's chest hanging by a leather thong from a weathered wooden frame of two posts and a crossbar, a short wooden striker tied to one post, the bronze bright and polished with a faint pattern of concentric rings. Ancient Mediterranean gouache illustration, broad rich earthy color planes, readable silhouette, the whole prop fits in frame with empty margins. No text no ground no backdrop.
 ```
 
 #### [x] 铜钹敲响的特效 `cymbal_ring.png`
@@ -403,21 +371,33 @@ Single game prop on transparent background, high overhead 35 degree orthographic
 
 [可敲铜钹](art/originals/cymbal.png)和[冷却铜钹](art/originals/cymbal-rest.png)共用木架和脚点，冷却态的钹面转暗，右下缘留有晃动残影。[敲响声波](art/originals/fx/cymbal_ring.png)从左到右单次播放，六帧各 96×96。敲铜钹（[SVG](art/originals/icons/act_strike.svg)／[PNG](art/originals/icons/act_strike.png)）和落地（[SVG](art/originals/icons/grounded.svg)／[PNG](art/originals/icons/grounded.png)）均附 256×256 透明 PNG，已分别查看 24 像素指令与 14 像素状态小标。
 
-大鸟的扇翅循环（2026-11-30 加过）已撤回：铜羽鸟改成小鸟群，扇翅放进 0.7.2 的单只动作表。
-
 ## 0.6 第三章其余四场缺的美术（2026-11-30）
 
 3-2 到 3-4 和试炼 3-T 的规则还没做，玩法以 [19](19-battles.md) 和 [18](18-enemies-bosses.md) 的方案为准。先把要画的东西列出来，美术可以和 3-1 的试玩同时进行。规则做出来后如果有变，在对应条目下补说明。
 
-**先后**：铜羽鸟的重新设计（0.7）最先，首领也在里面；其次沼地佣兵（0.6.2）；湖岸布景（0.6.4）四场都用，其次；鸟群的零件（0.6.3）和其余（0.6.5）最后。
+**先后**：首领铜鹫（0.6.1）和沼地佣兵（0.6.2）是这一章最大的两件新形象，先出；湖岸布景（0.6.4）四场都用，其次；鸟群的零件（0.6.3）和其余（0.6.5）最后。
 
 人物和怪物的六格按 6.1 交，半身像按 6.2，图标套 2.1 的图标模板，特效套 2.2 的特效模板。
 
-### 0.6.1 首领铜羽鸟王（3-4，原阿瑞斯的铜鹫）
+### 0.6.1 阿瑞斯的铜鹫（3-4 首领）
 
-占 2×2 格，飞在天上。每回合沿一条直线俯冲，俯冲完落地一回合，**落地那一回合是玩家打它的窗口**，所以落地的样子要一眼看得出"它下来了、能打了"。每三回合下一次羽雨。
+占 2×2 格，飞在天上。每回合沿一条直线俯冲，俯冲完落地一回合，**落地那一回合是玩家打它的窗口**，所以落地的样子要一眼看得出"它下来了、能打了"。每三回合下一次羽雨。概念图 `art/direction/stymphalus-bronze-vulture.png` 当参考图一起给。
 
-2026-11-30 改：外形不再是秃鹫，六格原画和半身像改到 0.7.4。下面的特效和图标不受影响。
+它和普通的铜羽鸟是同一种鸟，但要一眼分得开：铜羽鸟是金褐色、浅色颈羽、一人高；铜鹫是**暗红铜色**（阿瑞斯的颜色，干血一样的红），颈羽也是暗色，比人大一倍多，翼前缘有一道细亮线，头顶一簇刀片一样竖起的羽冠。
+
+#### [ ] 六格原画 `ares_vulture`
+
+三列是**盘旋、俯冲、落地**，没有行走。落地那一格：双翼半张、拖在地上，胸口起伏，头压低，像在喘气。
+
+```
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same colossal bronze vulture of the war god Ares, more than twice the height of a man, a heavy vulture-like bird of prey with feathers of dark blood-red bronze, every feather a sharpened blade, a thin bright line of light along the leading edge of each wing, a dark ruff and a crest of blade-like feathers standing up on its head, hooked dark bronze beak, eyes like embers, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns hovering with wings spread wide and talons tucked, diving steeply with wings swept back and head thrust forward, landed heavily on the ground with wings half open and dragging, head low and chest heaving, exposed. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+```
+
+#### [ ] 半身像 `portraits/ares_vulture.png`
+
+```
+The colossal bronze vulture of Ares, feathers of dark blood-red bronze each a sharpened blade, a dark ruff, a crest of blade-like feathers on its head, hooked dark bronze beak, eyes like embers, head turned three-quarters toward the viewer. Head and upper body only, three-quarter view. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+```
 
 #### [ ] 三个特效
 
@@ -436,7 +416,7 @@ Single game prop on transparent background, high overhead 35 degree orthographic
 | [ ] | 俯冲 | `dive` | `a bird with wings swept back diving down along a straight line` |
 | [ ] | 羽雨 | `feather_rain` | `three sharp feathers falling point-down in a row` |
 
-首领剪影 `boss_bird` 要按新的鸟重出，见 0.7.5。
+首领剪影 `boss_bird`（2.1）已有，夺圣物界面沿用。
 
 ### 0.6.2 沼地佣兵与队长（3-3）
 
@@ -447,11 +427,11 @@ Single game prop on transparent background, high overhead 35 degree orthographic
 3.2 表里原来写的是小柳条盾，按这里的改。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Greek mercenary spearman of the marshes, mud-stained grey cloak, wide-brimmed felt hat, leather greaves, a huge oblong body shield of wicker faced with ox hide that covers him from chin to shin, two or three arrows stuck in the face of the shield, a long spear, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns standing behind the raised shield, walking with the shield held in front, thrusting the spear forward over the top of the shield while keeping the shield up. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Greek mercenary spearman of the marshes, mud-stained grey cloak, wide-brimmed felt hat, leather greaves, a huge oblong body shield of wicker faced with ox hide that covers him from chin to shin, two or three arrows stuck in the face of the shield, a long spear, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns standing behind the raised shield, walking with the shield held in front, thrusting the spear forward over the top of the shield while keeping the shield up. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 ```
-A Greek mercenary spearman of the marshes, weathered face with a short grizzled beard, wide-brimmed felt hat, mud-stained grey cloak, the rim of a huge hide-faced wicker shield at his shoulder. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+A Greek mercenary spearman of the marshes, weathered face with a short grizzled beard, wide-brimmed felt hat, mud-stained grey cloak, the rim of a huge hide-faced wicker shield at his shoulder. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
 
 #### [ ] 佣兵队长 `marsh_merc_leader`（六格 + 半身像）
@@ -459,11 +439,11 @@ A Greek mercenary spearman of the marshes, weathered face with a short grizzled 
 3-3 的击杀目标，要在一群灰色的佣兵里一眼找到：猩红腰带、推到头顶的旧科林斯盔、络腮胡。他不拿大盾（拿大盾的话这一关就成了磨盾），用弯刀和小圆盾，攻击动作按剑。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same hard-bitten Greek mercenary captain in his forties, thick black beard, a battered bronze Corinthian helmet pushed back on top of his head, grey cloak with a scarlet sash across the chest, bronze-scaled leather corslet, a heavy curved kopis sword and a small round bronze shield, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with a heavy downward chop of the kopis. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same hard-bitten Greek mercenary captain in his forties, thick black beard, a battered bronze Corinthian helmet pushed back on top of his head, grey cloak with a scarlet sash across the chest, bronze-scaled leather corslet, a heavy curved kopis sword and a small round bronze shield, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with a heavy downward chop of the kopis. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 ```
-A hard-bitten Greek mercenary captain in his forties, thick black beard, a battered bronze Corinthian helmet pushed back on top of his head, grey cloak with a scarlet sash across the chest. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+A hard-bitten Greek mercenary captain in his forties, thick black beard, a battered bronze Corinthian helmet pushed back on top of his head, grey cloak with a scarlet sash across the chest. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
 
 #### [ ] 一枚图标
@@ -477,14 +457,14 @@ A hard-bitten Greek mercenary captain in his forties, thick black beard, a batte
 营地的帐篷、矛架、火盆模型（1.4）直接搬进佣兵营用，不用另画，只缺营地外围的一段木栅。按 0.3.3 的做法烘成立牌，沿营地边上排一圈。
 
 ```
-A short section of a rough military palisade, eight sharpened wooden stakes of uneven height lashed together with rope and leaning slightly outward, two diagonal props behind it, seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, the whole thing inside the picture with empty margin on every side. No ground plane, no characters, no text.
+A short section of a rough military palisade, eight sharpened wooden stakes of uneven height lashed together with rope and leaning slightly outward, two diagonal props behind it, seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Ancient Mediterranean gouache illustration, broad colour planes, visible brushwork. Transparent background, the whole thing inside the picture with empty margin on every side. No ground plane, no characters, no text.
 ```
 
-### 0.6.3 鸟云的零件（3-2）
+### 0.6.3 鸟群的零件（3-2）
 
-3-2 的机关原来叫「鸟群」，2026-11-30 改叫「鸟云」，免得和铜羽鸟群混。它占 2×2 格、没有生命，停在谁头上谁就每回合受伤，被铜钹驱散。用已有的深色小鸟群那张图（`marsh_flock`），颜色和铜鸟分开；先放大到 2×2 试，太稀的话再出一张更大的。另外缺：
+鸟群的六格（五只小鸟一团）已有。方案里鸟群占 2×2 格、没有生命，停在谁头上谁就每回合受伤，被铜钹驱散。先把现有的图放大到 2×2 试，太稀的话再出一张更大的群。另外缺：
 
-#### [ ] 鸟云投在地上的影子 `flock_shadow.png`
+#### [ ] 鸟群投在地上的影子 `flock_shadow.png`
 
 标出 2×2 的范围：谁站在影子里谁挨啄。从正上方看，透明底，深色半透明。
 
@@ -496,8 +476,8 @@ The shadow of a dense flock of small birds cast on the ground, seen from directl
 
 | 完成 | 特效 | 文件名 | {内容} | {帧数} | 循环 |
 |---|---|---|---|---|---|
-| [ ] | 鸟云被铜钹惊散 | `flock_scatter.png` | `a tight cluster of small dark birds bursting outward in every direction, wings beating, a few loose feathers drifting, then the frame empty` | 8 | 否 |
-| [ ] | 鸟云啄伤 | `peck.png` | `several small dark beaks darting down at one spot, with tiny red flecks and a few feathers` | 6 | 否 |
+| [ ] | 鸟群被铜钹惊散 | `flock_scatter.png` | `a tight cluster of small dark birds bursting outward in every direction, wings beating, a few loose feathers drifting, then the frame empty` | 8 | 否 |
+| [ ] | 鸟群啄伤 | `peck.png` | `several small dark beaks darting down at one spot, with tiny red flecks and a few feathers` | 6 | 否 |
 
 ### 0.6.4 湖岸布景（四场共用）
 
@@ -511,180 +491,22 @@ The shadow of a dense flock of small birds cast on the ground, seen from directl
 
 每条后面接：
 
-> …seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, the whole thing inside the picture with empty margin on every side. No ground plane, no characters, no text.
+> …seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Ancient Mediterranean gouache illustration, broad colour planes, visible brushwork. Transparent background, the whole thing inside the picture with empty margin on every side. No ground plane, no characters, no text.
 
-插满铜羽的枯树是这一章特有的东西，告诉玩家这里来过什么。地图外和地图内都可以放。羽毛的样子按 0.7 选定的鸟画。
+插满铜羽的枯树是这一章特有的东西，告诉玩家这里来过什么。地图外和地图内都可以放。
 
 ### 0.6.5 其余
 
 | 完成 | 东西 | 文件 | 说明 |
 |---|---|---|---|
-| [ ] | 铜羽鸟半身像 | `portraits/stymphalian_bird.png` | 改到 0.7.3 |
+| [ ] | 铜羽鸟半身像 | `portraits/stymphalian_bird.png` | 回合条和单位卡现在是从战斗小人上裁的头，放大发糊。提示词见下 |
 | [ ] | 「羽刃」图标 | `feather_blade` | 圣物铜羽的主动招式。套图标模板，{主体}为 `a sharp bronze feather flying point-first straight through a small round target` |
 
+```
+A Stymphalian bird, a heavy vulture-like bird of prey with feathers of polished gold-brown bronze each with a sharp edge, a pale ruff round a short thick neck, hooked bronze beak, head turned three-quarters toward the viewer. Head and upper body only, three-quarter view. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+```
+
 试炼 3-T「三人渡湖」只用现有的人物和湖岸。渡湖靠什么落脚（栈桥、浮木还是浅滩上的石头）等这一场的规则定了再写。
-
-## 0.7 铜羽鸟重新设计（2026-11-30）
-
-秃鹫那一版不用了：一只一人高的大鸟在格子上方不像在飞，几只挨着就叠成一摞，样子也不好看。改成**一个单位是一小群小铜鸟**（规则不变，设计见 [18](18-enemies-bosses.md) 第 3 章）：每群 4 只，在自己那格上空飞；生命每少四分之一掉下去一只；被铜钹震下来时整群落在地上挤成一团。首领是同一种鸟的巨型版本「铜羽鸟王」。3-2 的「鸟群」机关改叫「鸟云」，用深色的普通小鸟，和铜鸟在颜色上分开。
-
-2026-11-30 新的小铜鸟已接入 3-1，一个单位画四只（见 0.1.3），秃鹫那一版不再显示。
-
-**怎么设计**（按 [26](26-art-bible.md)「明亮的神话色彩」）：不从现实里的鸟出发。斯廷法利斯湖的鸟是战神阿瑞斯的鸟，吃人，射出来的羽毛是铜做的。所以它应该一看就是"战争长了翅膀"：
-
-- 乌鸦那么大，一格里摆得下 4 只。缩到战场上每只只有二三十个像素，轮廓要一眼是"在飞"：长翅膀，长尾巴。
-- 带一眼能读出来历的特征：头盔一样的羽冠、盾一样的胸口、矛尖一样的喙、箭头一样的羽毛。
-- 颜色鲜亮：朱砂红、铜金、黑色勾线。不画写实的羽毛质感。
-- 四只一群飞的时候排成楔形，像一支小军队。
-
-#### [x] 0.7.1 概念图（三张，各单张）
-
-三个方向各出一张，同一张上画单只飞行、四只成队、落地收翅三个样子。选定后在这里写上选了哪个，下面提示词里的 `{鸟}` 就用那一段。
-
-**A 战神之鸟（推荐）**
-
-```
-Creature design sheet for a game on a plain chalk-white background, three studies of the same creature: a small fierce mythic bird of Ares the god of war, the size of a crow, a tall crest of vermilion horsehair like a warrior's helmet crest, its breast a small round bronze shield painted with a black spiral emblem, a long beak shaped like a gold spearhead, wing feathers shaped like gold arrowheads edged in black, a long forked tail, plumage of vermilion and burnished gold, fierce white eyes. Left: one in flight seen from the side, wings spread. Middle: a small flock of four of them flying together in a tight wedge like a little army, each clearly separate. Right: one standing on the ground with its wings folded. Not a real bird species, not a vulture, not a heron or crane, no realistic feathers or scales. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. No text.
-```
-
-**B 锻炉之鸟**
-
-```
-Creature design sheet for a game on a plain chalk-white background, three studies of the same creature: a small mythic bird forged of bronze by the smith god Hephaestus, the size of a crow, a body of polished gold inlaid with bands of turquoise and lapis-blue enamel in spiral patterns, wings of fanned blade-shaped gold plates, a long gold awl-like beak, a glow of orange forge-fire showing at the joints of its wings, eyes like red embers. Left: one in flight seen from the side, wings spread. Middle: a small flock of four of them flying together in a tight wedge like a little army, each clearly separate. Right: one standing on the ground with its wings folded. Not a real bird species, not a vulture, not a heron or crane, no realistic feathers or scales. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. No text.
-```
-
-**C 陶瓶之鸟**
-
-```
-Creature design sheet for a game on a plain chalk-white background, three studies of the same creature: a small mythic bird that looks as if it had flown off a painted Greek vase, the size of a crow, flat stylised shapes and patterns, a chalk-white body banded with saffron and vermilion, wings with rows of gold scale patterns and black tips, a long sharp gold beak, a long curling tail, a large almond-shaped eye. Left: one in flight seen from the side, wings spread. Middle: a small flock of four of them flying together in a tight wedge like a little army, each clearly separate. Right: one standing on the ground with its wings folded. Not a real bird species, not a vulture, not a heron or crane, no realistic feathers or scales. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. No text.
-```
-
-2026-11-30 定稿为 **A 战神之鸟**。0.7.2–0.7.5 统一对照[A 案原画](art/direction/fresco-samples/bronze-bird-ares.png)，提示词中的 `{鸟}` 取下表 A 行。
-
-`{鸟}` 的三段：
-
-| 方向 | `{鸟}` |
-|---|---|
-| A 战神之鸟 | `a small fierce mythic bird of Ares the god of war, the size of a crow, a tall crest of vermilion horsehair like a warrior's helmet crest, its breast a small round bronze shield painted with a black spiral emblem, a long beak shaped like a gold spearhead, wing feathers shaped like gold arrowheads edged in black, a long forked tail, plumage of vermilion and burnished gold, fierce white eyes` |
-| B 锻炉之鸟 | `a small mythic bird forged of bronze by the smith god Hephaestus, the size of a crow, a body of polished gold inlaid with bands of turquoise and lapis-blue enamel in spiral patterns, wings of fanned blade-shaped gold plates, a long gold awl-like beak, a glow of orange forge-fire showing at the joints of its wings, eyes like red embers` |
-| C 陶瓶之鸟 | `a small mythic bird that looks as if it had flown off a painted Greek vase, the size of a crow, flat stylised shapes and patterns, a chalk-white body banded with saffron and vermilion, wings with rows of gold scale patterns and black tips, a long sharp gold beak, a long curling tail, a large almond-shaped eye` |
-
-#### [x] 0.7.2 单只小铜鸟的动作表 `bronze_bird.png`
-
-一群里的每只鸟都用这一张，游戏里错开节拍播放，所以只画一只。和六格原画不同的是**横 5 格 × 纵 2 格**（每格正方形，交 2560×1024 最好），上排正面四分之三朝右飞，下排背面四分之三朝左飞。五列：
-
-1. 翅膀举到最高
-2. 翅膀平展
-3. 翅膀压到最低（1-2-3-2 循环就是扇翅）
-4. 俯冲：翅膀收向后，喙向前下方刺出（攻击和射羽用）
-5. 落在地上，翅膀收起，头压低（被铜钹震下来时用）
-
-前三列里鸟的身体、头、尾的位置、大小、角度完全一样，只有翅膀动，否则循环时身体会跳。鸟在格子里要小，四周留宽空白。
-
-```
-Original PC tactical game sprite atlas on transparent background, precisely 5 columns and 2 rows of equal square cells. The same single creature in all ten cells: {鸟}. It is small in each cell with wide empty margins. Top row front three-quarter view flying toward the right, bottom row rear three-quarter view flying away toward the left. Columns: wings raised high above the back; wings spread level; wings swept down below the body; diving forward and down with the wings folded back and the beak thrust out like a spear; standing on the ground with the wings folded and the head low. In the first three columns of a row the body, head and tail stay in exactly the same place, size and angle; only the wings move. High overhead 35 degree orthographic. Not a real bird species, not a vulture, not a heron or crane, no realistic feathers or scales. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. No text no dividers no backdrop no ground no shadow.
-```
-
-#### [x] 0.7.3 半身像 `portraits/stymphalian_bird.png`
-
-回合条和单位卡用，画一只的头和前半身。
-
-```
-One of the Stymphalian birds: {鸟}, head turned three-quarters toward the viewer, beak slightly open. Not a real bird species, not a vulture, not a heron or crane, no realistic feathers or scales. Head and upper body only, three-quarter view. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
-```
-
-#### [x] 0.7.4 首领铜羽鸟王 `bird_king`（六格 + 半身像）
-
-3-4 的首领，占 2×2 格，玩法见 0.6.1（特效和图标在那里，不受影响）。同一种鸟的巨型版本，鸟群的将军：比人大一倍多；羽冠换成横着的将军盔冠；胸口的盾更大，画着阿瑞斯的纹章；尾羽像一面战旗；颜色是更深的朱砂红配金。三列是**盘旋、俯冲、落地**；落地那一格双翼半张拖在地上、头压低、胸口起伏，一眼看出"它下来了，能打了"。
-
-```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. The same colossal king of the Stymphalian birds in all six cells: {鸟}, but grown to more than twice the height of a man, the general of the flock, a great transverse helmet crest of vermilion, a large round shield on its breast painted with the war god's emblem, a tail spread like a war banner, deep vermilion and gold. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns hovering with the wings spread wide, diving steeply with the wings swept back and the beak thrust forward, landed heavily on the ground with the wings half open and dragging, head low and chest heaving, exposed. High overhead 35 degree orthographic. Not a real bird species, not a vulture, not a heron or crane, no realistic feathers or scales. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. The whole creature with both wingtips fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
-```
-
-```
-The colossal king of the Stymphalian birds: {鸟}, but huge, a great transverse helmet crest of vermilion, a large round shield on its breast painted with the war god's emblem, head turned three-quarters toward the viewer. Not a real bird species, not a vulture, not a heron or crane, no realistic feathers or scales. Head and upper body only, three-quarter view. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
-```
-
-2026-11-30 已交[小铜鸟十格](art/originals/bronze_bird.png)、[小鸟头像](art/originals/portraits/stymphalian_bird.png)、[鸟王六格](art/originals/bird_king.png)和[鸟王头像](art/originals/portraits/bird_king.png)。[约 24 像素的扇翅循环](art/direction/fresco-samples/review/bronze-bird-wingbeat.gif)并列显示正背两个方向，按举翼、平展、压翼、平展循环。两张头像已按圆章裁切。复审见 0.1.3：小鸟通过并已接入；鸟王有白边（烘焙时去）、羽冠偏写实，接入 3-4 时再看。
-
-#### [ ] 0.7.5 其余
-
-| 完成 | 东西 | 文件 | 说明 |
-|---|---|---|---|
-| [ ] | 首领剪影（重出） | `boss_bird` | 夺圣物界面用，交 512×512。套图标模板，{主体} 按选定的鸟写，选 A 时为 `a bird with a tall helmet crest, a round shield for a breast and wings spread wide, seen from the front` |
-| [ ] | 掉下一只鸟时的羽毛 | `fx/feather_puff.png` | 套特效模板，{内容} 为 `a small burst of gold arrowhead-shaped feathers flying out from one point and falling`，6 帧，不循环 |
-
-一只鸟掉下去的动作（打着旋坠落）由游戏用第 4 列旋转、下落做出来，不用另画。
-
-## 0.8 旧素材重做清单（明亮的神话色彩，2026-11-30）
-
-方向见 [26](26-art-bible.md)「明亮的神话色彩」。已经通过、接进游戏的素材大多是土灰色、偏写实的水粉，要按新方向重做。上面各节的提示词已经换成新的画风句（`Bright mythic Aegean fresco illustration, …`），重做时直接用原条目的提示词，再把**旧图当参考图**给，保住人物的身份、服装式样和动作，只换颜色和画法。
-
-**先出样张，定了再批量。**一口气重做几百张，方向偏了全白费。
-
-#### [x] 0.8.0 样张（三件）
-
-| 完成 | 样张 | 用哪条提示词 | 看什么 |
-|---|---|---|---|
-| [x] | 主角六格 | 1.1 主角那一条，旧图 `art/originals/figures.png` 里的主角当参考 | 人物在新画风下认不认得出是他；红绳、矛、圆盾还在 |
-| [x] | 一片战场 | 3.3 第一章的地表材质和气氛图，旧图 `art/originals/limestone.png`、`art/direction/nemea.png` 当参考 | 地面够不够亮、够不够干净，单位站上去跳不跳得出来 |
-| [x] | 一只怪物 | 0.7.1 铜羽鸟的概念图 | 神话感对不对 |
-
-2026-11-30 三组样张审核通过，主角与战场以此为画风基准，铜羽鸟采用 A 案。主角的[透明六格原画](art/direction/fresco-samples/alkas.png)保留右腕红绳、矛和圆盾。涅墨亚的[石灰岩地表](art/direction/fresco-samples/limestone.png)和[战场气氛图](art/direction/fresco-samples/nemea.png)一起看。铜羽鸟三案各有单只飞行、四只编队和落地收翅三种画面：[A 战神之鸟](art/direction/fresco-samples/bronze-bird-ares.png)、[B 锻炉之鸟](art/direction/fresco-samples/bronze-bird-forge.png)、[C 陶瓶之鸟](art/direction/fresco-samples/bronze-bird-vase.png)。
-
-[1-1 焚村试镜](art/direction/fresco-samples/review/1-1-hero.webp)用样张主角和石灰岩地表。3-1 在同一机位、同一格上比较[A 案](art/direction/fresco-samples/review/3-1-ares.webp)、[B 案](art/direction/fresco-samples/review/3-1-forge.webp)、[C 案](art/direction/fresco-samples/review/3-1-vase.webp)，[原尺寸局部](art/direction/fresco-samples/review/birds-at-24px.png)中每只鸟宽 24 像素。这批是静态样张试镜。
-
-#### [x] 0.8.1 我这边：渲染（2026-11-30 已改，见 0.1.3）
-
-2026-11-30 查到画面里把颜色压灰的几处，和样张一起改，改完截图对比：
-
-- 环境光是偏冷的蓝灰色、亮度 0.6（`prototype/view/battle_controller.gd`），整个画面被压暗发灰。改成明亮的暖白光，阴影用带颜色的偏群青。
-- 湖岸地面着色器把沙地的饱和度去掉了六成，泥和岩石又各乘了一道灰褐（`prototype/view/lerna_ground.gdshader`）。去掉。
-- 人物和立牌乘了 0.9 的暗色（`unit_view.gd`、`lerna_field.gd`），去掉。
-- 湖岸用的是 ambientCG 的照片贴图（`prototype/art/thirdparty/ambientcg/`），换成画的。
-- 水的颜色（`lerna_water.gdshader`）和第一章的地面着色器（`nemea_ground.gdshader`）一起校。
-
-只调亮、加饱和度试过，画面从土灰变成土橙，所以这一步必须和新的地面贴图一起做。
-
-#### [ ] 0.8.2 地面和场景（面积最大，样张通过后第一批）
-
-| 完成 | 东西 | 文件 | 说明 |
-|---|---|---|---|
-| [x] | 第一章地面 | [石灰岩](art/originals/limestone.png)、[崖壁](art/originals/cliff.png)、[村庄道具](art/originals/village.png)、[洞口](art/originals/cave.png) | 石灰岩沿用定稿。本轮复核通过。崖壁在 1-1 的亮地面下能读出岩层和高差，村庄废屋、断车、酒瓮缩小后轮廓分明，洞口在浅岩层之中清楚可辨。战场读取的两张地形 WebP 已同步，见[1-1 地形实机截图](art/direction/fresco-samples/review/1-1-terrain.webp)。 |
-| [x] | 勒拿五张地面 | [五张地表原画](art/originals/lerna-terrain/) | 已同步游戏贴图；焦土返工待复审，见 0.3.3 的 2-4 对比图。 |
-| [ ] | 湖岸地面 | `stymphalus-silt.png`，另替掉 ambientCG 的三张照片 | 珍珠白的湖岸、天青的水。照片已经不用了，先借勒拿的画提亮；水已改成天青 |
-| [ ] | 勒拿的神龛和三棵树 | `lerna-shrine.png`、`marsh-willow.png`、`marsh-alder.png`、`marsh-snag.png` | |
-| [ ] | 许德拉的身体 | `hydra_body.png` | 和许德拉一起改 |
-| [ ] | 铜钹两态 | `cymbal.png`、`cymbal-rest.png` | 不要渲染出来的木纹和铜面反光 |
-| [ ] | 营地和地标模型的贴图 | `prototype/art/camp/camp-pigments.jpg`，`prototype/art/landmarks/` 的模型 | 换贴图即可，模型不动 |
-| [ ] | 各章气氛图 | `art/direction/` 里的章节图 | 以后各章照它配色，所以要先改；第一章的[涅墨亚气氛图](art/direction/nemea.png)已采用定稿 |
-
-#### [ ] 0.8.3 人物（六格原画，第二批）
-
-战场上最常看到的先做。每张重做后我这边要重新出全套动作帧（走路、攻击、倒地、专招），所以一次交一个人的全部图。
-
-| 完成 | 谁 | 原图 |
-|---|---|---|
-| [ ] | 主角（含受火、半神、僭神三阶） | 六格已有（[样张](art/direction/fresco-samples/alkas.png)）。还要按样张的样子重画：`hero-gait.png`（行走 6 帧 × 正背）、`hero-attack.png`（攻击 4 帧 × 正背）、`hero-turn.png`（转身 8 个朝向）、`strike-keys.png` 里主角的两行（专招）、`hero-pixel-study/hero-brace.png`（举盾）。三阶的上色我这边从新图烘，不用画 |
-| [ ] | 阿塔兰忒、赫拉克勒斯、喀戎、美狄亚 | `figures.png`、`heracles-motion.png`、`medea.png` |
-| [ ] | 第一章敌人：劫掠者、弓手、头目、难民 | `bandit.png`、`bandit_archer.png`、`bandit_chief.png`、`refugee.png` |
-| [ ] | 野兽：狼、野猪、狮子 | `beasts.png`、`wolf-gait.png`、`wolf-attack.png` |
-| [ ] | 半人马 | `pholoe-centaurs.png`、`pholoe-centaurs-rear.png` |
-| [ ] | 六位支援英雄和三位营地人物 | `merc_*.png`、`idas.png`、`eurytion.png`、`npc_*.png`，五张 `*-support.png` |
-| [ ] | 第二章：沼蛇、巨蟹、女祭司、许德拉之首和断颈 | `marsh_snake.png`、`giant_crab.png`、`hera_priestess.png`、`hydra_head.png`、`hydra_stump.png` |
-| [ ] | 伊俄拉俄斯 | `iolaus.png` |
-
-怪物这一批同时按"神话感"重新想一遍外形，不只是换颜色：比如赫拉的女祭司身上带孔雀眼和石榴，许德拉的鳞片不要画写实，换成纹样。
-
-#### [ ] 0.8.4 半身像（21 张，第三批）
-
-`art/originals/portraits/` 全部 21 张，跟着各自的六格原画重做，拿新的六格当参考。
-
-#### 0.8.5 不用重做的
-
-- 图标（184 枚）：本来就是陶绘的单色剪影，颜色由游戏上。
-- 特效：本来就是亮色的像素特效。逐个看一遍，个别偏暗的（毒涎、焦桩）调亮即可。
-- 界面：陶瓶纹样的方向不变（营地和战斗界面的面板），等战场换完再看要不要提亮。
 
 ---
 
@@ -696,7 +518,7 @@ The colossal king of the Stymphalian birds: {鸟}, but huge, a great transverse 
 
 **共用的后半段**（下面每条提示词都以它结尾，已经写全，不用再拼）：
 
-> …in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+> …in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 
 设计上要注意：上战场的六位，武器种类不能变（剑、弓、斧、矛），否则攻击动作对不上；头部和主色要和所借用的敌人拉开。
 
@@ -705,13 +527,13 @@ The colossal king of the Stymphalian birds: {鸟}, but huge, a great transverse 
 不上战场，可以完全换体型。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same stout middle-aged Greek travelling merchant, round belly, short curly black beard, deep purple cloak pinned at one shoulder over a saffron tunic, a bulging pack of wares on his back and a small bronze hand scale hanging from his belt, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, holding out the hand scale to weigh coins. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same stout middle-aged Greek travelling merchant, round belly, short curly black beard, deep purple cloak pinned at one shoulder over a saffron tunic, a bulging pack of wares on his back and a small bronze hand scale hanging from his belt, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, holding out the hand scale to weigh coins. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 教习达蒙 `npc_drill`（先做）
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same old Greek drillmaster, lean and upright, grey beard, plain bronze helmet without a crest, undyed cream wool cloak, scarred bare forearms, a long wooden training staff, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle leaning on the staff, walking, striking downward with the staff. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same old Greek drillmaster, lean and upright, grey beard, plain bronze helmet without a crest, undyed cream wool cloak, scarred bare forearms, a long wooden training staff, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle leaning on the staff, walking, striking downward with the staff. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 领路人伊俄 `npc_guide`（先做）
@@ -719,7 +541,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 设计文档里没有写伊俄的性别和年龄，我按"年轻的女斥候"写的；不合适就改提示词里的 `young Greek woman scout`。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same young Greek woman scout, wiry build, sun-browned skin, madder red hood pushed back over braided dark hair, worn leather jerkin, short bow across her back and a coiled rope at her hip, dusty sandals, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle shading her eyes to look ahead, walking, pointing the way with an outstretched arm. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same young Greek woman scout, wiry build, sun-browned skin, madder red hood pushed back over braided dark hair, worn leather jerkin, short bow across her back and a coiled rope at her hip, dusty sandals, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle shading her eyes to look ahead, walking, pointing the way with an outstretched arm. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 伊达斯 `idas`（史诗，其次）
@@ -727,7 +549,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 墨塞涅的力士，自称世上最强壮的凡人。武器必须是斧。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same huge Greek strongman warrior, enormously broad shoulders and thick neck, bronze helmet with a tall black horsehair crest, saffron yellow cloak thrown back, bare chest crossed by a leather strap, heavy two-handed bronze axe, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with an overhead axe chop. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same huge Greek strongman warrior, enormously broad shoulders and thick neck, bronze helmet with a tall black horsehair crest, saffron yellow cloak thrown back, bare chest crossed by a leather strap, heavy two-handed bronze axe, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with an overhead axe chop. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 欧律提翁 `eurytion`（史诗，其次）
@@ -735,7 +557,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 半人马首领。四足，参考图用 `pholoe-centaurs.png`。武器必须是长矛。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same centaur chieftain, glossy black horse body, muscular bearded human torso, wild dark hair, a gold sash across the chest, long bronze-tipped spear, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, trotting, attacking with a spear thrust. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same centaur chieftain, glossy black horse body, muscular bearded human torso, wild dark hair, a gold sash across the chest, long bronze-tipped spear, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, trotting, attacking with a spear thrust. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 安开俄斯 `merc_captain`（稀有）
@@ -743,7 +565,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 阿卡迪亚人，披熊皮，使双刃斧。武器必须是斧。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same burly Arcadian Greek axeman, a brown bearskin worn over head and shoulders with the bear's muzzle as a hood, sea green tunic, thick bare arms, double-headed bronze axe, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with a wide axe swing. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same burly Arcadian Greek axeman, a brown bearskin worn over head and shoulders with the bear's muzzle as a hood, sea green tunic, thick bare arms, double-headed bronze axe, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with a wide axe swing. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 福洛斯 `merc_lancer`（稀有，2026-11-30 重交通过）
@@ -753,7 +575,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 返工：上一版和喀戎撞脸。喀戎是白发、白马身、蓝披布，福洛斯要全部避开：深色马身、深色须发、酒红披布。半身像跟着重出。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same gentle middle-aged centaur, dark bay horse body with black mane and tail, sun-browned lean human torso, short dark brown beard streaked with grey, dark curly hair bound with a vine wreath, a wine-red sash and a wineskin slung at his side, plain wooden lance, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, trotting, attacking with a lance thrust. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same gentle middle-aged centaur, dark bay horse body with black mane and tail, sun-browned lean human torso, short dark brown beard streaked with grey, dark curly hair bound with a vine wreath, a wine-red sash and a wineskin slung at his side, plain wooden lance, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, trotting, attacking with a lance thrust. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 伊菲克勒斯 `merc_sword`（普通）
@@ -761,7 +583,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 赫拉克勒斯的孪生兄弟，身上没有一滴神的血。武器必须是短剑。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same ordinary Theban Greek foot soldier, sturdy but unremarkable build, short brown hair, undyed linen tunic, blue scarf and blue headband, small round wooden shield and short iron sword, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with a sword cut. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same ordinary Theban Greek foot soldier, sturdy but unremarkable build, short brown hair, undyed linen tunic, blue scarf and blue headband, small round wooden shield and short iron sword, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with a sword cut. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [x] 法勒洛斯 `merc_archer`（普通）
@@ -769,7 +591,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 雅典的弓手，小时候被蛇缠住。武器必须是弓。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same slim Athenian Greek archer, pine green hood, tan leather jerkin, a quiver painted with a coiled snake, long recurved bow, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking by drawing the bow to the cheek. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same slim Athenian Greek archer, pine green hood, tan leather jerkin, a quiver painted with a coiled snake, long recurved bow, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking by drawing the bow to the cheek. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 ### 1.2 美狄亚补动作
@@ -779,7 +601,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 #### [x] 美狄亚完整原画 `medea`
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Colchian sorceress, tall and narrow, long dark robe with a saffron hem, black hair bound with a gold band, several small clay vials hanging from her belt, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, casting by snapping the wax seal of a vial and flinging fire seed in an arc with the other hand. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Colchian sorceress, tall and narrow, long dark robe with a saffron hem, black hair bound with a gold band, several small clay vials hanging from her belt, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, casting by snapping the wax seal of a vial and flinging fire seed in an arc with the other hand. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 ### 1.3 人物半身像
@@ -788,36 +610,36 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 
 **共用的后半段**（每条都已写全）：
 
-> …Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+> …Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 
 #### [x] 主角阿尔卡斯 `hero`
 
 ```
-A young Greek shepherd turned spearman, about twenty, sun-browned skin, short dark curls, a red cord tied round his right wrist, ochre cloak worn off one shoulder, the rim of a round shield at his back. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+A young Greek shepherd turned spearman, about twenty, sun-browned skin, short dark curls, a red cord tied round his right wrist, ochre cloak worn off one shoulder, the rim of a round shield at his back. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
 
 #### [x] 阿塔兰忒 `atalanta`
 
 ```
-A Greek huntress in her twenties, lean and alert, tawny hair tied back tightly, a short close-fitting cloak, the curve of a long bow and a slanted quiver behind her shoulder. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+A Greek huntress in her twenties, lean and alert, tawny hair tied back tightly, a short close-fitting cloak, the curve of a long bow and a slanted quiver behind her shoulder. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
 
 #### [x] 喀戎 `chiron`
 
 ```
-An old wise centaur healer shown from the human chest up, long grey hair and beard, kind tired eyes, a pale shawl over bare shoulders, the strap of a medicine bag across his chest. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+An old wise centaur healer shown from the human chest up, long grey hair and beard, kind tired eyes, a pale shawl over bare shoulders, the strap of a medicine bag across his chest. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
 
 #### [x] 美狄亚 `medea`
 
 ```
-A Colchian sorceress in her late twenties, sharp narrow face, black hair bound with a thin gold band, dark robe with a saffron edge, a small clay vial hanging from a cord at her collarbone. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+A Colchian sorceress in her late twenties, sharp narrow face, black hair bound with a thin gold band, dark robe with a saffron edge, a small clay vial hanging from a cord at her collarbone. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
 
 #### [x] 赫拉克勒斯 `heracles`
 
 ```
-The Greek hero Heracles as a weary man in his forties, massive bare shoulders, heavy brow, thick dark beard streaked with grey, a fresh wound bound with cloth on one arm, the knotted head of a wooden club resting on his shoulder. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+The Greek hero Heracles as a weary man in his forties, massive bare shoulders, heavy brow, thick dark beard streaked with grey, a fresh wound bound with cloth on one arm, the knotted head of a wooden club resting on his shoulder. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
 
 #### [x] 营地三人与六位英雄
@@ -849,7 +671,7 @@ The Greek hero Heracles as a weary man in his forties, massive bare shoulders, h
 
 **共用的后半段**：
 
-> …Single object, isolated, centered, seen from a high three-quarter angle about 35 degrees, plain flat mid-grey background, even soft light, no cast shadow, no ground, no people, no text. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, simple forms suitable for a low-poly game model.
+> …Single object, isolated, centered, seen from a high three-quarter angle about 35 degrees, plain flat mid-grey background, even soft light, no cast shadow, no ground, no people, no text. Hand-painted gouache look, broad earthy color planes, simple forms suitable for a low-poly game model.
 
 | 完成 | 道具 | 提示词的前半段（后面接共用的后半段） |
 |---|---|---|
@@ -927,7 +749,7 @@ A single game icon in the manner of ancient Greek black-figure vase painting: {�
 | 完成 | 名称 | 标识 | {主体} |
 |---|---|---|---|
 | [x] | 许德拉 | `boss_hydra` | `the Hydra, a serpent body with five rearing heads` |
-| [ ] | 铜羽鸟（2026-11-30 按新的鸟重出，见 0.7.5） | `boss_bird` | `a large bird with long scythe-shaped wings spread wide and a deeply forked tail, seen from below` |
+| [x] | 铜羽鸟 | `boss_bird` | `a great bird of prey with wings spread and metal-edged feathers` |
 | [x] | 米诺陶洛斯 | `boss_minotaur` | `the Minotaur standing, bull's head and horns on a man's body` |
 | [x] | 美杜莎 | `boss_medusa` | `Medusa standing in profile, a long robe, a mass of snakes for hair` |
 | [x] | 刻耳柏洛斯 | `boss_cerberus` | `Cerberus, a three-headed hound with a serpent tail` |
@@ -1174,7 +996,7 @@ A wide horizontal emblem for a game title in the manner of ancient Greek black-f
 商店页和宣传用的两版横图均为 1920×1080。无字版为 [pandora-key-art.png](art/originals/title/pandora-key-art.png)，宣传版为 [pandora-key-art-titled.png](art/originals/title/pandora-key-art-titled.png)。两版共用一幅画，宣传版在左侧天空叠放首页像素字标。[生成原稿](art/originals/title/pandora-key-art-source.png)保留原始尺寸。
 
 ```
-Key art for a tactical role-playing game set in mythic ancient Greece. A young spearman with a red cord on his wrist stands on a limestone ridge at dawn, seen from behind and slightly above, a round shield on his back; on the ground beside him lies a great broken storage jar. Far ahead, storm light gathers over a mountain crowned with white columns. Three companions stand a few steps behind him: a huntress with a long bow, an old centaur, a dark-robed sorceress. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, warm white limestone against a deep blue sky, visible brushwork, strong diagonal composition, wide 16:9 format. No text, no logo.
+Key art for a tactical role-playing game set in mythic ancient Greece. A young spearman with a red cord on his wrist stands on a limestone ridge at dawn, seen from behind and slightly above, a round shield on his back; on the ground beside him lies a great broken storage jar. Far ahead, storm light gathers over a mountain crowned with white columns. Three companions stand a few steps behind him: a huntress with a long bow, an old centaur, a dark-robed sorceress. Ancient Mediterranean gouache illustration, broad rich earthy colour planes, warm white limestone against a deep blue sky, visible brushwork, strong diagonal composition, wide 16:9 format. No text, no logo.
 ```
 
 <details>
@@ -1182,7 +1004,7 @@ Key art for a tactical role-playing game set in mythic ancient Greece. A young s
 
 ImageGen 参考图依次为 `portraits/hero.png`、`figures.png`、`pholoe-centaurs-rear.png` 和 `medea.png`，均来自 `art/originals/`。正式字标在出图后单独合成。
 
-> Paint the actual finished, full-bleed, 16:9 landscape store key art, landscape 2048×1152 if possible. Mythic ancient Greece at dawn. Imagine a painted book cover commissioned from the artist of these character originals, using the attached references for the EXACT character designs, cloth colours, builds, hair, materials and the bright flat fresco colouring of the new style. Ref 1 the curly-haired young hero's portrait. Ref 2, use only rows 1 and 2 (young spearman and huntress); ref 3 use ONLY the elderly silver-haired WHITE HORSE centaur in the bottom row; ref 4 Medea in burgundy. References are model sheets, NOT the scene layout. Only FOUR people in the entire picture. Make a single continuous narrative landscape image: from a slightly elevated viewpoint behind the party, a broad limestone spur cuts diagonally up from the lower right toward the middle of the frame. At its forward edge, just right of centre at x .57, the young curly dark-haired spearman pauses in a strong three-quarter rear silhouette. Dusty oxide-red chlamys and rough ivory short chiton, sandals, round bronze shield strapped to his BACK, one long straight wooden spear gripped in his right hand with an unmistakable red cord tied round his bare wrist, spare cord end in the wind. Make him a bold focal point with a little of his sunlit cheek visible. At his feet in the near foreground, a very LARGE broken open storage jar with warm clay interior, chipped rim, ochre and black Greek key bands, distinct hand-sized shards, hint of pale vapour crossing the rock. A few paces behind him, spaced from one another on the right slope, the companions in character: Atalanta (brown hair tied up, tawny layered hunter's cloak, quiver and longbow), Chiron (wise aged white-bearded centaur in teal drape, physically single body with a complete white dappled equine lower half and FOUR horse legs, no rider), Medea (dark curls and wine-coloured gold-edged robe, little earthenware vial, no staff). Let us recognize each silhouette at thumbnail scale; vary the angles of their heads and poses, unify by their shared gaze. Across a huge blue Aegean gulf far ahead, storm light strikes a distant mountain crowned with a cluster of white Greek columns under a break in the cloud, lending the party a destination. Dawn bronze highlights touch their windblown clothes while an indigo storm front occupies the sky. Strong clear silhouettes, vivid mineral colour planes (lapis, saffron, vermilion, malachite, gold) with luminous chalk-white limestone in the foreground, deep marine blue, ochre and iron red; clean dark outlines and flat fresco colour across rock, fabric and sky, coloured shadows, beautifully observed gestures. A mythic journey, ominous and hopeful. Compose a quiet middle-dark expanse of natural sky/sea on the LEFT third in its upper/middle area so a title can be added later without covering faces or temple. Let sky and sea feel like a convincing continuation of the terrain there, not an artificial graphic vignette or flat blank field. Wide horizontal premium narrative illustration with foreground, middle distance and far-off architecture. No text, letters, logo, UI, frame, watermarks, modern objects, figurine bases, pixelated edges or photographic/CGI gloss.
+> Paint the actual finished, full-bleed, 16:9 landscape store key art, landscape 2048×1152 if possible. Mythic ancient Greece at dawn. Imagine a painted book cover commissioned from the artist of these character originals, using the attached references for the EXACT character designs, cloth colours, builds, hair, materials and hand-painted gouache finish. Ref 1 the curly-haired young hero's portrait. Ref 2, use only rows 1 and 2 (young spearman and huntress); ref 3 use ONLY the elderly silver-haired WHITE HORSE centaur in the bottom row; ref 4 Medea in burgundy. References are model sheets, NOT the scene layout. Only FOUR people in the entire picture. Make a single continuous narrative landscape image: from a slightly elevated viewpoint behind the party, a broad limestone spur cuts diagonally up from the lower right toward the middle of the frame. At its forward edge, just right of centre at x .57, the young curly dark-haired spearman pauses in a strong three-quarter rear silhouette. Dusty oxide-red chlamys and rough ivory short chiton, sandals, round bronze shield strapped to his BACK, one long straight wooden spear gripped in his right hand with an unmistakable red cord tied round his bare wrist, spare cord end in the wind. Make him a bold focal point with a little of his sunlit cheek visible. At his feet in the near foreground, a very LARGE broken open storage jar with warm clay interior, chipped rim, ochre and black Greek key bands, distinct hand-sized shards, hint of pale vapour crossing the rock. A few paces behind him, spaced from one another on the right slope, the companions in character: Atalanta (brown hair tied up, tawny layered hunter's cloak, quiver and longbow), Chiron (wise aged white-bearded centaur in teal drape, physically single body with a complete white dappled equine lower half and FOUR horse legs, no rider), Medea (dark curls and wine-coloured gold-edged robe, little earthenware vial, no staff). Let us recognize each silhouette at thumbnail scale; vary the angles of their heads and poses, unify by their shared gaze. Across a huge blue Aegean gulf far ahead, storm light strikes a distant mountain crowned with a cluster of white Greek columns under a break in the cloud, lending the party a destination. Dawn bronze highlights touch their windblown clothes while an indigo storm front occupies the sky. Strong clear silhouettes, rich earthy color planes with warm chalk-white limestone in the foreground, deep marine blue, ochre and iron red; confident hand-painted dry gouache strokes across rock, fabric and sky, restrained paper tooth, beautifully observed gestures. A mythic journey, ominous and hopeful. Compose a quiet middle-dark expanse of natural sky/sea on the LEFT third in its upper/middle area so a title can be added later without covering faces or temple. Let sky and sea feel like a convincing continuation of the terrain there, not an artificial graphic vignette or flat blank field. Wide horizontal premium narrative illustration with foreground, middle distance and far-off architecture. No text, letters, logo, UI, frame, watermarks, modern objects, figurine bases, pixelated edges or photographic/CGI gloss.
 
 </details>
 
@@ -1199,7 +1021,7 @@ ImageGen 参考图依次为 `portraits/hero.png`、`figures.png`、`pholoe-centa
 | 完成 | 阶 | 文件名 | 接在共用前半段后面 |
 |---|---|---|---|
 | [x] | 凡人 | 现有原画 | 不用改 |
-| [x] | 受火（2026-11-30 重交通过） | `hero-tier1.png` | `the ochre cloak gains a broad band of bright blue along its whole hem, about a quarter of the cloak's width, and the spearhead turns pale blue-white as if faintly glowing. Do not change the face or the eyes. Everything else stays warm, human and mortal.` |
+| [x] | 受火（2026-11-30 重交通过） | `hero-tier1.png` | `the ochre cloak gains a broad band of bright blue along its whole hem, about a quarter of the cloak's width, and the spearhead turns pale blue-white as if faintly glowing. Do not change the face or the eyes. Everything else stays earthy and human.` |
 | [x] | 半神 | `hero-tier2.png` | `the cloak becomes deep blue with a gold border, the spearhead and shield rim become polished gold, and a thin rim of pale light outlines his whole figure. His skin is still warm and human.` |
 | [x] | 僭神 | `hero-tier3.png` | `nearly everything he wears and carries becomes blue and gold, his skin loses its warmth and turns pale as marble, his eyes glow faintly white, and thin threads of lightning cling to the spear. The red cord on his wrist remains the only warm colour left on him.` |
 
@@ -1222,7 +1044,7 @@ ImageGen 参考图依次为 `portraits/hero.png`、`figures.png`、`pholoe-centa
 #### [ ] 代达罗斯（工匠，第 4 章）
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same aging Greek craftsman and inventor, wiry, balding with a grey fringe, thick dust-covered leather apron, a square wooden frame of tools strapped to his back, a coil of cord and a bronze compass at his belt, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, kneeling to pull a cord taut and set a device. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same aging Greek craftsman and inventor, wiry, balding with a grey fringe, thick dust-covered leather apron, a square wooden frame of tools strapped to his back, a coil of cord and a bronze compass at his belt, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, kneeling to pull a cord taut and set a device. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [ ] 阿斯忒里俄斯（米诺陶洛斯，第 4 章）
@@ -1230,13 +1052,13 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 大型，占两格见方。敌我共用这一套原画。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Minotaur, a huge heavy man's body with a bull's head and wide horns, about twice the bulk of an ordinary warrior, head carried low so the horns form an arch, dark hide on the shoulders, a torn red loincloth, broken shackles on both wrists, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, charging with head lowered and one hoof scraping the ground. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Minotaur, a huge heavy man's body with a bull's head and wide horns, about twice the bulk of an ordinary warrior, head carried low so the horns form an arch, dark hide on the shoulders, a torn red loincloth, broken shackles on both wrists, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, charging with head lowered and one hoof scraping the ground. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [ ] 卡珊德拉（特洛伊的女祭司，第 5 章）
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Trojan priestess, slender, a long pale veil drawn low over half her forehead, white robe with a narrow purple border, bare arms, both hands empty and held slightly away from her sides, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, raising one open hand in warning while looking past the viewer. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Trojan priestess, slender, a long pale veil drawn low over half her forehead, white robe with a narrow purple border, bare arms, both hands empty and held slightly away from her sides, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, raising one open hand in warning while looking past the viewer. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [ ] 美杜莎（戈尔贡，第 5 章）
@@ -1244,7 +1066,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 朝向必须一眼读得出来。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Gorgon Medusa, a tall woman in a long dark green robe, her hair a dense dark mass of coiled snakes, a single line of pale light along the front of her face, eyes closed in the idle and walking poses, bare feet, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with the snakes turned toward the target and her eyes wide open. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Gorgon Medusa, a tall woman in a long dark green robe, her hair a dense dark mass of coiled snakes, a single line of pale light along the front of her face, eyes closed in the idle and walking poses, bare feet, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with the snakes turned toward the target and her eyes wide open. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [ ] 彭忒西勒亚（亚马逊女王，第 5–7 章）
@@ -1252,13 +1074,13 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 骑兵，按四足单位处理，参考图用半人马那一张。
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Amazon queen on horseback, a lean warrior woman in a short patterned tunic and trousers, crescent-shaped light shield, long cavalry lance, riding a bay horse with a cropped mane, rider leaning forward along the horse's neck so horse and rider form one long wedge, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, trotting, charging with the lance point lowered. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, horse and rider fit within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Amazon queen on horseback, a lean warrior woman in a short patterned tunic and trousers, crescent-shaped light shield, long cavalry lance, riding a bay horse with a cropped mane, rider leaning forward along the horse's neck so horse and rider form one long wedge, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, trotting, charging with the lance point lowered. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, horse and rider fit within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 #### [ ] 俄耳甫斯（歌者，第 6 章前）
 
 ```
-Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Thracian singer, a slight young man with long fair hair, pale blue mantle, a tortoiseshell lyre held so that his elbow and the lyre's arms frame a hollow ring, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, playing with one hand stilled on the strings and head tilted back. High overhead 35 degree orthographic. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, distinctive readable silhouette, full body plus instrument fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Thracian singer, a slight young man with long fair hair, pale blue mantle, a tortoiseshell lyre held so that his elbow and the lyre's arms frame a hollow ring, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, playing with one hand stilled on the strings and head tilted back. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus instrument fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
 ### 3.2 第 2 到第 8 章的敌人和首领
@@ -1270,8 +1092,8 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 | [x] | 2 | 沼蛇 | `large marsh water snake, thick mottled olive body, head raised to strike, half coiled` |
 | [x] | 2 | 巨蟹 | `giant marsh crab the size of a shield wall, dark green shell crusted with mud, one oversized claw` |
 | [x] | 2 | 赫拉的女祭司 | `priestess of Hera, stern woman in a white robe with a peacock-blue stole, tall diadem, a staff topped with a pomegranate` |
-| [x] | 3 | 铜羽鸟（2026-11-30 改成小鸟群，秃鹫这一版停用，见 0.7） | 见 0.7.2 |
-| [x] | 3 | 鸟云（3-2 的机关，原名鸟群） | `tight flock of five small dark marsh birds flying as one cluster` |
+| [x] | 3 | 铜羽鸟（2026-11-30 重交通过） | `Stymphalian bird, a heavy vulture-like bird of prey as tall as a man, short thick neck with a pale ruff, hooked bronze beak, every feather a plate of polished bronze with sharp edges, bronze talons, wings half raised. Not a heron, not a crane, no long legs, no long neck` |
+| [x] | 3 | 鸟群 | `tight flock of five small dark marsh birds flying as one cluster` |
 | [ ] | 3 | 沼地佣兵（改为大盾，见 0.6.2） | `Greek mercenary spearman of the marshes, mud-stained grey cloak, wide-brimmed felt hat, a huge hide-faced wicker body shield with arrows stuck in it, a long spear` |
 | [ ] | 4 | 克里特卫兵 | `Minoan palace guard, bare chest, tight waist belt, kilt with a blue wave pattern, tall figure-eight shield and short spear` |
 | [ ] | 4 | 青铜牛像 | `animated bronze statue of a bull, greenish patina, glowing seams at the joints` |
@@ -1296,12 +1118,12 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 
 **首领概念图共用的后半段**：
 
-> …Single full-figure creature design on a plain dark background, seen from a high three-quarter angle about 35 degrees. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, strong readable silhouette. No text.
+> …Single full-figure creature design on a plain dark background, seen from a high three-quarter angle about 35 degrees. Ancient Mediterranean gouache illustration, broad rich earthy colour planes, strong readable silhouette. No text.
 
 | 完成 | 章 | 首领 | 前半段 |
 |---|---|---|---|
 | [x] | 2 | [许德拉](art/direction/lerna-hydra.png) | `The Hydra of Lerna: a massive serpent body half sunk in a marsh pool with five long necks and heads, each head clearly separate so it can be struck off on its own; one neck stump is a wet glistening open wound, another is a seared matte black ring.` |
-| [x] | 3 | 铜羽鸟王（原[阿瑞斯的铜鹫](art/direction/stymphalus-bronze-vulture.png)，2026-11-30 改：秃鹫不用了） | 见 0.7.1 和 0.7.4 |
+| [x] | 3 | [阿瑞斯的铜鹫](art/direction/stymphalus-bronze-vulture.png) | `The bronze vulture of Ares: an enormous bird in flight, every feather a sharpened bronze blade, a thin bright line of light along the leading edge of its wings.` |
 | [x] | 5 | [美杜莎的两位姐妹](art/direction/gorgon-sisters.png) | `Stheno and Euryale, the two immortal Gorgon sisters: broad-shouldered winged women with tusked faces, snake hair, bronze hands, standing back to back.` |
 | [x] | 6 | [刻耳柏洛斯](art/direction/cerberus.png) | `Cerberus: a hound the size of a house with three distinct heads on three necks, a mane of small snakes, a serpent for a tail, standing before a dark gate.` |
 | [x] | 7 | [伊阿珀托斯](art/direction/tartarus-iapetus.png) | `The Titan Iapetus chained in Tartarus: a colossal kneeling figure of dark stone and iron, each limb held by a chain whose links grow larger toward the wall; a separate notch in the silhouette at each shoulder, wrist and knee marks a place that can be attacked.` |
@@ -1317,11 +1139,11 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 
 **地表材质共用的后半段**：
 
-> …Seamless tileable ground texture seen from directly above, flat even lighting with no cast shadows and no perspective, painted in bright flat fresco colours with a few clean strokes, no muddy browns or greys, 1024 by 1024. No objects, no plants standing up, no text.
+> …Seamless tileable ground texture seen from directly above, flat even lighting with no cast shadows and no perspective, hand-painted gouache look with visible brush marks, 1024 by 1024. No objects, no plants standing up, no text.
 
 **气氛图共用的后半段**：
 
-> …Tactical game battlefield seen from a high three-quarter angle about 35 degrees, terrain arranged in clear stepped levels so heights are easy to read. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic, visible brushwork, wide 16:9 format. No characters, no text, no grid.
+> …Tactical game battlefield seen from a high three-quarter angle about 35 degrees, terrain arranged in clear stepped levels so heights are easy to read. Ancient Mediterranean gouache illustration, broad colour planes, visible brushwork, wide 16:9 format. No characters, no text, no grid.
 
 | 完成 | 章 | 地表材质的前半段 | 气氛图的前半段 |
 |---|---|---|---|

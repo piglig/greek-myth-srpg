@@ -33,10 +33,9 @@ void fragment() {
 	vec3 paint = texture(stone,cell*.19).rgb;
 	float mottle = textureLod(stone,cell*.047+vec2(.31,.17),2.).g;
 	float grain = texture(stone,cell*.61).r;
-	// The painted limestone is honey and chalk as drawn (art/originals/limestone.png); only
-	// a touch toward cream, so the ground stays one surface under the mottling.
+	// Pull the painted stone toward pale cream so warm skin and cloth stand clear of it.
 	float value = dot(paint,vec3(.2126,.7152,.0722));
-	paint = mix(paint,vec3(value)*vec3(1.08,1.02,.90),.10);
+	paint = mix(paint,vec3(value)*vec3(1.08,1.02,.90),.42);
 	vec3 ground = paint*mix(vec3(.86,.81,.75),vec3(1.10,1.07,1.01),smoothstep(.42,.74,mottle));
 	ground *= .93+.14*grain;
 	float rise = clamp(p.y/2.25,0.,1.);
@@ -85,7 +84,6 @@ void fragment() {
 		base = pigment_bands(base,20.);
 	}
 	float margin = max(max(-p.x,p.x-field_size.x),max(-p.z,p.z-field_size.y));
-	// Beyond the field the land falls back into a blue-violet shade, not a grey one.
-	base *= mix(vec3(1.0),vec3(0.66,0.68,0.86),smoothstep(0.0,4.5,margin));
+	base *= mix(vec3(1.0),vec3(0.55,0.63,0.61),smoothstep(0.0,4.5,margin));
 	ALBEDO = base*field_daylight(p.xz,TIME);
 }
