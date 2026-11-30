@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" fill="white">
+  <title>羽刃</title>
+  <g transform="rotate(-28 32 32)">
+    <path d="M36 26c0-11 3-17 8-17s9 7 9 18l-4 1c0-8-2-14-5-14-2 0-4 5-4 11Zm0 13 4-1c0 7 2 12 4 12 3 0 5-6 5-13l4-1c0 11-3 20-9 20-4 0-8-7-8-17Z"/>
+    <path fill-rule="evenodd" d="m1 35 8-5-2-5 9 1-4-7c9 1 17 4 23 10l9 2 19 1-17 4-11-1c-5 5-12 8-23 11l5-7-11 3 5-7-9 3Zm12-3 6 2 13-4-13 1Z"/>
+  </g>
+</svg>

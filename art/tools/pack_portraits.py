@@ -31,6 +31,7 @@ BY_HAND = {
     'giant_crab': (.51, .40, .94),
     'marsh_snake': (.68, .22, .55),
     'hydra_head': (.66, .36, .62),
+    'stymphalian_bird': (.54, .32, .77),
     'ares_vulture': (.55, .43, .79),
     'marsh_merc': (.55, .41, .65),
     'marsh_merc_leader': (.56, .43, .67),

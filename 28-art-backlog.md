@@ -523,12 +523,14 @@ The shadow of a dense flock of small birds cast on the ground, seen from directl
 
 | 完成 | 东西 | 文件 | 说明 |
 |---|---|---|---|
-| [ ] | 铜羽鸟半身像 | `portraits/stymphalian_bird.png` | 回合条和单位卡现在是从战斗小人上裁的头，放大发糊。提示词见下 |
-| [ ] | 「羽刃」图标 | `feather_blade` | 圣物铜羽的主动招式。套图标模板，{主体}为 `a sharp bronze feather flying point-first straight through a small round target` |
+| [x] | 铜羽鸟半身像 | `portraits/stymphalian_bird.png` | 回合条和单位卡使用独立头像圆章。提示词见下 |
+| [x] | 「羽刃」图标 | `feather_blade` | 圣物铜羽的主动招式。套图标模板，{主体}为 `a sharp bronze feather flying point-first straight through a small round target` |
 
 ```
 A Stymphalian bird, a heavy vulture-like bird of prey with feathers of polished gold-brown bronze each with a sharp edge, a pale ruff round a short thick neck, hooked bronze beak, head turned three-quarters toward the viewer. Head and upper body only, three-quarter view. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
+
+2026-11-30 已交[铜羽鸟半身像](art/originals/portraits/stymphalian_bird.png)和[羽刃图标](art/originals/icons/feather_blade.png)，待美术复审。已在 3-1 检查单位卡和回合条的头像裁切；羽刃已用菜单的 24 像素绘制函数与铜羽、羽雨并排检查，招式接入待玩法实现。[界面对照](art/originals/stymphalian-bird-ui-review.webp)
 
 试炼 3-T「三人渡湖」只用现有的人物和湖岸。渡湖靠什么落脚（栈桥、浮木还是浅滩上的石头）等这一场的规则定了再写。
 
