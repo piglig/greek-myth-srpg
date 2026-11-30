@@ -597,7 +597,9 @@ The colossal king of the Stymphalian birds: {鸟}, but huge, a great transverse 
 | [ ] | 一片战场 | 3.3 第一章的地表材质和气氛图，旧图 `art/originals/limestone.png`、`art/direction/nemea.png` 当参考 | 地面够不够亮、够不够干净，单位站上去跳不跳得出来 |
 | [ ] | 一只怪物 | 0.7.1 铜羽鸟的概念图 | 神话感对不对 |
 
-样张交来，我接进 1-1 和 3-1 截图给你看。你点头之后再按下面的先后批量做。
+2026-11-30 三组样张已出，待定稿。主角的[透明六格原画](art/direction/fresco-samples/alkas.png)保留右腕红绳、矛和圆盾。涅墨亚的[石灰岩地表](art/direction/fresco-samples/limestone.png)和[战场气氛图](art/direction/fresco-samples/nemea.png)一起看。铜羽鸟三案各有单只飞行、四只编队和落地收翅三种画面：[A 战神之鸟](art/direction/fresco-samples/bronze-bird-ares.png)、[B 锻炉之鸟](art/direction/fresco-samples/bronze-bird-forge.png)、[C 陶瓶之鸟](art/direction/fresco-samples/bronze-bird-vase.png)。
+
+[1-1 焚村试镜](art/direction/fresco-samples/review/1-1-hero.webp)用样张主角和石灰岩地表。3-1 在同一机位、同一格上比较[A 案](art/direction/fresco-samples/review/3-1-ares.webp)、[B 案](art/direction/fresco-samples/review/3-1-forge.webp)、[C 案](art/direction/fresco-samples/review/3-1-vase.webp)，[原尺寸局部](art/direction/fresco-samples/review/birds-at-24px.png)中每只鸟宽 24 像素。这批是静态样张试镜，确认画风和鸟形后再按下面的先后批量做。
 
 #### 0.8.1 我这边：渲染（不用等美术）
 
