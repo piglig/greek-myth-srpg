@@ -21,7 +21,7 @@
 
 第一批交付已审核，大部分通过。下面几项退回重做，对应条目已改回未完成，提示词已更新。
 
-> 所有待返工的条目都在原位置标了 **【返工】**，在本文搜「返工】」就能逐条找到，重画交付、审核通过后去掉标记并打勾。2026-11-30 复审后还剩 2 处：焦土、碎阵图标（见 0.1.2）。
+> 所有待返工的条目都在原位置标了 **【返工】**，在本文搜「返工】」就能逐条找到，重画交付、审核通过后去掉标记并打勾。2026-11-30 复审后有 2 处退回：焦土、碎阵图标（见 0.1.2）。两项已按水粉规格重交，待复审。
 
 
 | 项 | 位置 | 原因 |
@@ -87,7 +87,7 @@
 - 许德拉身体：`art/tools/bake_lerna_props.py` 烘成立牌（4 格宽），盖在 2-5 中央岩台的顶上，脚点放在岩台靠镜头的那条边，相机转动时跟着换边。
 - 铜羽鸟：按 `art/tools/bake_lerna.py` 重新出帧（需要 agent-sprite-forge 25203d0），替换上一版的水鸟。
 - 受火：蓝带原来只占披风的中间色调，映射出来是一整块平的亮青。`art/tools/bake_divinity.py` 把这段亮度拉开，褶子有了明暗，颜色略深，战场上仍然一眼能和凡人分开。九张图集和六格原画已重出。
-- 支援登场：召援时换上本人的 `support.png`，依次播放登场（从远离目标的一侧跑进来）、出手、离场三格。福洛斯的还没画，仍按原来的办法顶替。交来的 `support.png` 上排朝右，和其他动作表（上排朝左）方向相反，游戏里翻转显示，以后照这个方向交即可。
+- 支援登场：召援时换上本人的 `support.png`，依次播放登场（从远离目标的一侧跑进来）、出手、离场三格。当批福洛斯使用通用动作；后续已交专用图集，见 0.4。交来的 `support.png` 上排朝右，和其他动作表（上排朝左）方向相反，游戏里翻转显示，以后照这个方向交即可。
 - 3-1 铜钹：烘成立牌，和人物同一像素密度，敲过换成暗的那张；敲响时播放新的声波特效；指令图标换成敲铜钹；「落地」加进单位头顶的状态小标。
 - 焦土：退回期间先用这一版（至少不显格子）。游戏读取的 `ash.webp` 原来存成了无损，1.18 MB，已改成和同组一样的有损压缩（约 100 KB）。
 
@@ -229,6 +229,8 @@ A small ruined Greek shrine on a low stone platform of two worn steps: four slim
 
 2026-11-25 原画交付：[神龛](art/originals/lerna-shrine.png)、[垂柳](art/originals/marsh-willow.png)、[黑桤木](art/originals/marsh-alder.png)、[枯树](art/originals/marsh-snag.png)各为一张透明 PNG。[干岸](art/originals/lerna-terrain/lerna-sand.png)、[湿泥](art/originals/lerna-terrain/lerna-mud.png)、[岸壁断面](art/originals/lerna-terrain/lerna-bank.png)、[林地](art/originals/lerna-terrain/lerna-litter.png)、[焦土](art/originals/lerna-terrain/lerna-ash.png)各为 1024×1024，已检查 2×2 平铺。第 3.3 节的旧版湿泥仍在原位置。勾选范围为场景原画和地表贴图。2026-11-26 五张地表、神龛和三棵树都已接入（焦土退回重画，先用着这一版），见 0.1.1。
 
+2026-11-30 [焦土水粉原画](art/originals/lerna-terrain/lerna-ash.png)已重交，保留返工标记待复审。2×2 平铺已检查，原画灰度标准差约 16，湿泥与林地约 11–12。[2-4 同机位对照](art/originals/lerna-terrain/ash-battle-review.webp)左为点火前，右为投火油罐两回合后。
+
 ### 0.3.4 特效
 
 按 2.2 的特效模板出。
@@ -299,13 +301,15 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same burly Arcadian Greek axeman, a brown bearskin worn over head and shoulders with the bear's muzzle as a hood, sea green tunic, thick bare arms, double-headed bronze axe, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns striding in with the axe resting on one shoulder, the axe raised high overhead in both hands at the top of a huge downward chop, the axe buried low after the blow with the body bent over it. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
-#### [ ] 福洛斯「驮行」 `merc_lancer/support.png`
+#### [x] 福洛斯「驮行」 `merc_lancer/support.png`
 
 冲进来把一个同伴接上背，驮到几格外放下。第二格背上要留出一个人的位置，同伴由游戏另外叠上去，不要画进图里。参考图：`art/originals/merc_lancer.png`。
 
 ```
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same gentle middle-aged centaur, dark bay horse body with black mane and tail, sun-browned lean human torso, short dark brown beard streaked with grey, dark curly hair bound with a vine wreath, a wine-red sash and a wineskin slung at his side, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns galloping in with one arm reaching forward and down to offer a hand, standing braced with the horse back level and empty and the human torso twisted round holding the wineskin out behind him, cantering away with the lance tucked under one arm. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
+
+已交[驮行六格](art/originals/merc_lancer-support.png)和[战场动作](prototype/art/pixel/merc_lancer/support.png)。接人一格留空马背，已在 1-4 召援时核对该图集的加载与显示。
 
 #### [x] 伊达斯「碎阵」 `idas/support.png`
 
@@ -323,7 +327,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same centaur chieftain, glossy black horse body, muscular bearded human torso, wild dark hair, a gold sash across the chest, long bronze-tipped spear, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns rearing up on the hind legs with the spear raised before the charge, at full gallop with all four hooves off the ground and the spear couched level and pointing straight ahead, at full gallop looking back over the shoulder with the spear still level. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
-#### [ ] 六枚召援图标（通过 4/6：碎阵退回，驮行未出）
+#### [ ] 六枚召援图标（通过 4/6，碎阵与驮行已交待复审）
 
 按 2.1 的图标模板出。战斗里主角的招式菜单上用。
 
@@ -332,9 +336,11 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 | [x] | 并肩（伊菲克勒斯） | `sup_iphicles` | `a round shield held up in front of a smaller figure's outline` |
 | [x] | 远射（法勒洛斯） | `sup_phalerus` | `a single arrow in a high arc over a distant hill line` |
 | [x] | 劈盾（安开俄斯） | `sup_ancaeus` | `a double-headed axe splitting a round shield in two` |
-| [ ] | 驮行（福洛斯） | `sup_pholus` | `a centaur in profile with a small rider on his back` |
+| [x] | 驮行（福洛斯，已交待复审） | `sup_pholus` | `a centaur in profile with a small rider on his back` |
 | [ ] | **【返工】** 碎阵（伊达斯）（2026-11-30 退回：裂纹画成了闪电） | `sup_idas` | `an axe head driven into a flat ground line, three jagged cracks running outward along the ground from where it struck, the cracks lying on the ground and not floating in the air, no arrow tips on the cracks, nothing that looks like lightning` |
 | [x] | 冲锋（欧律提翁） | `sup_eurytion` | `a level spear with three speed lines behind it` |
+
+本轮重交[碎阵](art/originals/icons/sup_idas.png)，补交[驮行](art/originals/icons/sup_pholus.png)。[24 像素并排检查](art/originals/support-study/support-icons-24.png)使用游戏菜单的图标绘制函数，上排原尺寸，下排放大；碎阵与雷步、雷躯同列检查。
 
 2026-11-30 已交付伊菲克勒斯、法勒洛斯、安开俄斯、伊达斯、欧律提翁的支援原画和召援图标。五张原画位于 `art/originals/<形象标识>-support.png`，各为 1536×1024。各形象目录中的 `support.png` 为 3×2 透明像素图集，单帧 160×128，上排朝右、下排背面朝左。已对照原画核对 30 个姿势的动作、兵器和格边。五枚图标按技能标识导出 256×256 透明 PNG 及游戏 SVG，并用 Godot 招式菜单的绘制函数逐枚检查 24×24 剪影。[原画、六格动作与图标对照](art/originals/support-study/poses-and-icons.png)
 
@@ -379,13 +385,21 @@ Single game prop on transparent background, high overhead 35 degree orthographic
 
 人物和怪物的六格按 6.1 交，半身像按 6.2，图标套 2.1 的图标模板，特效套 2.2 的特效模板。
 
+2026-11-30 已按水粉规格交付三组角色原画，待复审。每组六格为 1536×1024，半身像为 640×800，已核对格边、持械方向与单位卡圆章。
+
+| 角色 | 六格 | 半身像 |
+|---|---|---|
+| 阿瑞斯的铜鹫 | [盘旋、俯冲、落地](art/originals/ares_vulture.png) | [暗红铜羽与刀冠](art/originals/portraits/ares_vulture.png) |
+| 沼地佣兵 | [举盾、行进、盾上刺矛](art/originals/marsh_merc.png) | [宽檐毡帽与蒙皮大盾](art/originals/portraits/marsh_merc.png) |
+| 佣兵队长 | [待机、行进、弯刀下劈](art/originals/marsh_merc_leader.png) | [旧铜盔与猩红披带](art/originals/portraits/marsh_merc_leader.png) |
+
 ### 0.6.1 阿瑞斯的铜鹫（3-4 首领）
 
 占 2×2 格，飞在天上。每回合沿一条直线俯冲，俯冲完落地一回合，**落地那一回合是玩家打它的窗口**，所以落地的样子要一眼看得出"它下来了、能打了"。每三回合下一次羽雨。概念图 `art/direction/stymphalus-bronze-vulture.png` 当参考图一起给。
 
 它和普通的铜羽鸟是同一种鸟，但要一眼分得开：铜羽鸟是金褐色、浅色颈羽、一人高；铜鹫是**暗红铜色**（阿瑞斯的颜色，干血一样的红），颈羽也是暗色，比人大一倍多，翼前缘有一道细亮线，头顶一簇刀片一样竖起的羽冠。
 
-#### [ ] 六格原画 `ares_vulture`
+#### [x] 六格原画 `ares_vulture`
 
 三列是**盘旋、俯冲、落地**，没有行走。落地那一格：双翼半张、拖在地上，胸口起伏，头压低，像在喘气。
 
@@ -393,7 +407,7 @@ Single game prop on transparent background, high overhead 35 degree orthographic
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same colossal bronze vulture of the war god Ares, more than twice the height of a man, a heavy vulture-like bird of prey with feathers of dark blood-red bronze, every feather a sharpened blade, a thin bright line of light along the leading edge of each wing, a dark ruff and a crest of blade-like feathers standing up on its head, hooked dark bronze beak, eyes like embers, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns hovering with wings spread wide and talons tucked, diving steeply with wings swept back and head thrust forward, landed heavily on the ground with wings half open and dragging, head low and chest heaving, exposed. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
-#### [ ] 半身像 `portraits/ares_vulture.png`
+#### [x] 半身像 `portraits/ares_vulture.png`
 
 ```
 The colossal bronze vulture of Ares, feathers of dark blood-red bronze each a sharpened blade, a dark ruff, a crest of blade-like feathers on its head, hooked dark bronze beak, eyes like embers, head turned three-quarters toward the viewer. Head and upper body only, three-quarter view. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
@@ -420,7 +434,7 @@ The colossal bronze vulture of Ares, feathers of dark blood-red bronze each a sh
 
 ### 0.6.2 沼地佣兵与队长（3-3）
 
-#### [ ] 沼地佣兵 `marsh_merc`（六格 + 半身像）
+#### [x] 沼地佣兵 `marsh_merc`（六格 + 半身像）
 
 凡人，拿**大盾**：正面不吃远程，只能绕到侧面和背后打。盾要大到一眼看出"正面射不进去"：从下巴挡到小腿，盾面上插着两三支没射进去的箭。武器是矛，攻击时从盾上方刺出，盾不放下。灰色披风、宽檐毡帽，和第一章的山贼拉开。
 
@@ -434,7 +448,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 A Greek mercenary spearman of the marshes, weathered face with a short grizzled beard, wide-brimmed felt hat, mud-stained grey cloak, the rim of a huge hide-faced wicker shield at his shoulder. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
 
-#### [ ] 佣兵队长 `marsh_merc_leader`（六格 + 半身像）
+#### [x] 佣兵队长 `marsh_merc_leader`（六格 + 半身像）
 
 3-3 的击杀目标，要在一群灰色的佣兵里一眼找到：猩红腰带、推到头顶的旧科林斯盔、络腮胡。他不拿大盾（拿大盾的话这一关就成了磨盾），用弯刀和小圆盾，攻击动作按剑。
 
@@ -1094,7 +1108,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 | [x] | 2 | 赫拉的女祭司 | `priestess of Hera, stern woman in a white robe with a peacock-blue stole, tall diadem, a staff topped with a pomegranate` |
 | [x] | 3 | 铜羽鸟（2026-11-30 重交通过） | `Stymphalian bird, a heavy vulture-like bird of prey as tall as a man, short thick neck with a pale ruff, hooked bronze beak, every feather a plate of polished bronze with sharp edges, bronze talons, wings half raised. Not a heron, not a crane, no long legs, no long neck` |
 | [x] | 3 | 鸟群 | `tight flock of five small dark marsh birds flying as one cluster` |
-| [ ] | 3 | 沼地佣兵（改为大盾，见 0.6.2） | `Greek mercenary spearman of the marshes, mud-stained grey cloak, wide-brimmed felt hat, a huge hide-faced wicker body shield with arrows stuck in it, a long spear` |
+| [x] | 3 | 沼地佣兵（改为大盾，见 0.6.2） | `Greek mercenary spearman of the marshes, mud-stained grey cloak, wide-brimmed felt hat, a huge hide-faced wicker body shield with arrows stuck in it, a long spear` |
 | [ ] | 4 | 克里特卫兵 | `Minoan palace guard, bare chest, tight waist belt, kilt with a blue wave pattern, tall figure-eight shield and short spear` |
 | [ ] | 4 | 青铜牛像 | `animated bronze statue of a bull, greenish patina, glowing seams at the joints` |
 | [ ] | 4 | 迷宫祭司 | `Cretan labyrinth priest, long layered skirt, bare shoulders, bull-horn headdress, a double axe held upright like a standard` |
