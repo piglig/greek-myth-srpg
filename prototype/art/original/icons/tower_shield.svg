@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" fill="white">
+  <title>大盾</title>
+  <path fill-rule="evenodd" d="M6 13Q9 4 22 3Q36 3 41 13L40 49Q38 58 23 62Q8 57 6 49ZM11 15Q16 7 26 8Q15 12 14 19L14 45 11 48ZM23 33l18-12v7L25 37Zm2 12 15-10v7l-13 7Z"/>
+  <path d="m26 31 22-16 1-6 10-6-2 7 6-1-10 10-5-1-21 16Zm2 13 22-13 2-6 9-4-3 6 5 1-10 7-4-1-20 13Z"/>
+</svg>

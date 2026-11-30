@@ -26,6 +26,7 @@ PROPS = {
     # As tall as a man. Both states share the frame, so they bake to the same size.
     'cymbal': ('cymbal.png', 1.2, 32),
     'cymbal_rest': ('cymbal-rest.png', 1.2, 32),
+    'palisade': ('palisade.png', 2.4, 32),
     'lake_hut': ('lake-hut.png', 3.4, 40),
     'lake_poplar': ('lake-poplar.png', 1.85, 32),
     'feather_snag': ('feather-snag.png', 2.1, 32),

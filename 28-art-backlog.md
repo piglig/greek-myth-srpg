@@ -413,22 +413,24 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 The colossal bronze vulture of Ares, feathers of dark blood-red bronze each a sharpened blade, a dark ruff, a crest of blade-like feathers on its head, hooked dark bronze beak, eyes like embers, head turned three-quarters toward the viewer. Head and upper body only, three-quarter view. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
 
-#### [ ] 三个特效
+#### [x] 三个特效
 
 | 完成 | 特效 | 文件名 | {内容} | {帧数} | 循环 |
 |---|---|---|---|---|---|
-| [ ] | 俯冲划过的轨迹 | `dive_streak.png` | `a long straight streak of dark red-bronze light crossing the frame from left to right, trailing a spray of small sharp bronze sparks that fall and fade` | 8 | 否 |
-| [ ] | 羽雨落地 | `feather_fall.png` | `several sharp bronze feathers falling point-first from the top of the frame and sticking upright into the ground with a small burst of dust, then glinting once` | 10 | 否 |
-| [ ] | 重重落地扬起的尘 | `landing_dust.png` | `a low wide ring of pale dust and a few bronze feathers thrown out sideways along the ground, settling` | 8 | 否 |
+| [x] | 俯冲划过的轨迹 | `dive_streak.png` | `a long straight streak of dark red-bronze light crossing the frame from left to right, trailing a spray of small sharp bronze sparks that fall and fade` | 8 | 否 |
+| [x] | 羽雨落地 | `feather_fall.png` | `several sharp bronze feathers falling point-first from the top of the frame and sticking upright into the ground with a small burst of dust, then glinting once` | 10 | 否 |
+| [x] | 重重落地扬起的尘 | `landing_dust.png` | `a low wide ring of pale dust and a few bronze feathers thrown out sideways along the ground, settling` | 8 | 否 |
 
-#### [ ] 两枚图标
+#### [x] 两枚图标
 
 招式说明和预告提示里用。
 
 | 完成 | 名称 | 标识 | {主体} |
 |---|---|---|---|
-| [ ] | 俯冲 | `dive` | `a bird with wings swept back diving down along a straight line` |
-| [ ] | 羽雨 | `feather_rain` | `three sharp feathers falling point-down in a row` |
+| [x] | 俯冲 | `dive` | `a bird with wings swept back diving down along a straight line` |
+| [x] | 羽雨 | `feather_rain` | `three sharp feathers falling point-down in a row` |
+
+2026-11-30 已交三张 96×96 单帧横排序列，均单次播放：俯冲 8 帧、20 帧/秒；羽雨 10 帧、15 帧/秒；落地扬尘 8 帧、16 帧/秒。俯冲与羽雨图标已用菜单的 24 像素绘制函数检查。待美术复审、关卡接入。[逐帧与图标对照](art/originals/stymphalus-combat-review.png)
 
 首领剪影 `boss_bird`（2.1）已有，夺圣物界面沿用。
 
@@ -460,19 +462,21 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 A hard-bitten Greek mercenary captain in his forties, thick black beard, a battered bronze Corinthian helmet pushed back on top of his head, grey cloak with a scarlet sash across the chest. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
 
-#### [ ] 一枚图标
+#### [x] 一枚图标
 
 | 完成 | 名称 | 标识 | {主体} |
 |---|---|---|---|
-| [ ] | 大盾（特性：正面不吃远程） | `tower_shield` | `a tall oblong shield seen from the front with two arrows stuck in it` |
+| [x] | 大盾（特性：正面不吃远程） | `tower_shield` | `a tall oblong shield seen from the front with two arrows stuck in it` |
 
-#### [ ] 木栅 `palisade.png`（单张）
+#### [x] 木栅 `palisade.png`（单张）
 
 营地的帐篷、矛架、火盆模型（1.4）直接搬进佣兵营用，不用另画，只缺营地外围的一段木栅。按 0.3.3 的做法烘成立牌，沿营地边上排一圈。
 
 ```
 A short section of a rough military palisade, eight sharpened wooden stakes of uneven height lashed together with rope and leaning slightly outward, two diagonal props behind it, seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Ancient Mediterranean gouache illustration, broad colour planes, visible brushwork. Transparent background, the whole thing inside the picture with empty margin on every side. No ground plane, no characters, no text.
 ```
+
+2026-11-30 已交[木栅原画](art/originals/palisade.png)、160×95 战场立牌及[大盾图标](art/originals/icons/tower_shield.png)。已检查木栅连续排列与大盾在 24 像素下的盾面和两支箭，待美术复审、关卡接入。
 
 ### 0.6.3 鸟群的零件（3-2）
 

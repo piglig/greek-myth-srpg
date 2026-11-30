@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" fill="white">
+  <title>羽雨</title>
+  <defs><path id="quill" d="M9 0h3v7l5 3 1 10-5-3 4 7-1 5-5-4 3 8-7 13-5-16 1-6 5-5-6 2 1-8 6-7Z"/></defs>
+  <use href="#quill" x="2" y="8"/>
+  <use href="#quill" x="23" y="15"/>
+  <use href="#quill" x="44" y="3"/>
+</svg>
