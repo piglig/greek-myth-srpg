@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
-  <g fill="white">
-    <path fill-rule="evenodd" d="m22 14 21 12-5 8q-7 10-17 4l-7 9 5 5-4 4-14-9 3-5 5 2 8-10q-8-8 5-21Zm2 6-2 4 15 8 2-4Z"/>
-    <path d="m43 28 9 2 6 9-5 4-5-9-7-2Z"/><circle cx="55" cy="50" r="4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64" fill="white">
+  <title>不信预言</title>
+  <g transform="translate(0 1) scale(.92) rotate(48 28 29)">
+    <path fill="none" stroke="white" stroke-width="4" d="M17 22C2 6 0 29 18 32m22-10c15-16 17 7-1 10"/>
+    <path d="M15 17h28q0 15-11 19v8l8 2v4H18v-4l8-2v-8Q15 32 15 17Z"/>
   </g>
+  <path d="M44 44q-2 4-5 6-3 4 1 6 7 2 4-12Zm13-7q-2 4-5 6-3 4 1 6 7 2 4-12Zm0 15q-2 3-5 5-3 4 1 5 7 1 4-10Z"/>
 </svg>

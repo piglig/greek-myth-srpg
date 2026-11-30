@@ -500,6 +500,8 @@ The Greek hero Heracles as a weary man in his forties, massive bare shoulders, h
 - 伊达斯：和其他半身像用同一构图。在提示词末尾加 `Head and shoulders bust with clear empty margin on all four sides, the figure fading out softly at the chest, nothing touching the edge of the frame, the helmet crest fully inside the picture.`
 - 福洛斯：按 1.1 里改过的外貌重出（深色须发、藤叶冠、酒红披布）。
 
+2026-11-30 已重交[伊达斯半身像](art/originals/portraits/idas.png)，待美术复审。已与安开俄斯、欧律提翁并排放入同尺寸的 168×210 卡框检查。黑马鬃盔缨、斧刃和两肩均在画内，胸口下缘以水粉笔触渐隐，四边留透明空白。游戏卡面和圆章裁图已同步。
+
 ### 1.4 营地场景
 
 十件营地模型已完成，位于 `prototype/art/camp/`，共用 `camp-pigments.jpg` 基础色贴图。行商帐边陈列双耳瓶与黑绘陶罐，教习身后是矛架、圆盾和兽皮架。营火使用炭火盆，后方的小祭坛与青铜鼎共用一处空地。
@@ -527,7 +529,9 @@ The Greek hero Heracles as a weary man in his forties, massive bare shoulders, h
 
 ### 2.1 图标
 
-本节 162 项已完成，采用项目原创的希腊陶绘单色剪影，尺寸规格见 6.3。
+本节 162 项均已交付，采用项目原创的希腊陶绘单色剪影，尺寸规格见 6.3。
+
+2026-11-30 已重交五枚退回图标，待美术复审。按游戏的 24×24 二值剪影检查了低踢的屈腿与弧线、射向甲片 V 形缺口的箭、两半盾之间的斧刃、侧倒双耳酒杯的三滴酒，以及单孔且缺角的弯折铜片。[游戏 SVG](prototype/art/original/icons/) 和 [256×256 透明 PNG](art/originals/icons/) 已同步。
 
 **图标模板**（所有图标共用，把 `{主体}` 换成表里的英文）：
 
