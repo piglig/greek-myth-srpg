@@ -482,7 +482,7 @@ A short section of a rough military palisade, eight sharpened wooden stakes of u
 
 鸟群的六格（五只小鸟一团）已有。方案里鸟群占 2×2 格、没有生命，停在谁头上谁就每回合受伤，被铜钹驱散。先把现有的图放大到 2×2 试，太稀的话再出一张更大的群。另外缺：
 
-#### [ ] 鸟群投在地上的影子 `flock_shadow.png`
+#### [x] 鸟群投在地上的影子 `flock_shadow.png`
 
 标出 2×2 的范围：谁站在影子里谁挨啄。从正上方看，透明底，深色半透明。
 
@@ -490,12 +490,16 @@ A short section of a rough military palisade, eight sharpened wooden stakes of u
 The shadow of a dense flock of small birds cast on the ground, seen from directly above: many small dark bird-shaped shadows with spread wings overlapping into a soft-edged roughly round patch, darker in the middle and breaking up into single birds at the edge. Dark grey on a fully transparent background, 512 by 512. No ground texture, no birds themselves, no text.
 ```
 
-#### [ ] 两个特效
+#### [x] 两个特效
 
 | 完成 | 特效 | 文件名 | {内容} | {帧数} | 循环 |
 |---|---|---|---|---|---|
-| [ ] | 鸟群被铜钹惊散 | `flock_scatter.png` | `a tight cluster of small dark birds bursting outward in every direction, wings beating, a few loose feathers drifting, then the frame empty` | 8 | 否 |
-| [ ] | 鸟群啄伤 | `peck.png` | `several small dark beaks darting down at one spot, with tiny red flecks and a few feathers` | 6 | 否 |
+| [x] | 鸟群被铜钹惊散 | `flock_scatter.png` | `a tight cluster of small dark birds bursting outward in every direction, wings beating, a few loose feathers drifting, then the frame empty` | 8 | 否 |
+| [x] | 鸟群啄伤 | `peck.png` | `several small dark beaks darting down at one spot, with tiny red flecks and a few feathers` | 6 | 否 |
+
+2026-11-30 已交 [512×512 半透明鸟群阴影](art/originals/flock_shadow.png)、[惊散](art/originals/fx/flock_scatter.png)和[啄伤](art/originals/fx/peck.png)。两段特效均为 96×96 单帧横排、单次播放。惊散 8 帧，建议 14 帧/秒，末帧全透明；啄伤 6 帧，建议 16 帧/秒，三枚鸟喙依次刺向同一点。
+
+在 Godot 湖岸预览中按 2×2 格投影阴影，现有五鸟战场图放大后仍可读作一群，本次沿用。对照图左上叠加了四格辅助线，右上为相同镜位下的鸟群，下方为两段逐帧图。待美术复审、3-2 关卡接入。[战场及逐帧对照](art/originals/stymphalus-flock-review.webp)
 
 ### 0.6.4 湖岸布景（四场共用）
 
