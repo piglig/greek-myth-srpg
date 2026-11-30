@@ -371,6 +371,143 @@ Single game prop on transparent background, high overhead 35 degree orthographic
 
 [可敲铜钹](art/originals/cymbal.png)和[冷却铜钹](art/originals/cymbal-rest.png)共用木架和脚点，冷却态的钹面转暗，右下缘留有晃动残影。[敲响声波](art/originals/fx/cymbal_ring.png)从左到右单次播放，六帧各 96×96。敲铜钹（[SVG](art/originals/icons/act_strike.svg)／[PNG](art/originals/icons/act_strike.png)）和落地（[SVG](art/originals/icons/grounded.svg)／[PNG](art/originals/icons/grounded.png)）均附 256×256 透明 PNG，已分别查看 24 像素指令与 14 像素状态小标。
 
+## 0.6 第三章其余四场缺的美术（2026-11-30）
+
+3-2 到 3-4 和试炼 3-T 的规则还没做，玩法以 [19](19-battles.md) 和 [18](18-enemies-bosses.md) 的方案为准。先把要画的东西列出来，美术可以和 3-1 的试玩同时进行。规则做出来后如果有变，在对应条目下补说明。
+
+**先后**：首领铜鹫（0.6.1）和沼地佣兵（0.6.2）是这一章最大的两件新形象，先出；湖岸布景（0.6.4）四场都用，其次；鸟群的零件（0.6.3）和其余（0.6.5）最后。
+
+人物和怪物的六格按 6.1 交，半身像按 6.2，图标套 2.1 的图标模板，特效套 2.2 的特效模板。
+
+### 0.6.1 阿瑞斯的铜鹫（3-4 首领）
+
+占 2×2 格，飞在天上。每回合沿一条直线俯冲，俯冲完落地一回合，**落地那一回合是玩家打它的窗口**，所以落地的样子要一眼看得出"它下来了、能打了"。每三回合下一次羽雨。概念图 `art/direction/stymphalus-bronze-vulture.png` 当参考图一起给。
+
+它和普通的铜羽鸟是同一种鸟，但要一眼分得开：铜羽鸟是金褐色、浅色颈羽、一人高；铜鹫是**暗红铜色**（阿瑞斯的颜色，干血一样的红），颈羽也是暗色，比人大一倍多，翼前缘有一道细亮线，头顶一簇刀片一样竖起的羽冠。
+
+#### [ ] 六格原画 `ares_vulture`
+
+三列是**盘旋、俯冲、落地**，没有行走。落地那一格：双翼半张、拖在地上，胸口起伏，头压低，像在喘气。
+
+```
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same colossal bronze vulture of the war god Ares, more than twice the height of a man, a heavy vulture-like bird of prey with feathers of dark blood-red bronze, every feather a sharpened blade, a thin bright line of light along the leading edge of each wing, a dark ruff and a crest of blade-like feathers standing up on its head, hooked dark bronze beak, eyes like embers, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns hovering with wings spread wide and talons tucked, diving steeply with wings swept back and head thrust forward, landed heavily on the ground with wings half open and dragging, head low and chest heaving, exposed. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+```
+
+#### [ ] 半身像 `portraits/ares_vulture.png`
+
+```
+The colossal bronze vulture of Ares, feathers of dark blood-red bronze each a sharpened blade, a dark ruff, a crest of blade-like feathers on its head, hooked dark bronze beak, eyes like embers, head turned three-quarters toward the viewer. Head and upper body only, three-quarter view. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+```
+
+#### [ ] 三个特效
+
+| 完成 | 特效 | 文件名 | {内容} | {帧数} | 循环 |
+|---|---|---|---|---|---|
+| [ ] | 俯冲划过的轨迹 | `dive_streak.png` | `a long straight streak of dark red-bronze light crossing the frame from left to right, trailing a spray of small sharp bronze sparks that fall and fade` | 8 | 否 |
+| [ ] | 羽雨落地 | `feather_fall.png` | `several sharp bronze feathers falling point-first from the top of the frame and sticking upright into the ground with a small burst of dust, then glinting once` | 10 | 否 |
+| [ ] | 重重落地扬起的尘 | `landing_dust.png` | `a low wide ring of pale dust and a few bronze feathers thrown out sideways along the ground, settling` | 8 | 否 |
+
+#### [ ] 两枚图标
+
+招式说明和预告提示里用。
+
+| 完成 | 名称 | 标识 | {主体} |
+|---|---|---|---|
+| [ ] | 俯冲 | `dive` | `a bird with wings swept back diving down along a straight line` |
+| [ ] | 羽雨 | `feather_rain` | `three sharp feathers falling point-down in a row` |
+
+首领剪影 `boss_bird`（2.1）已有，夺圣物界面沿用。
+
+### 0.6.2 沼地佣兵与队长（3-3）
+
+#### [ ] 沼地佣兵 `marsh_merc`（六格 + 半身像）
+
+凡人，拿**大盾**：正面不吃远程，只能绕到侧面和背后打。盾要大到一眼看出"正面射不进去"：从下巴挡到小腿，盾面上插着两三支没射进去的箭。武器是矛，攻击时从盾上方刺出，盾不放下。灰色披风、宽檐毡帽，和第一章的山贼拉开。
+
+3.2 表里原来写的是小柳条盾，按这里的改。
+
+```
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Greek mercenary spearman of the marshes, mud-stained grey cloak, wide-brimmed felt hat, leather greaves, a huge oblong body shield of wicker faced with ox hide that covers him from chin to shin, two or three arrows stuck in the face of the shield, a long spear, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns standing behind the raised shield, walking with the shield held in front, thrusting the spear forward over the top of the shield while keeping the shield up. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+```
+
+```
+A Greek mercenary spearman of the marshes, weathered face with a short grizzled beard, wide-brimmed felt hat, mud-stained grey cloak, the rim of a huge hide-faced wicker shield at his shoulder. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+```
+
+#### [ ] 佣兵队长 `marsh_merc_leader`（六格 + 半身像）
+
+3-3 的击杀目标，要在一群灰色的佣兵里一眼找到：猩红腰带、推到头顶的旧科林斯盔、络腮胡。他不拿大盾（拿大盾的话这一关就成了磨盾），用弯刀和小圆盾，攻击动作按剑。
+
+```
+Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same hard-bitten Greek mercenary captain in his forties, thick black beard, a battered bronze Corinthian helmet pushed back on top of his head, grey cloak with a scarlet sash across the chest, bronze-scaled leather corslet, a heavy curved kopis sword and a small round bronze shield, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with a heavy downward chop of the kopis. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
+```
+
+```
+A hard-bitten Greek mercenary captain in his forties, thick black beard, a battered bronze Corinthian helmet pushed back on top of his head, grey cloak with a scarlet sash across the chest. Bust portrait from the chest up, three-quarter face, gaze slightly off to one side, calm expression. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+```
+
+#### [ ] 一枚图标
+
+| 完成 | 名称 | 标识 | {主体} |
+|---|---|---|---|
+| [ ] | 大盾（特性：正面不吃远程） | `tower_shield` | `a tall oblong shield seen from the front with two arrows stuck in it` |
+
+#### [ ] 木栅 `palisade.png`（单张）
+
+营地的帐篷、矛架、火盆模型（1.4）直接搬进佣兵营用，不用另画，只缺营地外围的一段木栅。按 0.3.3 的做法烘成立牌，沿营地边上排一圈。
+
+```
+A short section of a rough military palisade, eight sharpened wooden stakes of uneven height lashed together with rope and leaning slightly outward, two diagonal props behind it, seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Ancient Mediterranean gouache illustration, broad colour planes, visible brushwork. Transparent background, the whole thing inside the picture with empty margin on every side. No ground plane, no characters, no text.
+```
+
+### 0.6.3 鸟群的零件（3-2）
+
+鸟群的六格（五只小鸟一团）已有。方案里鸟群占 2×2 格、没有生命，停在谁头上谁就每回合受伤，被铜钹驱散。先把现有的图放大到 2×2 试，太稀的话再出一张更大的群。另外缺：
+
+#### [ ] 鸟群投在地上的影子 `flock_shadow.png`
+
+标出 2×2 的范围：谁站在影子里谁挨啄。从正上方看，透明底，深色半透明。
+
+```
+The shadow of a dense flock of small birds cast on the ground, seen from directly above: many small dark bird-shaped shadows with spread wings overlapping into a soft-edged roughly round patch, darker in the middle and breaking up into single birds at the edge. Dark grey on a fully transparent background, 512 by 512. No ground texture, no birds themselves, no text.
+```
+
+#### [ ] 两个特效
+
+| 完成 | 特效 | 文件名 | {内容} | {帧数} | 循环 |
+|---|---|---|---|---|---|
+| [ ] | 鸟群被铜钹惊散 | `flock_scatter.png` | `a tight cluster of small dark birds bursting outward in every direction, wings beating, a few loose feathers drifting, then the frame empty` | 8 | 否 |
+| [ ] | 鸟群啄伤 | `peck.png` | `several small dark beaks darting down at one spot, with tiny red flecks and a few feathers` | 6 | 否 |
+
+### 0.6.4 湖岸布景（四场共用）
+
+3-1 现在用的是涅墨亚的橄榄树和枯树模型，和湖岸的珍珠灰对不上。像勒拿那样换成画的立牌：每张单件、透明底、同一个角度，按 0.3.3 的做法烘成和人物同一像素密度。配色以[气氛图](art/direction/stymphalus-lake.png)为准。
+
+| 完成 | 东西 | 文件名 | 提示词开头 |
+|---|---|---|---|
+| [ ] | 渔屋 | `lake-hut.png` | `A small fisherman's hut on short wooden stilts at the edge of a lake, walls of bundled reeds, a steep thatched roof, a net hung to dry on a pole beside it, a little wooden ladder,` |
+| [ ] | 湖边的树 | `lake-poplar.png` | `A tall white poplar on a lakeshore, pale silvery bark, a narrow upright crown of grey-green leaves that shows their silver undersides,` |
+| [ ] | 插满铜羽的枯树 | `feather-snag.png` | `A dead lakeshore tree with a bare grey trunk and a few broken branches, dozens of sharp bronze feathers stuck into the bark and branches like thrown knives, glinting,` |
+
+每条后面接：
+
+> …seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Ancient Mediterranean gouache illustration, broad colour planes, visible brushwork. Transparent background, the whole thing inside the picture with empty margin on every side. No ground plane, no characters, no text.
+
+插满铜羽的枯树是这一章特有的东西，告诉玩家这里来过什么。地图外和地图内都可以放。
+
+### 0.6.5 其余
+
+| 完成 | 东西 | 文件 | 说明 |
+|---|---|---|---|
+| [ ] | 铜羽鸟半身像 | `portraits/stymphalian_bird.png` | 回合条和单位卡现在是从战斗小人上裁的头，放大发糊。提示词见下 |
+| [ ] | 「羽刃」图标 | `feather_blade` | 圣物铜羽的主动招式。套图标模板，{主体}为 `a sharp bronze feather flying point-first straight through a small round target` |
+
+```
+A Stymphalian bird, a heavy vulture-like bird of prey with feathers of polished gold-brown bronze each with a sharp edge, a pale ruff round a short thick neck, hooked bronze beak, head turned three-quarters toward the viewer. Head and upper body only, three-quarter view. Ancient Mediterranean gouache illustration, broad rich earthy color planes, visible brushwork, soft warm side light. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
+```
+
+试炼 3-T「三人渡湖」只用现有的人物和湖岸。渡湖靠什么落脚（栈桥、浮木还是浅滩上的石头）等这一场的规则定了再写。
+
 ---
 
 ## 1. 第一档：第一章现在就缺
@@ -957,7 +1094,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 | [x] | 2 | 赫拉的女祭司 | `priestess of Hera, stern woman in a white robe with a peacock-blue stole, tall diadem, a staff topped with a pomegranate` |
 | [x] | 3 | 铜羽鸟（2026-11-30 重交通过） | `Stymphalian bird, a heavy vulture-like bird of prey as tall as a man, short thick neck with a pale ruff, hooked bronze beak, every feather a plate of polished bronze with sharp edges, bronze talons, wings half raised. Not a heron, not a crane, no long legs, no long neck` |
 | [x] | 3 | 鸟群 | `tight flock of five small dark marsh birds flying as one cluster` |
-| [ ] | 3 | 沼地佣兵 | `Greek mercenary spearman in mud-stained grey cloak, wicker shield, wide-brimmed felt hat` |
+| [ ] | 3 | 沼地佣兵（改为大盾，见 0.6.2） | `Greek mercenary spearman of the marshes, mud-stained grey cloak, wide-brimmed felt hat, a huge hide-faced wicker body shield with arrows stuck in it, a long spear` |
 | [ ] | 4 | 克里特卫兵 | `Minoan palace guard, bare chest, tight waist belt, kilt with a blue wave pattern, tall figure-eight shield and short spear` |
 | [ ] | 4 | 青铜牛像 | `animated bronze statue of a bull, greenish patina, glowing seams at the joints` |
 | [ ] | 4 | 迷宫祭司 | `Cretan labyrinth priest, long layered skirt, bare shoulders, bull-horn headdress, a double axe held upright like a standard` |
