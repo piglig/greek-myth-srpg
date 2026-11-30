@@ -34,6 +34,8 @@ var clinch := 0.0
 var clinch_reach := Vector3.ZERO
 var holding: UnitView
 var impact_side := 0.
+## The Stymphalian birds are drawn as a flock of small ones (bronze_flock.gd), not this sprite.
+var flock: BronzeFlock
 
 func setup(u: UnitState, _tex: Texture2D, _motion: Texture2D) -> void:
 	kind = u.def_id
@@ -74,6 +76,9 @@ func setup(u: UnitState, _tex: Texture2D, _motion: Texture2D) -> void:
 	reaction.material_override=ink
 	reaction.hide()
 	add_child(reaction)
+	if kind=="stymphalian_bird" and ResourceLoader.exists("res://art/pixel/stymphalian_bird/flock.png"):
+		flock=BronzeFlock.new(self,float(u.hp)/maxf(1.,u.max_hp))
+		add_child(flock)
 
 func receive_impact(force: Vector3, severity: float, source: String, blocked: bool):
 	var heavy := severity>=.24 or source in ["gore","pounce","club","fall"]
@@ -109,6 +114,7 @@ func _process(dt: float):
 		# Each bird keeps its own beat, so a group of them does not rise and sink as one.
 		var beat := _time*2.2 + float(absi(unit_id.hash())%628)/100.
 		var lift := (30. + 4.*sin(beat) if kind == "stymphalian_bird" else 1.8*sin(_time*4.2))*air
+		air_lift = flock.lift(air) if flock else lift*_sprite.pixel_size
 		if kind == "stymphalian_bird":
 			rest_pose = 1 if air > .5 else 0
 			# Wings spread are wider than a cell: a little smaller in the air, so neighbours do not
@@ -123,10 +129,9 @@ func _process(dt: float):
 				shadow.position.y = surface+.012
 			_disc.position.y = surface+.02
 			if has_node("Caster"):
-				(get_node("Caster") as Node3D).position.y = sprite_height*.49 + lift*_sprite.pixel_size
+				(get_node("Caster") as Node3D).position.y = sprite_height*.49 + air_lift
 		_sprite.offset.y = 112.*_art_scale + lift
 		reaction.offset.y = 52. + lift
-		air_lift = lift*_sprite.pixel_size
 	super._process(dt)
 	if air_scale != 1.:
 		# After the turn's squash, which sets the width afresh each frame.
@@ -416,6 +421,10 @@ func start_fall(from_frame := 0.) -> void:
 
 
 func finish_fall() -> void:
+	if flock:
+		await flock.drop_all()
+		hide()
+		return
 	if fall_sheet == null:
 		fade_out()
 		return

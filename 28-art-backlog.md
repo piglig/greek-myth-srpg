@@ -92,6 +92,37 @@
 - 3-1 铜钹：烘成立牌，和人物同一像素密度，敲过换成暗的那张；敲响时播放新的声波特效；指令图标换成敲铜钹；「落地」加进单位头顶的状态小标。
 - 焦土：退回期间先用这一版（至少不显格子）。游戏读取的 `ash.webp` 原来存成了无损，1.18 MB，已改成和同组一样的有损压缩（约 100 KB）。
 
+## 0.1.3 第四批复审与接入：明亮壁画风（2026-11-30）
+
+三组样张、铜羽鸟 A 案的动作表和头像、鸟王、第一章四张场景原画、勒拿五张地表逐张看过；原画看了透明边和格内位置，接进去的在 1-1、2-4、3-1 实机截图核对。
+
+| 项 | 结论 | 说明 |
+|---|---|---|
+| 主角六格样张 | 通过，作人物画风标准 | 红绳、矛、圆盾都在，一眼认得出。**还不能单独接入**：游戏里的主角由六格之外的五套图一起烘出（行走、攻击、转身、专招、举盾），只换六格会在一个动作里混两种画风。等 0.8.3 主角那一行的全套 |
+| 石灰岩、崖壁、洞口 | 通过 | 崖壁阴影是蓝紫色的，正是「阴影带颜色」 |
+| 涅墨亚气氛图 | 通过 | 作第一章配色参照；笔触比平涂勾线松，作气氛图没问题 |
+| 村庄道具 | 原画通过 | 1-1 现在用 3D 房屋，这张还没有接入的地方 |
+| 小铜鸟十格（A 案） | 通过，已接入 | 下排应是背面，交来的是朝左的侧面（看得到脸）；游戏里每只约 28 像素，不返工 |
+| 小鸟头像 | 通过 | |
+| 鸟王六格 | 有条件通过 | 轮廓外一圈淡粉白的残底（不透明像素里 7.5% 是这种白，小鸟只有 0.3%），接入 3-4 时我在烘焙里去掉，不必重画。羽冠画成一根根细毛、身上细节也多，比小鸟写实；它占 2×2 格，进游戏看过再定要不要改 |
+| 鸟王头像 | 通过 | 羽冠同样是细毛，头像尺寸大，不明显 |
+| 干岸、林地、岸壁 | 通过 | 岸壁的橙色条纹抢眼，在水边读成分层砂岩，可以 |
+| 湿泥 | **退回** | 灰褐的软写实泥地夹青绿水洼，正是这次要去掉的土灰；水洼大小、间距太匀，平铺看得出 |
+| 焦土 | **退回（改色）** | 明暗起伏解决了，但底色仍是灰褐，平铺有斜向条纹 |
+
+两件退回的提示词已改，见 0.3.3。
+
+**已接入游戏的**：
+
+- 铜羽鸟：`art/tools/bake_bronze_flock.py` 把十格缩成每格 48 像素，颜色吸回原画自己的十种（直接缩小会把金和青条纹混成橄榄绿），外加一圈深色勾边。`prototype/view/bronze_flock.gd` 每个单位画四只：天上排楔形，各自错开节拍扇翅（举、平、压、平）；生命每少四分之一掉下一只；被铜钹震下来就挤在一起站着；出手时俯冲；被打中时散开再收拢；全灭时剩下的一只只掉下去。旧秃鹫的图集不再显示。[状态截图](art/direction/fresco-samples/review/3-1-flock-states.webp)：上面一群剩两只，中下两群落地。
+- 渲染（0.8.1）：[1-1](art/direction/fresco-samples/review/render-1-1-before-after.webp)、[2-4](art/direction/fresco-samples/review/render-2-4-before-after.webp)、[3-1](art/direction/fresco-samples/review/render-3-1-before-after.webp) 改前改后。
+  - 环境光（即阴影的颜色）从蓝灰改成群青，日光改成暖白。
+  - 第一章地面不再把石灰岩的颜色抽掉四成；地图外的压暗从灰绿改成蓝紫。
+  - 勒拿地表按原画的颜色显示，只保留把沙地粉色转向蜜色的校正。
+  - 湖岸不再用 ambientCG 照片，先借勒拿的画，提亮成珍珠白；等 0.8.2 的湖岸地面。
+  - 水：勒拿是青绿，湖是天青，岸边浪花是白的。
+  - 立牌去掉 0.9 的压暗。
+
 ## 0.2 第二章新增、暂借图标的六种材料（2026-11-25）
 
 按 2.1 的图标共用提示词出，{主体} 如下。做好后文件名用标识交给我，我把借用关系去掉（材料的借用写在 `prototype/data/tables/goods.json` 的 `art` 一项里；剧毒是直接复制了蛇血的图标文件）。
@@ -212,17 +243,17 @@ A small ruined Greek shrine on a low stone platform of two worn steps: four slim
 
 > …seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, the whole tree inside the picture with empty margin on every side. No ground plane, no characters, no text.
 
-#### [x] 沼泽的五张地面（各 1024×1024，可平铺）
+#### [ ] 沼泽的五张地面（各 1024×1024，可平铺；湿泥、焦土返工中）
 
 替换现在的三张照片贴图，并补上林地和焦土两种。每条后面接 3.3 的"地表材质共用的后半段"。
 
 | 完成 | 用在哪 | 文件名 | 提示词开头 |
 |---|---|---|---|
 | [x] | 干的岸和沙洲 | `lerna-sand.png` | `Pale grey-brown river sand with faint wind ripples, a few small shells and bits of dry reed.` |
-| [x] | 水边和水底的湿泥 | `lerna-mud.png` | `Dark wet marsh mud, glossy in patches, with small stones, rotting leaves and a few water-filled hollows.` |
+| [ ] | **【返工】** 水边和水底的湿泥（2026-11-30 退回：灰褐写实，水洼太匀） | `lerna-mud.png` | `Wet marsh mud in bright fresco colours: warm ochre and saffron earth with violet-blue shadows, glossy in patches, a few small pale stones and fallen leaves, and pools of clear malachite-green water of very different sizes, scattered unevenly, some close together and some far apart. No grey-brown, no muddy greys, no evenly spaced pools.` |
 | [x] | 陡坎的断面 | `lerna-bank.png` | `A cut earth bank seen face on: horizontal layers of brown clay, grey silt and a band of pebbles, with thin roots hanging out of it.` |
 | [x] | 林地的地面 | `lerna-litter.png` | `Damp forest floor under trees: dark green moss, brown fallen leaves, twigs and a few fern fronds lying flat.` |
-| [ ] | **【返工】** 烧过的焦土（2026-11-26 退回：白灰排成格子；2026-11-30 再退：成了一片平的暗棕） | `lerna-ash.png` | `Burnt ground after a brush fire, in the same flat bright fresco style as the other marsh grounds: black ash and grey cinders in uneven patches, scattered charred twigs, pale flecks of white ash of different sizes, dense in some places and absent in others, with clear light and dark variation across the ground. No repeating pattern, no rows, not a flat even colour.` |
+| [ ] | **【返工】** 烧过的焦土（2026-11-26 退回：白灰排成格子；2026-11-30 上午退：一片平的暗棕；2026-11-30 下午退：明暗对了，颜色还是灰褐，有斜纹） | `lerna-ash.png` | `Burnt ground after a brush fire in bright fresco colours: charcoal black and deep blue-violet ash in uneven patches, scattered charred twigs, pale flecks of white ash of different sizes, and a few small glowing vermilion embers, dense in some places and absent in others, with clear light and dark variation across the ground. No grey-brown, no diagonal stripes, no repeating pattern, not a flat even colour.` |
 
 2026-11-30 已随其余四张地表按新方向重交焦土，保留返工标记待复审。白灰呈疏密不一的斑块，炭枝可辨。焦土与林地的原画明度标准差均约 17（8 位灰度），旧焦土约 5。[五张各自 2×2 平铺](art/direction/fresco-samples/review/lerna-five-tiled.webp)按干岸、湿泥、岸壁、林地、焦土从左向右排列。[2-4 烧前与烧后](art/direction/fresco-samples/review/lerna-2-4-before-after.webp)取自同一机位，火油罐引燃林地后经过两回合。
 
@@ -497,7 +528,7 @@ The shadow of a dense flock of small birds cast on the ground, seen from directl
 
 秃鹫那一版不用了：一只一人高的大鸟在格子上方不像在飞，几只挨着就叠成一摞，样子也不好看。改成**一个单位是一小群小铜鸟**（规则不变，设计见 [18](18-enemies-bosses.md) 第 3 章）：每群 4 只，在自己那格上空飞；生命每少四分之一掉下去一只；被铜钹震下来时整群落在地上挤成一团。首领是同一种鸟的巨型版本「铜羽鸟王」。3-2 的「鸟群」机关改叫「鸟云」，用深色的普通小鸟，和铜鸟在颜色上分开。
 
-3-1 目前沿用秃鹫的战场动作。新的单鸟动作原画已交，四鸟编队播放待接入。
+2026-11-30 新的小铜鸟已接入 3-1，一个单位画四只（见 0.1.3），秃鹫那一版不再显示。
 
 **怎么设计**（按 [26](26-art-bible.md)「明亮的神话色彩」）：不从现实里的鸟出发。斯廷法利斯湖的鸟是战神阿瑞斯的鸟，吃人，射出来的羽毛是铜做的。所以它应该一看就是"战争长了翅膀"：
 
@@ -574,7 +605,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 The colossal king of the Stymphalian birds: {鸟}, but huge, a great transverse helmet crest of vermilion, a large round shield on its breast painted with the war god's emblem, head turned three-quarters toward the viewer. Not a real bird species, not a vulture, not a heron or crane, no realistic feathers or scales. Head and upper body only, three-quarter view. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
 
-2026-11-30 已交[小铜鸟十格](art/originals/bronze_bird.png)、[小鸟头像](art/originals/portraits/stymphalian_bird.png)、[鸟王六格](art/originals/bird_king.png)和[鸟王头像](art/originals/portraits/bird_king.png)。[约 24 像素的扇翅循环](art/direction/fresco-samples/review/bronze-bird-wingbeat.gif)并列显示正背两个方向，按举翼、平展、压翼、平展循环。两张头像已按圆章裁切，动作原画待复审。
+2026-11-30 已交[小铜鸟十格](art/originals/bronze_bird.png)、[小鸟头像](art/originals/portraits/stymphalian_bird.png)、[鸟王六格](art/originals/bird_king.png)和[鸟王头像](art/originals/portraits/bird_king.png)。[约 24 像素的扇翅循环](art/direction/fresco-samples/review/bronze-bird-wingbeat.gif)并列显示正背两个方向，按举翼、平展、压翼、平展循环。两张头像已按圆章裁切。复审见 0.1.3：小鸟通过并已接入；鸟王有白边（烘焙时去）、羽冠偏写实，接入 3-4 时再看。
 
 #### [ ] 0.7.5 其余
 
@@ -603,7 +634,7 @@ The colossal king of the Stymphalian birds: {鸟}, but huge, a great transverse 
 
 [1-1 焚村试镜](art/direction/fresco-samples/review/1-1-hero.webp)用样张主角和石灰岩地表。3-1 在同一机位、同一格上比较[A 案](art/direction/fresco-samples/review/3-1-ares.webp)、[B 案](art/direction/fresco-samples/review/3-1-forge.webp)、[C 案](art/direction/fresco-samples/review/3-1-vase.webp)，[原尺寸局部](art/direction/fresco-samples/review/birds-at-24px.png)中每只鸟宽 24 像素。这批是静态样张试镜。
 
-#### 0.8.1 我这边：渲染（不用等美术）
+#### [x] 0.8.1 我这边：渲染（2026-11-30 已改，见 0.1.3）
 
 2026-11-30 查到画面里把颜色压灰的几处，和样张一起改，改完截图对比：
 
@@ -621,7 +652,7 @@ The colossal king of the Stymphalian birds: {鸟}, but huge, a great transverse 
 |---|---|---|---|
 | [x] | 第一章地面 | [石灰岩](art/originals/limestone.png)、[崖壁](art/originals/cliff.png)、[村庄道具](art/originals/village.png)、[洞口](art/originals/cave.png) | 石灰岩沿用定稿。本轮复核通过。崖壁在 1-1 的亮地面下能读出岩层和高差，村庄废屋、断车、酒瓮缩小后轮廓分明，洞口在浅岩层之中清楚可辨。战场读取的两张地形 WebP 已同步，见[1-1 地形实机截图](art/direction/fresco-samples/review/1-1-terrain.webp)。 |
 | [x] | 勒拿五张地面 | [五张地表原画](art/originals/lerna-terrain/) | 已同步游戏贴图；焦土返工待复审，见 0.3.3 的 2-4 对比图。 |
-| [ ] | 湖岸地面 | `stymphalus-silt.png`，另替掉 ambientCG 的三张照片 | 珍珠白的湖岸、天青的水 |
+| [ ] | 湖岸地面 | `stymphalus-silt.png`，另替掉 ambientCG 的三张照片 | 珍珠白的湖岸、天青的水。照片已经不用了，先借勒拿的画提亮；水已改成天青 |
 | [ ] | 勒拿的神龛和三棵树 | `lerna-shrine.png`、`marsh-willow.png`、`marsh-alder.png`、`marsh-snag.png` | |
 | [ ] | 许德拉的身体 | `hydra_body.png` | 和许德拉一起改 |
 | [ ] | 铜钹两态 | `cymbal.png`、`cymbal-rest.png` | 不要渲染出来的木纹和铜面反光 |
@@ -634,7 +665,7 @@ The colossal king of the Stymphalian birds: {鸟}, but huge, a great transverse 
 
 | 完成 | 谁 | 原图 |
 |---|---|---|
-| [ ] | 主角（含受火、半神、僭神三阶） | `figures.png` 里的主角、`hero-gait.png`、`hero-attack.png`、`hero-turn.png`、`hero-tier1/2/3.png`、`strike-keys.png` |
+| [ ] | 主角（含受火、半神、僭神三阶） | 六格已有（[样张](art/direction/fresco-samples/alkas.png)）。还要按样张的样子重画：`hero-gait.png`（行走 6 帧 × 正背）、`hero-attack.png`（攻击 4 帧 × 正背）、`hero-turn.png`（转身 8 个朝向）、`strike-keys.png` 里主角的两行（专招）、`hero-pixel-study/hero-brace.png`（举盾）。三阶的上色我这边从新图烘，不用画 |
 | [ ] | 阿塔兰忒、赫拉克勒斯、喀戎、美狄亚 | `figures.png`、`heracles-motion.png`、`medea.png` |
 | [ ] | 第一章敌人：劫掠者、弓手、头目、难民 | `bandit.png`、`bandit_archer.png`、`bandit_chief.png`、`refugee.png` |
 | [ ] | 野兽：狼、野猪、狮子 | `beasts.png`、`wolf-gait.png`、`wolf-attack.png` |

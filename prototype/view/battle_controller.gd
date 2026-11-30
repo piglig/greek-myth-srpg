@@ -385,8 +385,10 @@ func _build_scene() -> void:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color("#1b3f6e")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.78, 0.8, 0.88)
-	env.ambient_light_energy = 0.6
+	# What lights the shade: ultramarine, so a shadow keeps its colour instead of going grey
+	# (26-art-bible 明亮的神话色彩).
+	env.ambient_light_color = Color(0.64, 0.70, 1.0)
+	env.ambient_light_energy = 0.62
 	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	var we := WorldEnvironment.new()
 	we.environment = env
@@ -395,6 +397,8 @@ func _build_scene() -> void:
 	sun.basis = Basis.looking_at(-Vector3(-0.25,0.75,0.60).normalized(),Vector3.UP)
 	sun.directional_shadow_max_distance = 70.0
 	sun.light_energy = 1.05
+	# Mediterranean noon: warm white.
+	sun.light_color = Color(1.0, 0.96, 0.82)
 	sun.shadow_enabled = true
 	sun.shadow_opacity = 0.72
 	sun.shadow_blur = 1.6
@@ -2077,6 +2081,8 @@ func _sync_views() -> void:
 		v.set_facing(u.facing)
 		var painted := v as PixelUnit
 		painted.guarding=u.has_status("guard")
+		if painted.flock and u.alive:
+			painted.flock.health=float(u.hp)/maxf(1.,u.max_hp)
 		if u.def_id=="lion" and not painted.falling:
 			painted.set_lion_exposed(u.alive and not u.hidden and u.has_status("stunned") and u.has_status("staggered"))
 	for id in boulder_views:
@@ -3187,12 +3193,15 @@ func _run_capture() -> void:
 			_select("hero")
 			await get_tree().create_timer(3.4).timeout  # past the opening banner
 		"birds":
-			# 3-1 for a capture: two birds drawn as if a cymbal had brought them down, beside the
+			# 3-1 for a capture: two flocks drawn as if a cymbal had brought them down, beside the
 			# ones still flying (the view only; the rules still have them aloft).
 			for id in state.order:
 				var bird := state.unit(id)
 				if bird.def_id == "stymphalian_bird" and bird.pos in [Vector2i(8,5),Vector2i(7,8)]:
 					(unit_views[id] as PixelUnit).grounded = true
+				elif bird.def_id == "stymphalian_bird" and bird.pos == Vector2i(9,3):
+					# And one flock that has lost half its birds.
+					(unit_views[id] as PixelUnit).flock.health = .5
 			await get_tree().create_timer(3.4).timeout
 		"stumps":
 			# 2-5 for a capture only: one head just cut down, one sealed, as the view draws them.

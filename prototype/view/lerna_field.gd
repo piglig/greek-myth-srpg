@@ -85,22 +85,20 @@ func build(battle_grid: BattleGrid, layer_height: float, _village := false, _woo
 	paint.set_shader_parameter("water_level",WATER)
 	paint.set_shader_parameter("floor_marks",floor_picture)
 	ground_paint = paint
-	paint.set_shader_parameter("sand",preload("res://art/thirdparty/ambientcg/sand_color.jpg"))
+	# The small relief that catches the light is still ambientCG's (CC0).
 	paint.set_shader_parameter("sand_relief",preload("res://art/thirdparty/ambientcg/sand_normal.jpg"))
-	paint.set_shader_parameter("mud",preload("res://art/thirdparty/ambientcg/mud_color.jpg"))
 	paint.set_shader_parameter("mud_relief",preload("res://art/thirdparty/ambientcg/mud_normal.jpg"))
-	paint.set_shader_parameter("rock",preload("res://art/thirdparty/ambientcg/rock_color.jpg"))
 	paint.set_shader_parameter("rock_relief",preload("res://art/thirdparty/ambientcg/rock_normal.jpg"))
-	if not pale_lake:
-		# Lerna's own gouache grounds (art/originals/lerna-terrain), forest litter and ash too.
-		paint.set_shader_parameter("painted_floor",true)
-		paint.set_shader_parameter("sand",preload("res://art/original/lerna/sand.webp"))
-		paint.set_shader_parameter("mud",preload("res://art/original/lerna/mud.webp"))
-		paint.set_shader_parameter("rock",preload("res://art/original/lerna/bank.webp"))
-		paint.set_shader_parameter("litter_ground",preload("res://art/original/lerna/litter.webp"))
-		paint.set_shader_parameter("ash_ground",preload("res://art/original/lerna/ash.webp"))
+	# Lerna's own painted grounds (art/originals/lerna-terrain), forest litter and ash too. The
+	# lake uses them as well, paler, until it has its own: its photographs read grey.
+	paint.set_shader_parameter("painted_floor",true)
 	if pale_lake:
-		paint.set_shader_parameter("dry_tint",Color(.70,.70,.70))
+		paint.set_shader_parameter("pearl",.4)
+	paint.set_shader_parameter("sand",preload("res://art/original/lerna/sand.webp"))
+	paint.set_shader_parameter("mud",preload("res://art/original/lerna/mud.webp"))
+	paint.set_shader_parameter("rock",preload("res://art/original/lerna/bank.webp"))
+	paint.set_shader_parameter("litter_ground",preload("res://art/original/lerna/litter.webp"))
+	paint.set_shader_parameter("ash_ground",preload("res://art/original/lerna/ash.webp"))
 	paint.set_shader_parameter("grid_lines",grid_lines)
 	surface.material_override = paint
 	add_child(surface)
@@ -136,9 +134,13 @@ func _lay_water() -> void:
 	paint.set_shader_parameter("level",WATER)
 	paint.set_shader_parameter("waves",preload("res://art/thirdparty/water/waves.png"))
 	paint.set_shader_parameter("caustics",preload("res://art/thirdparty/water/caustics.png"))
+	# Lerna's marsh water is green-blue; the lake at Stymphalus is clear sky blue.
 	if pale_lake:
-		paint.set_shader_parameter("shallows",Vector3(.300,.330,.330))
-		paint.set_shader_parameter("depths",Vector3(.100,.130,.160))
+		paint.set_shader_parameter("shallows",Vector3(.30,.56,.64))
+		paint.set_shader_parameter("depths",Vector3(.05,.24,.44))
+	else:
+		paint.set_shader_parameter("shallows",Vector3(.20,.44,.40))
+		paint.set_shader_parameter("depths",Vector3(.03,.15,.24))
 	sheet.material_override = paint
 	sheet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(sheet)
@@ -374,8 +376,6 @@ func _stand(picture: Texture2D, size: float, point: Vector3, rng: RandomNumberGe
 	prop.pixel_size = STANDEE_PIXEL*size
 	prop.offset.y = picture.get_height()*.5
 	prop.flip_h = rng.randf() < .5
-	# Unlit like a sprite, so a little darker than the paint, to sit with the lit ground.
-	prop.modulate = Color(.9,.9,.88)
 	prop.position = point
 	add_child(prop)
 	if shadow:
