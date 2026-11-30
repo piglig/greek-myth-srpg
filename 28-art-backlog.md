@@ -1067,19 +1067,21 @@ ImageGen 参考图依次为 `portraits/hero.png`、`figures.png`、`pholoe-centa
 
 每人一张人物原画（6.1）加一张半身像（6.2）。下面是原画的提示词；半身像用"Same …"之后的外貌描述加 1.3 的共用后半段。
 
-#### [ ] 代达罗斯（工匠，第 4 章）
+#### [x] 代达罗斯（工匠，第 4 章）
 
 ```
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same aging Greek craftsman and inventor, wiry, balding with a grey fringe, thick dust-covered leather apron, a square wooden frame of tools strapped to his back, a coil of cord and a bronze compass at his belt, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, kneeling to pull a cord taut and set a device. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus equipment fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
-#### [ ] 阿斯忒里俄斯（米诺陶洛斯，第 4 章）
+#### [x] 阿斯忒里俄斯（米诺陶洛斯，第 4 章）
 
 大型，占两格见方。敌我共用这一套原画。
 
 ```
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Minotaur, a huge heavy man's body with a bull's head and wide horns, about twice the bulk of an ordinary warrior, head carried low so the horns form an arch, dark hide on the shoulders, a torn red loincloth, broken shackles on both wrists, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, charging with head lowered and one hoof scraping the ground. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
+
+2026-11-30 第四章两位同伴的美术稿已交，待复审。代达罗斯的[六格](art/originals/daedalus.png)和[半身像](art/originals/portraits/daedalus.png)保留了方形工具架与沾灰围裙，第三列跪地拉线。阿斯忒里俄斯的[六格](art/originals/asterios.png)和[半身像](art/originals/portraits/asterios.png)供敌我共用，第三列压低双角冲撞。两套均按 512×512 逐格检查，另用游戏的 32、74 像素圆章检查肖像。战场动作与第四章关卡接入待制作。[六格、卡面与圆章对照](art/originals/crete-companions-review.webp)
 
 #### [ ] 卡珊德拉（特洛伊的女祭司，第 5 章）
 

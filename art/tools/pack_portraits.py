@@ -23,6 +23,8 @@ FACE = 160
 # name: (centre x, centre y, side), as fractions of the packed picture's width and height
 # (side as a fraction of the width).
 BY_HAND = {
+    'daedalus': (.55, .33, .73),
+    'asterios': (.52, .29, 1.16),
     'idas': (.54, .40, .63),
     'merc_lancer': (.52, .34, .78),
     'merc_archer': (.59, .25, .50),
@@ -62,8 +64,11 @@ def face(im: Image.Image, name: str) -> Image.Image:
         side = round(w * .5)
         cx, cy = (sx / n, sy / n) if n > 300 else ((x0 + x1) / 2, y0 + side * .45)
         cy += side * .04
-    left = min(max(0, round(cx - side / 2)), w - side)
-    top = min(max(0, round(cy - side / 2)), h - side)
+    left, top = round(cx - side / 2), round(cy - side / 2)
+    # An oversized square deliberately adds transparent room for wide horns in a roundel.
+    if side <= min(w, h):
+        left = min(max(0, left), w - side)
+        top = min(max(0, top), h - side)
     return im.crop((left, top, left + side, top + side)).resize((FACE, FACE), Image.Resampling.LANCZOS)
 
 
