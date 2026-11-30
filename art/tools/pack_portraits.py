@@ -23,6 +23,7 @@ FACE = 160
 # name: (centre x, centre y, side), as fractions of the packed picture's width and height
 # (side as a fraction of the width).
 BY_HAND = {
+    'merc_lancer': (.52, .34, .78),
     'merc_archer': (.59, .25, .50),
     'npc_trader': (.60, .25, .50),
     'heracles': (.53, .28, .50),
