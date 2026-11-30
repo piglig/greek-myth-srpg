@@ -224,7 +224,7 @@ A small ruined Greek shrine on a low stone platform of two worn steps: four slim
 | [x] | 林地的地面 | `lerna-litter.png` | `Damp forest floor under trees: dark green moss, brown fallen leaves, twigs and a few fern fronds lying flat.` |
 | [ ] | **【返工】** 烧过的焦土（2026-11-26 退回：白灰排成格子；2026-11-30 再退：成了一片平的暗棕） | `lerna-ash.png` | `Burnt ground after a brush fire, in the same flat bright fresco style as the other marsh grounds: black ash and grey cinders in uneven patches, scattered charred twigs, pale flecks of white ash of different sizes, dense in some places and absent in others, with clear light and dark variation across the ground. No repeating pattern, no rows, not a flat even colour.` |
 
-焦土和其余四张沼泽地面一起按新方向重出（见 0.8），这张单独出没有意义。
+2026-11-30 已随其余四张地表按新方向重交焦土，保留返工标记待复审。白灰呈疏密不一的斑块，炭枝可辨。焦土与林地的原画明度标准差均约 17（8 位灰度），旧焦土约 5。[五张各自 2×2 平铺](art/direction/fresco-samples/review/lerna-five-tiled.webp)按干岸、湿泥、岸壁、林地、焦土从左向右排列。[2-4 烧前与烧后](art/direction/fresco-samples/review/lerna-2-4-before-after.webp)取自同一机位，火油罐引燃林地后经过两回合。
 
 注意第三张"断面"不是从正上方看的，把共用后半段里的 `seen from directly above` 换成 `seen face on`。
 
@@ -497,7 +497,7 @@ The shadow of a dense flock of small birds cast on the ground, seen from directl
 
 秃鹫那一版不用了：一只一人高的大鸟在格子上方不像在飞，几只挨着就叠成一摞，样子也不好看。改成**一个单位是一小群小铜鸟**（规则不变，设计见 [18](18-enemies-bosses.md) 第 3 章）：每群 4 只，在自己那格上空飞；生命每少四分之一掉下去一只；被铜钹震下来时整群落在地上挤成一团。首领是同一种鸟的巨型版本「铜羽鸟王」。3-2 的「鸟群」机关改叫「鸟云」，用深色的普通小鸟，和铜鸟在颜色上分开。
 
-新的鸟交来之前，3-1 先用着秃鹫那一版。
+3-1 目前沿用秃鹫的战场动作。新的单鸟动作原画已交，四鸟编队播放待接入。
 
 **怎么设计**（按 [26](26-art-bible.md)「明亮的神话色彩」）：不从现实里的鸟出发。斯廷法利斯湖的鸟是战神阿瑞斯的鸟，吃人，射出来的羽毛是铜做的。所以它应该一看就是"战争长了翅膀"：
 
@@ -538,7 +538,7 @@ Creature design sheet for a game on a plain chalk-white background, three studie
 | B 锻炉之鸟 | `a small mythic bird forged of bronze by the smith god Hephaestus, the size of a crow, a body of polished gold inlaid with bands of turquoise and lapis-blue enamel in spiral patterns, wings of fanned blade-shaped gold plates, a long gold awl-like beak, a glow of orange forge-fire showing at the joints of its wings, eyes like red embers` |
 | C 陶瓶之鸟 | `a small mythic bird that looks as if it had flown off a painted Greek vase, the size of a crow, flat stylised shapes and patterns, a chalk-white body banded with saffron and vermilion, wings with rows of gold scale patterns and black tips, a long sharp gold beak, a long curling tail, a large almond-shaped eye` |
 
-#### [ ] 0.7.2 单只小铜鸟的动作表 `bronze_bird.png`
+#### [x] 0.7.2 单只小铜鸟的动作表 `bronze_bird.png`
 
 一群里的每只鸟都用这一张，游戏里错开节拍播放，所以只画一只。和六格原画不同的是**横 5 格 × 纵 2 格**（每格正方形，交 2560×1024 最好），上排正面四分之三朝右飞，下排背面四分之三朝左飞。五列：
 
@@ -554,7 +554,7 @@ Creature design sheet for a game on a plain chalk-white background, three studie
 Original PC tactical game sprite atlas on transparent background, precisely 5 columns and 2 rows of equal square cells. The same single creature in all ten cells: {鸟}. It is small in each cell with wide empty margins. Top row front three-quarter view flying toward the right, bottom row rear three-quarter view flying away toward the left. Columns: wings raised high above the back; wings spread level; wings swept down below the body; diving forward and down with the wings folded back and the beak thrust out like a spear; standing on the ground with the wings folded and the head low. In the first three columns of a row the body, head and tail stay in exactly the same place, size and angle; only the wings move. High overhead 35 degree orthographic. Not a real bird species, not a vulture, not a heron or crane, no realistic feathers or scales. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. No text no dividers no backdrop no ground no shadow.
 ```
 
-#### [ ] 0.7.3 半身像 `portraits/stymphalian_bird.png`
+#### [x] 0.7.3 半身像 `portraits/stymphalian_bird.png`
 
 回合条和单位卡用，画一只的头和前半身。
 
@@ -562,7 +562,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 5 co
 One of the Stymphalian birds: {鸟}, head turned three-quarters toward the viewer, beak slightly open. Not a real bird species, not a vulture, not a heron or crane, no realistic feathers or scales. Head and upper body only, three-quarter view. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
 
-#### [ ] 0.7.4 首领铜羽鸟王 `bird_king`（六格 + 半身像）
+#### [x] 0.7.4 首领铜羽鸟王 `bird_king`（六格 + 半身像）
 
 3-4 的首领，占 2×2 格，玩法见 0.6.1（特效和图标在那里，不受影响）。同一种鸟的巨型版本，鸟群的将军：比人大一倍多；羽冠换成横着的将军盔冠；胸口的盾更大，画着阿瑞斯的纹章；尾羽像一面战旗；颜色是更深的朱砂红配金。三列是**盘旋、俯冲、落地**；落地那一格双翼半张拖在地上、头压低、胸口起伏，一眼看出"它下来了，能打了"。
 
@@ -573,6 +573,8 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 ```
 The colossal king of the Stymphalian birds: {鸟}, but huge, a great transverse helmet crest of vermilion, a large round shield on its breast painted with the war god's emblem, head turned three-quarters toward the viewer. Not a real bird species, not a vulture, not a heron or crane, no realistic feathers or scales. Head and upper body only, three-quarter view. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. Transparent background, about one tenth empty space above the head. No text, no frame, no border.
 ```
+
+2026-11-30 已交[小铜鸟十格](art/originals/bronze_bird.png)、[小鸟头像](art/originals/portraits/stymphalian_bird.png)、[鸟王六格](art/originals/bird_king.png)和[鸟王头像](art/originals/portraits/bird_king.png)。[约 24 像素的扇翅循环](art/direction/fresco-samples/review/bronze-bird-wingbeat.gif)并列显示正背两个方向，按举翼、平展、压翼、平展循环。两张头像已按圆章裁切，动作原画待复审。
 
 #### [ ] 0.7.5 其余
 
@@ -617,8 +619,8 @@ The colossal king of the Stymphalian birds: {鸟}, but huge, a great transverse 
 
 | 完成 | 东西 | 文件 | 说明 |
 |---|---|---|---|
-| [x] | 第一章地面 | [石灰岩](art/originals/limestone.png)、[崖壁](art/originals/cliff.png)、[村庄道具](art/originals/village.png)、[洞口](art/originals/cave.png) | 石灰岩沿用定稿。崖壁、村庄三件与洞口已重画，待复审。战场读取的两张地形 WebP 已同步，见[1-1 地形实机截图](art/direction/fresco-samples/review/1-1-terrain.webp)。 |
-| [ ] | 勒拿五张地面 | `lerna-terrain/` 五张（焦土的返工并进来） | 铜绿的水、亮的沙洲，不要泥褐 |
+| [x] | 第一章地面 | [石灰岩](art/originals/limestone.png)、[崖壁](art/originals/cliff.png)、[村庄道具](art/originals/village.png)、[洞口](art/originals/cave.png) | 石灰岩沿用定稿。本轮复核通过。崖壁在 1-1 的亮地面下能读出岩层和高差，村庄废屋、断车、酒瓮缩小后轮廓分明，洞口在浅岩层之中清楚可辨。战场读取的两张地形 WebP 已同步，见[1-1 地形实机截图](art/direction/fresco-samples/review/1-1-terrain.webp)。 |
+| [x] | 勒拿五张地面 | [五张地表原画](art/originals/lerna-terrain/) | 已同步游戏贴图；焦土返工待复审，见 0.3.3 的 2-4 对比图。 |
 | [ ] | 湖岸地面 | `stymphalus-silt.png`，另替掉 ambientCG 的三张照片 | 珍珠白的湖岸、天青的水 |
 | [ ] | 勒拿的神龛和三棵树 | `lerna-shrine.png`、`marsh-willow.png`、`marsh-alder.png`、`marsh-snag.png` | |
 | [ ] | 许德拉的身体 | `hydra_body.png` | 和许德拉一起改 |
@@ -1237,7 +1239,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 | [x] | 2 | 沼蛇 | `large marsh water snake, thick mottled olive body, head raised to strike, half coiled` |
 | [x] | 2 | 巨蟹 | `giant marsh crab the size of a shield wall, dark green shell crusted with mud, one oversized claw` |
 | [x] | 2 | 赫拉的女祭司 | `priestess of Hera, stern woman in a white robe with a peacock-blue stole, tall diadem, a staff topped with a pomegranate` |
-| [ ] | 3 | 铜羽鸟（2026-11-30 改成小鸟群，秃鹫这一版停用，见 0.7） | 见 0.7.2 |
+| [x] | 3 | 铜羽鸟（2026-11-30 改成小鸟群，秃鹫这一版停用，见 0.7） | 见 0.7.2 |
 | [x] | 3 | 鸟云（3-2 的机关，原名鸟群） | `tight flock of five small dark marsh birds flying as one cluster` |
 | [ ] | 3 | 沼地佣兵（改为大盾，见 0.6.2） | `Greek mercenary spearman of the marshes, mud-stained grey cloak, wide-brimmed felt hat, a huge hide-faced wicker body shield with arrows stuck in it, a long spear` |
 | [ ] | 4 | 克里特卫兵 | `Minoan palace guard, bare chest, tight waist belt, kilt with a blue wave pattern, tall figure-eight shield and short spear` |
@@ -1268,7 +1270,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 | 完成 | 章 | 首领 | 前半段 |
 |---|---|---|---|
 | [x] | 2 | [许德拉](art/direction/lerna-hydra.png) | `The Hydra of Lerna: a massive serpent body half sunk in a marsh pool with five long necks and heads, each head clearly separate so it can be struck off on its own; one neck stump is a wet glistening open wound, another is a seared matte black ring.` |
-| [ ] | 3 | 铜羽鸟王（原[阿瑞斯的铜鹫](art/direction/stymphalus-bronze-vulture.png)，2026-11-30 改：秃鹫不用了） | 见 0.7.1 和 0.7.4 |
+| [x] | 3 | 铜羽鸟王（原[阿瑞斯的铜鹫](art/direction/stymphalus-bronze-vulture.png)，2026-11-30 改：秃鹫不用了） | 见 0.7.1 和 0.7.4 |
 | [x] | 5 | [美杜莎的两位姐妹](art/direction/gorgon-sisters.png) | `Stheno and Euryale, the two immortal Gorgon sisters: broad-shouldered winged women with tusked faces, snake hair, bronze hands, standing back to back.` |
 | [x] | 6 | [刻耳柏洛斯](art/direction/cerberus.png) | `Cerberus: a hound the size of a house with three distinct heads on three necks, a mane of small snakes, a serpent for a tail, standing before a dark gate.` |
 | [x] | 7 | [伊阿珀托斯](art/direction/tartarus-iapetus.png) | `The Titan Iapetus chained in Tartarus: a colossal kneeling figure of dark stone and iron, each limb held by a chain whose links grow larger toward the wall; a separate notch in the silhouette at each shoulder, wrist and knee marks a place that can be attacked.` |
