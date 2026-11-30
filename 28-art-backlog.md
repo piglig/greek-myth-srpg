@@ -506,7 +506,7 @@ The shadow of a dense flock of small birds cast on the ground, seen from directl
 - 颜色鲜亮：朱砂红、铜金、黑色勾线。不画写实的羽毛质感。
 - 四只一群飞的时候排成楔形，像一支小军队。
 
-#### [ ] 0.7.1 概念图（三张，各单张）
+#### [x] 0.7.1 概念图（三张，各单张）
 
 三个方向各出一张，同一张上画单只飞行、四只成队、落地收翅三个样子。选定后在这里写上选了哪个，下面提示词里的 `{鸟}` 就用那一段。
 
@@ -528,7 +528,7 @@ Creature design sheet for a game on a plain chalk-white background, three studie
 Creature design sheet for a game on a plain chalk-white background, three studies of the same creature: a small mythic bird that looks as if it had flown off a painted Greek vase, the size of a crow, flat stylised shapes and patterns, a chalk-white body banded with saffron and vermilion, wings with rows of gold scale patterns and black tips, a long sharp gold beak, a long curling tail, a large almond-shaped eye. Left: one in flight seen from the side, wings spread. Middle: a small flock of four of them flying together in a tight wedge like a little army, each clearly separate. Right: one standing on the ground with its wings folded. Not a real bird species, not a vulture, not a heron or crane, no realistic feathers or scales. Bright mythic Aegean fresco illustration, flat areas of vivid mineral colour (lapis and azure blue, saffron yellow, vermilion red, malachite green, gold, chalk white) with clean dark outlines and simple ornament, luminous Mediterranean daylight with coloured shadows, no muddy browns or greys, not photorealistic. No text.
 ```
 
-选定的方向：（待定）
+2026-11-30 定稿为 **A 战神之鸟**。0.7.2–0.7.5 统一对照[A 案原画](art/direction/fresco-samples/bronze-bird-ares.png)，提示词中的 `{鸟}` 取下表 A 行。
 
 `{鸟}` 的三段：
 
@@ -589,17 +589,17 @@ The colossal king of the Stymphalian birds: {鸟}, but huge, a great transverse 
 
 **先出样张，定了再批量。**一口气重做几百张，方向偏了全白费。
 
-#### [ ] 0.8.0 样张（三件）
+#### [x] 0.8.0 样张（三件）
 
 | 完成 | 样张 | 用哪条提示词 | 看什么 |
 |---|---|---|---|
-| [ ] | 主角六格 | 1.1 主角那一条，旧图 `art/originals/figures.png` 里的主角当参考 | 人物在新画风下认不认得出是他；红绳、矛、圆盾还在 |
-| [ ] | 一片战场 | 3.3 第一章的地表材质和气氛图，旧图 `art/originals/limestone.png`、`art/direction/nemea.png` 当参考 | 地面够不够亮、够不够干净，单位站上去跳不跳得出来 |
-| [ ] | 一只怪物 | 0.7.1 铜羽鸟的概念图 | 神话感对不对 |
+| [x] | 主角六格 | 1.1 主角那一条，旧图 `art/originals/figures.png` 里的主角当参考 | 人物在新画风下认不认得出是他；红绳、矛、圆盾还在 |
+| [x] | 一片战场 | 3.3 第一章的地表材质和气氛图，旧图 `art/originals/limestone.png`、`art/direction/nemea.png` 当参考 | 地面够不够亮、够不够干净，单位站上去跳不跳得出来 |
+| [x] | 一只怪物 | 0.7.1 铜羽鸟的概念图 | 神话感对不对 |
 
-2026-11-30 三组样张已出，待定稿。主角的[透明六格原画](art/direction/fresco-samples/alkas.png)保留右腕红绳、矛和圆盾。涅墨亚的[石灰岩地表](art/direction/fresco-samples/limestone.png)和[战场气氛图](art/direction/fresco-samples/nemea.png)一起看。铜羽鸟三案各有单只飞行、四只编队和落地收翅三种画面：[A 战神之鸟](art/direction/fresco-samples/bronze-bird-ares.png)、[B 锻炉之鸟](art/direction/fresco-samples/bronze-bird-forge.png)、[C 陶瓶之鸟](art/direction/fresco-samples/bronze-bird-vase.png)。
+2026-11-30 三组样张审核通过，主角与战场以此为画风基准，铜羽鸟采用 A 案。主角的[透明六格原画](art/direction/fresco-samples/alkas.png)保留右腕红绳、矛和圆盾。涅墨亚的[石灰岩地表](art/direction/fresco-samples/limestone.png)和[战场气氛图](art/direction/fresco-samples/nemea.png)一起看。铜羽鸟三案各有单只飞行、四只编队和落地收翅三种画面：[A 战神之鸟](art/direction/fresco-samples/bronze-bird-ares.png)、[B 锻炉之鸟](art/direction/fresco-samples/bronze-bird-forge.png)、[C 陶瓶之鸟](art/direction/fresco-samples/bronze-bird-vase.png)。
 
-[1-1 焚村试镜](art/direction/fresco-samples/review/1-1-hero.webp)用样张主角和石灰岩地表。3-1 在同一机位、同一格上比较[A 案](art/direction/fresco-samples/review/3-1-ares.webp)、[B 案](art/direction/fresco-samples/review/3-1-forge.webp)、[C 案](art/direction/fresco-samples/review/3-1-vase.webp)，[原尺寸局部](art/direction/fresco-samples/review/birds-at-24px.png)中每只鸟宽 24 像素。这批是静态样张试镜，确认画风和鸟形后再按下面的先后批量做。
+[1-1 焚村试镜](art/direction/fresco-samples/review/1-1-hero.webp)用样张主角和石灰岩地表。3-1 在同一机位、同一格上比较[A 案](art/direction/fresco-samples/review/3-1-ares.webp)、[B 案](art/direction/fresco-samples/review/3-1-forge.webp)、[C 案](art/direction/fresco-samples/review/3-1-vase.webp)，[原尺寸局部](art/direction/fresco-samples/review/birds-at-24px.png)中每只鸟宽 24 像素。这批是静态样张试镜。
 
 #### 0.8.1 我这边：渲染（不用等美术）
 
@@ -617,14 +617,14 @@ The colossal king of the Stymphalian birds: {鸟}, but huge, a great transverse 
 
 | 完成 | 东西 | 文件 | 说明 |
 |---|---|---|---|
-| [ ] | 第一章地面 | `limestone.png`、`cliff.png`、`village.png`、`cave.png` | 亮的石灰岩和白墙 |
+| [x] | 第一章地面 | [石灰岩](art/originals/limestone.png)、[崖壁](art/originals/cliff.png)、[村庄道具](art/originals/village.png)、[洞口](art/originals/cave.png) | 石灰岩沿用定稿。崖壁、村庄三件与洞口已重画，待复审。战场读取的两张地形 WebP 已同步，见[1-1 地形实机截图](art/direction/fresco-samples/review/1-1-terrain.webp)。 |
 | [ ] | 勒拿五张地面 | `lerna-terrain/` 五张（焦土的返工并进来） | 铜绿的水、亮的沙洲，不要泥褐 |
 | [ ] | 湖岸地面 | `stymphalus-silt.png`，另替掉 ambientCG 的三张照片 | 珍珠白的湖岸、天青的水 |
 | [ ] | 勒拿的神龛和三棵树 | `lerna-shrine.png`、`marsh-willow.png`、`marsh-alder.png`、`marsh-snag.png` | |
 | [ ] | 许德拉的身体 | `hydra_body.png` | 和许德拉一起改 |
 | [ ] | 铜钹两态 | `cymbal.png`、`cymbal-rest.png` | 不要渲染出来的木纹和铜面反光 |
 | [ ] | 营地和地标模型的贴图 | `prototype/art/camp/camp-pigments.jpg`，`prototype/art/landmarks/` 的模型 | 换贴图即可，模型不动 |
-| [ ] | 各章气氛图 | `art/direction/` 里的章节图 | 以后各章照它配色，所以要先改；第一章的 `nemea.png` 在样张里 |
+| [ ] | 各章气氛图 | `art/direction/` 里的章节图 | 以后各章照它配色，所以要先改；第一章的[涅墨亚气氛图](art/direction/nemea.png)已采用定稿 |
 
 #### [ ] 0.8.3 人物（六格原画，第二批）
 
