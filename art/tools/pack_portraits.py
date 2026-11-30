@@ -26,6 +26,7 @@ BY_HAND = {
     'merc_archer': (.59, .25, .50),
     'npc_trader': (.60, .25, .50),
     'heracles': (.53, .28, .50),
+    'giant_crab': (.51, .40, .94),
     'marsh_snake': (.68, .22, .55),
     'hydra_head': (.66, .36, .62),
 }
@@ -38,7 +39,7 @@ def face(im: Image.Image, name: str) -> Image.Image:
         fx, fy, fs = BY_HAND[name]
         cx, cy, side = fx * w, fy * h, round(fs * w)
     elif y1 - y0 < h * .8:
-        # Drawn whole and not reaching the bottom (the crab): show all of it.
+        # Show the whole subject when the illustration ends above the bottom edge.
         side = max(x1 - x0, y1 - y0)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     else:
