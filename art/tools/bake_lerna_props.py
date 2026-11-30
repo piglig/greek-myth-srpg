@@ -1,5 +1,4 @@
-"""Bake the painted marsh props into pixel standees: Lerna's shrine, three marsh trees, the
-hydra's coiled body (2-5), and the lake shore's bronze cymbal, ready and resting (3-1).
+"""Bake the painted props of Lerna and Stymphalus into battlefield pixel standees.
 
     python art/tools/bake_lerna_props.py
 
@@ -27,6 +26,9 @@ PROPS = {
     # As tall as a man. Both states share the frame, so they bake to the same size.
     'cymbal': ('cymbal.png', 1.2, 32),
     'cymbal_rest': ('cymbal-rest.png', 1.2, 32),
+    'lake_hut': ('lake-hut.png', 3.4, 40),
+    'lake_poplar': ('lake-poplar.png', 1.85, 32),
+    'feather_snag': ('feather-snag.png', 2.1, 32),
 }
 
 

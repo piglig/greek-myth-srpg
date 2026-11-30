@@ -499,15 +499,17 @@ The shadow of a dense flock of small birds cast on the ground, seen from directl
 
 | 完成 | 东西 | 文件名 | 提示词开头 |
 |---|---|---|---|
-| [ ] | 渔屋 | `lake-hut.png` | `A small fisherman's hut on short wooden stilts at the edge of a lake, walls of bundled reeds, a steep thatched roof, a net hung to dry on a pole beside it, a little wooden ladder,` |
-| [ ] | 湖边的树 | `lake-poplar.png` | `A tall white poplar on a lakeshore, pale silvery bark, a narrow upright crown of grey-green leaves that shows their silver undersides,` |
-| [ ] | 插满铜羽的枯树 | `feather-snag.png` | `A dead lakeshore tree with a bare grey trunk and a few broken branches, dozens of sharp bronze feathers stuck into the bark and branches like thrown knives, glinting,` |
+| [x] | 渔屋 | `lake-hut.png` | `A small fisherman's hut on short wooden stilts at the edge of a lake, walls of bundled reeds, a steep thatched roof, a net hung to dry on a pole beside it, a little wooden ladder,` |
+| [x] | 湖边的树 | `lake-poplar.png` | `A tall white poplar on a lakeshore, pale silvery bark, a narrow upright crown of grey-green leaves that shows their silver undersides,` |
+| [x] | 插满铜羽的枯树 | `feather-snag.png` | `A dead lakeshore tree with a bare grey trunk and a few broken branches, dozens of sharp bronze feathers stuck into the bark and branches like thrown knives, glinting,` |
 
 每条后面接：
 
 > …seen from a high three-quarter angle about 35 degrees, lit softly from the upper left. Ancient Mediterranean gouache illustration, broad colour planes, visible brushwork. Transparent background, the whole thing inside the picture with empty margin on every side. No ground plane, no characters, no text.
 
 插满铜羽的枯树是这一章特有的东西，告诉玩家这里来过什么。地图外和地图内都可以放。
+
+2026-11-30 已交原画和战场立牌，待美术复审。按勒拿布景的像素密度烘制，渔屋为 227×228、白杨为 123×345、铜羽枯树为 140×230。已与 3-1 铜钹按同一比例核对渔网、树冠与铜羽轮廓。关卡摆放待接入。[立牌尺寸对照](art/originals/lake-props-review.png)
 
 ### 0.6.5 其余
 
