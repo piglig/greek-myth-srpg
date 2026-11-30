@@ -316,9 +316,9 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 
 ## 0.5 第三章 3-1 湖岸缺的美术（2026-11-25）
 
-3-1 已经能打。鸟用的是上一版的图（返工见 0.1），湖岸用的是现成的布景。缺下面三样：
+3-1 已经能打。鸟用的是上一版的图（返工见 0.1），湖岸用的是现成的布景。下列三项原稿已于 2026-11-30 交付，待接入 3-1。
 
-#### [ ] 铜钹 `cymbal`（单张，另加一张敲过之后的）
+#### [x] 铜钹 `cymbal`（单张，另加一张敲过之后的）
 
 战场上的机关：一面挂在木架上的铜钹，一人高。现在是一根木杆挂一面铜盘的占位模型。要两张：能敲的（铜色发亮）和刚敲过在歇的（发暗、微微晃动的残影）。
 
@@ -326,7 +326,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 Single game prop on transparent background, high overhead 35 degree orthographic view: a large bronze cymbal as wide as a man's chest hanging by a leather thong from a weathered wooden frame of two posts and a crossbar, a short wooden striker tied to one post, the bronze bright and polished with a faint pattern of concentric rings. Ancient Mediterranean gouache illustration, broad rich earthy color planes, readable silhouette, the whole prop fits in frame with empty margins. No text no ground no backdrop.
 ```
 
-#### [ ] 铜钹敲响的特效 `cymbal_ring.png`
+#### [x] 铜钹敲响的特效 `cymbal_ring.png`
 
 按 2.2 的特效模板出，6 帧，不循环。
 
@@ -334,14 +334,16 @@ Single game prop on transparent background, high overhead 35 degree orthographic
 {内容}: three thin bright bronze-gold rings expanding outward from a centre point one after another, each ring breaking into short arcs as it widens, with a few sharp glints at the start
 ```
 
-#### [ ] 两枚图标
+#### [x] 两枚图标
 
 按 2.1 的图标模板出。
 
 | 完成 | 名称 | 标识 | {主体} |
 |---|---|---|---|
-| [ ] | 敲铜钹（指令） | `act_strike` | `a round cymbal with a short striker held against it and two sound arcs` |
-| [ ] | 落地（状态） | `grounded` | `a bird with folded wings standing on a ground line with a down arrow above it` |
+| [x] | 敲铜钹（指令） | `act_strike` | `a round cymbal with a short striker held against it and two sound arcs` |
+| [x] | 落地（状态） | `grounded` | `a bird with folded wings standing on a ground line with a down arrow above it` |
+
+[可敲铜钹](art/originals/cymbal.png)和[冷却铜钹](art/originals/cymbal-rest.png)共用木架和脚点，冷却态的钹面转暗，右下缘留有晃动残影。[敲响声波](art/originals/fx/cymbal_ring.png)从左到右单次播放，六帧各 96×96。敲铜钹（[SVG](art/originals/icons/act_strike.svg)／[PNG](art/originals/icons/act_strike.png)）和落地（[SVG](art/originals/icons/grounded.svg)／[PNG](art/originals/icons/grounded.png)）均附 256×256 透明 PNG，已分别查看 24 像素指令与 14 像素状态小标。
 
 ---
 
@@ -941,7 +943,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 
 返工：铜羽鸟上一版照旧提示词里的「鹤一样大、长喙」画成了水鸟，和概念图 `art/direction/stymphalus-bronze-vulture.png` 对不上。重出时把这张概念图当参考图一起给。鸟群已通过。
 
-第三章的[铜羽鸟](art/originals/stymphalian_bird.png)和[鸟群](art/originals/marsh_flock.png)各有正面斜视、侧后方两排，每排依次为待机、飞行、攻击。前者以长铜喙和整片翼缘辨认，后者在六个姿势中都保留五只独立的小鸟，整群共占一格。游戏像素帧位于同名的 `prototype/art/pixel/` 子目录。
+2026-11-30 已按[青铜秃鹫概念图](art/direction/stymphalus-bronze-vulture.png)重交[铜羽鸟六格原画](art/originals/stymphalian_bird.png)，待美术复审。上排正面朝右，下排背面朝左，每排依次为半张翼待机、展翼飞行、伸爪俯冲。六格均保留粗短颈、浅色颈羽与层叠铜翼，已用项目切格脚本检查翼尖和爪尖。游戏仍使用上一版铜羽鸟像素帧。[鸟群](art/originals/marsh_flock.png)沿用已通过的五鸟同格稿。
 
 首领的体型和部位各不相同，做到那一章时单独写规格。下面是先出概念图用的提示词（单张立绘，不是六格）：
 
