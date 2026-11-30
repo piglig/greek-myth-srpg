@@ -26,7 +26,7 @@ const ERRORS := {
 	"wounded ally":"负伤的喀戎会自行射击","no such unit": "没有这个单位", "not this unit's phase": "不是它的回合", "already acted": "已经行动过",
 	"cannot move now": "现在不能移动",
 	"unreachable": "到不了", "nothing to undo": "没有可撤销的移动", "unknown skill": "没有这个技能",
-	"on cooldown": "冷却中", "no enemy there": "那里没有敌人",
+	"on cooldown": "冷却中", "no enemy there": "那里没有敌人", "out of reach in the sky": "在天上，够不着",
 	"out of range": "超出射程",
 	"not in line": "不在直线上", "no line of sight": "视线被挡住",
 	"not adjacent": "不相邻", "cannot throw that": "摔不动这个目标", "cannot be healed": "他已经不是凡人的药能治的了",

@@ -7,6 +7,8 @@ var controller: Node  ## battle_controller.gd
 var popups: Array = []  ## {world, text, color, age}
 var marker_hits := {}
 var fall_preview := {}
+## A cymbal the selected unit stands at: {world, text, ready, target}. Drawn as a tag at its foot.
+var cymbal_prompt := {}
 var charge_lanes: Array = []
 var rescue_route: Array[Vector2i] = []
 var rescue_threats: Array[String] = []
@@ -82,6 +84,10 @@ func _draw() -> void:
 		if fall_preview.has("damage"):
 			caption += "  ·  坠落 −%d" % fall_preview.damage
 		_rescue_tag(font,pos+Vector2(0,26*s),caption,fs,Color("#ffcc90"))
+	if not cymbal_prompt.is_empty():
+		# Just below its foot: above it are the heads and bars of whoever stands beside it.
+		var at: Vector2 = controller.world_to_screen(cymbal_prompt.world)+Vector2(0,34*s)
+		_rescue_tag(font,at,cymbal_prompt.text,fs,Color("#f2c35a") if cymbal_prompt.ready else Color("#a89c86"))
 	for lane: Array in charge_lanes:
 		var points := PackedVector2Array()
 		for cell: Vector2i in lane:
@@ -152,8 +158,22 @@ func _draw() -> void:
 		if view == null or not view.visible or u.hidden or (not u.alive and playback_hp.get(id,0) <= 0):
 			continue
 		var foot: Vector2 = controller.world_to_screen(view.position)
-		var top: Vector2 = controller.world_to_screen(view.position+controller.cam_rig.camera.global_basis.y*view.sprite_height)
+		var top: Vector2 = controller.world_to_screen(view.position+controller.cam_rig.camera.global_basis.y*(view.sprite_height+view.air_lift))
 		var h := foot.y-top.y
+		if view.air_lift > .12:
+			# A flier is drawn well above its cell: a faint plumb line from its feet to the ring on
+			# its cell says which one it is over.
+			var ring: Vector2 = controller.world_to_screen(view.position+Vector3.UP*maxf(0.,PixelUnit.WATER_SURFACE-view.position.y))
+			# The figure is lifted along the camera's up, as a standing sprite is drawn, and in its
+			# flying pose the body sits a third of the way up its picture.
+			var feet: Vector2 = controller.world_to_screen(view.position+controller.cam_rig.camera.global_basis.y*(view.air_lift+view.sprite_height*.3))
+			var tint := Color("#e9d6b066")
+			var step := 6.*s
+			var length := ring.distance_to(feet)
+			var at := 0.
+			while at < length:
+				draw_line(feet.lerp(ring,at/length),feet.lerp(ring,minf(1.,(at+step*.5)/length)),tint,1.5*s)
+				at += step
 		bodies[id] = Rect2(top-Vector2(h*.29,0),Vector2(h*.58,h))
 		heads[id] = top-Vector2(0,5*s)
 	var focus: UnitView = controller.unit_views.get(focus_id)

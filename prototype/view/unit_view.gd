@@ -54,6 +54,11 @@ var mirrored_sheet := false
 var unit_id := ""
 var size := 1
 var sprite_height := 0.8  ## world units, used to place overlay bars
+## How far above its cell the figure is drawn (a bird in the air), in world units: bars, picking
+## and effects aimed at the body follow it up.
+var air_lift := 0.0
+## The pose shown when nothing else is asked for: 0, standing; a bird in the air holds 1, flying.
+var rest_pose := 0
 var _art_scale := 1.0
 var _sprite: Sprite3D
 var _disc: MeshInstance3D
@@ -326,7 +331,7 @@ func _process(delta: float) -> void:
 		var slope := -shot.dot(camera.global_basis.y)/maxf(.5,absf(shot.dot(camera.global_basis.x)))
 		_bow_drop = clampf(44.0*slope,-22.,26.)
 		_sprite.set_instance_shader_parameter("bow_drop",_bow_drop)
-	var pose := 0
+	var pose := rest_pose
 	var frame := -1
 	var lean := Vector2.ZERO
 	if walking:

@@ -35,7 +35,7 @@ var _order_toggle: Button
 var _order_summary := ""
 
 const Metrics := preload("res://ui/interface_metrics.gd")
-const HELP := "左键 选择/移动/确认　右键 取消　Q/E 旋转　滚轮 缩放　WASD 平移\nT 威胁范围　Tab 战术视图　P 像素化开关　Z 撤销移动　空格 结束回合　R 重开"
+const HELP := "左键 选择/移动/确认　右键 取消　Q/E 旋转　滚轮 缩放　WASD 平移\nT 威胁范围　Tab 战术视图　P 像素化开关　Z 撤销移动　F 敲铜钹　空格 结束回合　R 重开"
 
 var overlay: BattleOverlay
 var ui_scale := 1.0

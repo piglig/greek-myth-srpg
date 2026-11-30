@@ -360,7 +360,7 @@ func _start_battle(battle_id: String, picks: Dictionary) -> void:
 	if battle_id=="2-S":
 		hud.banner("护送负伤的喀戎到泉边",3.5)
 	if battle_id=="3-1":
-		hud.banner("鸟在天上，近战够不着　·　站到铜钹旁敲响它，近处的鸟落地一回合",4.5)
+		hud.banner("铜羽鸟在天上　·　敲响湖边的铜钹，把它们震下来",3.)
 
 
 # --- Scene construction --------------------------------------------------------
@@ -511,6 +511,12 @@ func _on_key(k: InputEventKey) -> void:
 				return
 			var mat := cam_rig.post.material_override as ShaderMaterial
 			cam_rig.set_post_enabled(not mat.get_shader_parameter("enabled"))
+		KEY_F:
+			# Strike the cymbal the selected unit is standing at (the tag over it says so).
+			var offer: Dictionary = hud.overlay.cymbal_prompt
+			if offer.get("ready",false) and _mode == Mode.IDLE and _selected != "":
+				Soundscape.cue("confirm")
+				_perform({"type":"strike","unit":_selected,"target":offer.target})
 		KEY_Z:
 			if _selected != "" and _mode != Mode.BUSY:
 				_perform({"type": "undo_move", "unit": _selected})
@@ -596,7 +602,9 @@ func _open_menu() -> void:
 	get_tree().paused = true
 
 
-## Unit sprites take priority over the tile under the cursor (sprites stand in front of tiles).
+## What the cursor is on. The ground under it first; a unit standing up in front of that ground
+## (its sprite covers the cells behind it) takes over only where the cursor is on its body, and
+## never from a cell the selected unit could walk to, so moving next to someone stays easy.
 func _pick(screen: Vector2) -> Vector2i:
 	if hud.is_over_panel(screen):
 		return Defs.NO_POS
@@ -606,6 +614,11 @@ func _pick(screen: Vector2) -> Vector2i:
 			var unit := state.unit(id)
 			if rect.has_point(screen) and unit.alive and not unit.hidden:
 				return unit.pos
+	var ground := _pick_ground(screen)
+	if ground != Defs.NO_POS and state.unit_at(ground) != null:
+		return ground
+	if ground != Defs.NO_POS and _mode == Mode.IDLE and _reachable.has(ground):
+		return ground
 	var best_depth := INF
 	var best := Defs.NO_POS
 	for id in state.order:
@@ -613,19 +626,28 @@ func _pick(screen: Vector2) -> Vector2i:
 		if not u.alive or u.hidden:
 			continue
 		var v: UnitView = unit_views[id]
-		var foot := world_to_screen(v.position)
-		var head := world_to_screen(v.position + Vector3(0, v.sprite_height, 0))
-		var half_w := (head.y - foot.y) * -0.35 * (1.3 if u.size > 1 else 1.0)
+		var foot := world_to_screen(v.position + Vector3(0, v.air_lift, 0))
+		var head := world_to_screen(v.position + Vector3(0, v.sprite_height + v.air_lift, 0))
+		# The body, not the whole picture: about a fifth of the height either side of the middle.
+		var half_w := (head.y - foot.y) * -0.2 * (1.3 if u.size > 1 else 1.0)
 		var r := Rect2(Vector2(foot.x - half_w, head.y), Vector2(half_w * 2, foot.y - head.y))
 		if r.has_point(screen):
 			var depth := cam_rig.camera.global_position.distance_to(v.position)
 			if depth < best_depth:
 				best_depth = depth
 				best = u.pos
-	if best != Defs.NO_POS:
-		return best
-	var sub := (screen - _container.position) / shrink
-	return map_view.pick(cam_rig.camera.project_ray_origin(sub), cam_rig.camera.project_ray_normal(sub))
+	return best if best != Defs.NO_POS else ground
+
+
+## The cell of ground under a point of the screen. A ray that runs exactly through a corner of
+## the ground's triangles can slip between them, so a miss is tried again half a pixel over.
+func _pick_ground(screen: Vector2) -> Vector2i:
+	for nudge: Vector2 in [Vector2.ZERO,Vector2(.5,.5),Vector2(-.5,.5)]:
+		var sub := (screen + nudge - _container.position) / shrink
+		var cell := map_view.pick(cam_rig.camera.project_ray_origin(sub), cam_rig.camera.project_ray_normal(sub))
+		if cell != Defs.NO_POS:
+			return cell
+	return Defs.NO_POS
 
 
 func _click(cell: Vector2i) -> void:
@@ -645,8 +667,13 @@ func _click(cell: Vector2i) -> void:
 			var act := _pending.duplicate()
 			act["unit"] = _selected
 			act["target"] = cell
-			if Rules.validate(state, act) == "":
+			var err := Rules.validate(state, act)
+			if err == "":
 				_perform(act)
+			elif at != null and at.team != state.unit(_selected).team:
+				# Say why on the one clicked, so a click is never met with nothing.
+				Soundscape.cue("warning")
+				_popup(at.id,"在天上，够不着" if err == "out of reach in the sky" else EventText.error_text(err),Color("#e8c07a"))
 		Mode.FACING:
 			# Turn toward the cell clicked, then wait there.
 			var u := state.unit(_selected)
@@ -1578,7 +1605,7 @@ func _divine(e: Dictionary, events: Array) -> void:
 
 
 func _effect_origin(unit: UnitView) -> Vector3:
-	return unit.position + Vector3.UP * unit.sprite_height * 0.55 + cam_rig.camera.global_basis.z * 0.28
+	return unit.position + Vector3.UP * (unit.sprite_height * 0.55 + unit.air_lift) + cam_rig.camera.global_basis.z * 0.28
 
 
 func _leap(view: UnitView, landing: Vector3, heavy: bool) -> void:
@@ -2676,6 +2703,7 @@ func _refresh() -> void:
 		u = null
 	_actions = []
 	_reachable.clear()
+	hud.overlay.cymbal_prompt = {}
 	if u != null and _mode != Mode.OVER:
 		if _mode == Mode.TARGET:
 			_show_targets(u)
@@ -2816,6 +2844,11 @@ func _actions_for(u: UnitState) -> Array:
 			for id in state.order:
 				var bird := state.unit(id)
 				if bird.alive and bird.team == Defs.Team.ENEMY and bird.has_trait("flying") and not bird.has_status("grounded") and absi(bird.pos.x-cymbal.pos.x)+absi(bird.pos.y-cymbal.pos.y) <= 3: falls += 1
+			# Standing at it is enough to be told: a tag at its foot says what one key will do.
+			if my_phase and _mode == Mode.IDLE:
+				var caption := ("按 F 敲响铜钹" + ("　·　近处 %d 只落地" % falls if falls > 0 else "　·　3 格内没有鸟")) if why == "" else "铜钹还在响　·　再歇 %d 回合" % int(cymbal.rest)
+				if not can_act and why == "": caption = "这一回合已经行动过"
+				hud.overlay.cymbal_prompt = {"world":(_cymbal_views[cymbal.pos] as Node3D).position,"text":caption,"ready":can_act and why == "","target":cymbal.pos}
 			out.append({"group":"skill","label":"敲铜钹","art":"act_strike","brief":"相邻" if why == "" else "还要歇 %d 回合" % int(cymbal.rest),
 				"words":"敲响铜钹：3 格内还在天上的敌人落地，到这一回合结束前谁都打得到。现在会落下 %d 只。敲过后铜钹要歇 2 回合。" % falls,
 				"kind":"do","action":{"type":"strike","target":cymbal.pos},"enabled":can_act and why == ""})
@@ -2940,7 +2973,10 @@ func _on_hover() -> void:
 				if e.type == "damage" and e.source == "fall" and not hud.overlay.fall_preview.is_empty():
 					hud.overlay.fall_preview.damage = e.amount
 		else:
-			info.append("[color=#e88]不能对其使用：%s[/color]" % EventText.error_text(err))
+			if err == "out of reach in the sky":
+				info.append("[color=#e8c07a]它在天上，矛够不着　·　先敲响铜钹让它落下来，或者换弓箭[/color]")
+			else:
+				info.append("[color=#e88]不能对其使用：%s[/color]" % EventText.error_text(err))
 	elif at != null and at.team == Defs.Team.ENEMY and _mode != Mode.BUSY and hud.enemy_numbers.has(at.id):
 		inspected = at
 		var sim := EnemyAI.simulate(state, at)
@@ -3145,6 +3181,19 @@ func _run_capture() -> void:
 				call["target"] = calls.valid[0]
 				await _perform(call)
 			_select("hero")
+		"cymbal":
+			# 3-1 for a capture: the protagonist steps up beside the cymbal and is told what F does.
+			await _perform({"type":"move","unit":"hero","to":Vector2i(4,4)})
+			_select("hero")
+			await get_tree().create_timer(3.4).timeout  # past the opening banner
+		"birds":
+			# 3-1 for a capture: two birds drawn as if a cymbal had brought them down, beside the
+			# ones still flying (the view only; the rules still have them aloft).
+			for id in state.order:
+				var bird := state.unit(id)
+				if bird.def_id == "stymphalian_bird" and bird.pos in [Vector2i(8,5),Vector2i(7,8)]:
+					(unit_views[id] as PixelUnit).grounded = true
+			await get_tree().create_timer(3.4).timeout
 		"stumps":
 			# 2-5 for a capture only: one head just cut down, one sealed, as the view draws them.
 			for pair: Array in [["head_1",false],["head_4",true]]:

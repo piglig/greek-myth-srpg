@@ -88,23 +88,50 @@ func receive_impact(force: Vector3, severity: float, source: String, blocked: bo
 			impact_side=clampf(force.normalized().dot(cam.global_basis.x),-1.,1.)
 	else: impact_side=0.
 
+## The height of standing water in the marsh and lake fields (lerna_field.gd WATER), a little over.
+const WATER_SURFACE := .05
 ## Set by the battle when a cymbal has brought this flying unit down.
 var grounded := false
 var grounded_fall := 0.
+## How much smaller a flier is drawn while in the air.
+var air_scale := 1.
 
 func react_to_hit(force: Vector3,severity: float):
 	receive_impact(force,severity,"",false)
 
 func _process(dt: float):
-	super._process(dt)
 	if kind == "stymphalian_bird" or kind == "marsh_flock":
-		# The larger bird rides higher; the flock skims the reed tops.
-		var lift := 17. + 2.7*sin(_time*3.1) if kind == "stymphalian_bird" else 1.8*sin(_time*4.2)
-		# Brought down by a cymbal: on the ground, wings folded, until the round is out.
-		grounded_fall = move_toward(grounded_fall,1. if grounded else 0.,dt*5.)
-		lift *= 1.-grounded_fall
+		# Brought down by a cymbal: on the ground, standing (the first pose of its sheet), until
+		# the round is out. Aloft, the bronze bird holds its flying pose well above its cell, rising
+		# and sinking slowly, with its shadow left small on the ground below; the flock skims the reeds.
+		grounded_fall = move_toward(grounded_fall,1. if grounded else 0.,dt*(3. if grounded else 1.6))
+		var air := 1.-grounded_fall
+		# Each bird keeps its own beat, so a group of them does not rise and sink as one.
+		var beat := _time*2.2 + float(absi(unit_id.hash())%628)/100.
+		var lift := (30. + 4.*sin(beat) if kind == "stymphalian_bird" else 1.8*sin(_time*4.2))*air
+		if kind == "stymphalian_bird":
+			rest_pose = 1 if air > .5 else 0
+			# Wings spread are wider than a cell: a little smaller in the air, so neighbours do not
+			# pile into one another.
+			air_scale = lerpf(1.,.84,air)
+			# Over water its cell's floor is the lake bed: shadow and ring go on the water instead,
+			# or nothing under it would say which cell it is over.
+			var surface := maxf(0.,WATER_SURFACE-global_position.y)
+			if has_node("GroundShadow"):
+				var shadow := get_node("GroundShadow") as Node3D
+				shadow.scale = Vector3.ONE*(1.-.38*air)
+				shadow.position.y = surface+.012
+			_disc.position.y = surface+.02
+			if has_node("Caster"):
+				(get_node("Caster") as Node3D).position.y = sprite_height*.49 + lift*_sprite.pixel_size
 		_sprite.offset.y = 112.*_art_scale + lift
 		reaction.offset.y = 52. + lift
+		air_lift = lift*_sprite.pixel_size
+	super._process(dt)
+	if air_scale != 1.:
+		# After the turn's squash, which sets the width afresh each frame.
+		_sprite.scale = Vector3(_sprite.scale.x*air_scale,air_scale,1.)
+		reaction.scale = _sprite.scale
 	if falling or balance_motion!=null:
 		return
 	var cam=get_viewport().get_camera_3d()
