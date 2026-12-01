@@ -1083,19 +1083,21 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 
 2026-11-30 第四章两位同伴的美术稿已交，待复审。代达罗斯的[六格](art/originals/daedalus.png)和[半身像](art/originals/portraits/daedalus.png)保留了方形工具架与沾灰围裙，第三列跪地拉线。阿斯忒里俄斯的[六格](art/originals/asterios.png)和[半身像](art/originals/portraits/asterios.png)供敌我共用，第三列压低双角冲撞。两套均按 512×512 逐格检查，另用游戏的 32、74 像素圆章检查肖像。战场动作与第四章关卡接入待制作。[六格、卡面与圆章对照](art/originals/crete-companions-review.webp)
 
-#### [ ] 卡珊德拉（特洛伊的女祭司，第 5 章）
+#### [x] 卡珊德拉（特洛伊的女祭司，第 5 章）
 
 ```
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Trojan priestess, slender, a long pale veil drawn low over half her forehead, white robe with a narrow purple border, bare arms, both hands empty and held slightly away from her sides, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, raising one open hand in warning while looking past the viewer. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
 
-#### [ ] 美杜莎（戈尔贡，第 5 章）
+#### [x] 美杜莎（戈尔贡，第 5 章）
 
 朝向必须一眼读得出来。
 
 ```
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Gorgon Medusa, a tall woman in a long dark green robe, her hair a dense dark mass of coiled snakes, a single line of pale light along the front of her face, eyes closed in the idle and walking poses, bare feet, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, attacking with the snakes turned toward the target and her eyes wide open. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
+
+2026-12-01 已交第五章卡珊德拉与美杜莎的角色原画，待美术复审。卡珊德拉的[六格](art/originals/cassandra.png)与[半身像](art/originals/portraits/cassandra.png)保留浅色长巾与白袍紫边，警示时举起空掌。美杜莎的[六格](art/originals/medusa.png)与[半身像](art/originals/portraits/medusa.png)保留深绿袍与盘蛇发团，待机和行走闭眼，凝视时睁眼，正背两面的蛇首都转向目标。已按 512×512 逐格核对轮廓、朝向及边缘留白，并用 Godot 检查两人的 32、74 像素头像圆章。战场动作与第五章关卡接入待制作。[六格、半身像与圆章对照](art/originals/aegean-companions-review.webp)
 
 #### [ ] 彭忒西勒亚（亚马逊女王，第 5–7 章）
 
