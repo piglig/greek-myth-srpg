@@ -1179,7 +1179,7 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 |---|---|---|---|
 | [x] | 2 勒拿沼泽 | `Dark wet marsh mud with shallow verdigris-green pools, flattened reeds and a few drowned roots.` | `The swamp of Lerna at dusk: flat verdigris-green water in horizontal bands, vertical reeds, a few broken temple columns standing in the mire, one small bright fire the brightest point in the scene.` |
 | [x] | 3 斯廷法利斯湖 | `Pale grey lakeshore silt with scattered pebbles, dry reed stubble and a few fallen bronze feathers.` | `Lake Stymphalia under a pearl-grey sky: a wooden jetty and a fisherman's hut on the shore, reed beds, a set of bronze clappers on a post, sky and water almost the same colour.` |
-| [ ] | 4 克里特迷宫 | `Worn dark terracotta-red floor slabs with a faint incised spiral pattern and dust in the joints.` | `The labyrinth of Crete: dark red walls folding back on themselves round a black pit, a stone doorway, a horned altar, torches in brackets, a single red thread caught at one corner.` |
+| [x] | 4 克里特迷宫 | `Worn dark terracotta-red floor slabs with a faint incised spiral pattern and dust in the joints.` | `The labyrinth of Crete: dark red walls folding back on themselves round a black pit, a stone doorway, a horned altar, torches in brackets, a single red thread caught at one corner.` |
 | [ ] | 5 爱琴海诸岛 | `White island limestone with wind-blown sand in the hollows and patches of dry sea thrift.` | `An Aegean island shore in hard noon light: white rock, ultramarine sea, a beached ship, a sea cave, and several figures of people turned to stone, backlit, their cloaks all blown the same way.` |
 | [ ] | 6 冥界 | `Ash-grey plain of fine dust with faint pale footprints and thin cracks.` | `The underworld: indigo-black water swallowing the far bank, a ferry with a single amber lantern, a huge dark gate, a grey plain with no horizon.` |
 | [ ] | 7 塔尔塔罗斯 | `Black slate floor split by pressure cracks, a faint glow of molten orange deep in the widest cracks.` | `The pit of Tartarus: dark iron chains crossing a deep shaft on the diagonal, each link larger than the last, a bronze wall, furnace seams glowing near white.` |
@@ -1188,6 +1188,8 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 第二章地表原图见 [勒拿湿泥](art/originals/lerna-mud.png)，黄昏配色与地标布局见 [战场气氛图](art/direction/lerna-marsh.png)。湿泥可四向平铺。沼泽场景按地形格混合泥岸、浅水与深水，水纹在水面移动，岸沿芦苇随风摆动。[场景试镜](art/tools/preview_lerna_marsh.gd)使用常规战斗镜头、1.2 米格距及三名敌人的正式帧，可复查它们在相邻格与转镜后的轮廓。
 
 第三章的[湖岸地表](art/originals/stymphalus-silt.png)可四向平铺，[气氛图](art/direction/stymphalus-lake.png)确定了珍珠灰湖水、渔屋、木栈桥与铜响板的配色。[湖岸试镜](art/tools/preview_stymphalus_lake.gd)中，两种单位各占相邻的一格，常规战斗镜头按默认缩放转动 90°。
+
+2026-12-01 第四章[赤陶地砖](art/originals/crete-terracotta.png)与[克里特迷宫气氛图](art/direction/crete-labyrinth.png)已交，待美术复审。地表为 1024×1024，保留磨浅的螺旋刻纹和砖缝积灰，已检查[四向平铺对照](art/originals/crete-terracotta-review.webp)。游戏用 WebP 已在 Godot 中验证尺寸及 10 级 mipmap。气氛图为 1664×936，沿用章节色稿的暗陶红墙与黑井，用台阶连起三层通道，转角露出红线，祭坛、石门和移动墙滑槽可作关卡布景参考。第四章实景待接入。
 
 地标的三维模型按 1.4 的办法：先出单件参考图，再图生三维。
 
