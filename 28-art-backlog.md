@@ -1109,11 +1109,13 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 
 2026-12-01 已交彭忒西勒亚的[骑兵六格](art/originals/penthesilea.png)与[半身像](art/originals/portraits/penthesilea.png)，待美术复审。三列依次为驻马、快步、伏低骑枪冲锋，上排正面朝右，下排背面朝左。已按 512×512 逐格核对月牙盾位置、持枪手、马蹄和枪尖留白，并用 Godot 检查 32、74 像素圆章。战场动画与决斗关卡待接入。[六格、卡面与圆章对照](art/originals/penthesilea-review.webp)
 
-#### [ ] 俄耳甫斯（歌者，第 6 章前）
+#### [x] 俄耳甫斯（歌者，第 6 章前）
 
 ```
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Thracian singer, a slight young man with long fair hair, pale blue mantle, a tortoiseshell lyre held so that his elbow and the lyre's arms frame a hollow ring, no weapon, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, walking, playing with one hand stilled on the strings and head tilted back. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, full body plus instrument fits within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
+
+2026-12-01 已交俄耳甫斯的[六格原画](art/originals/orpheus.png)与[半身像](art/originals/portraits/orpheus.png)，待美术复审。三列依次为持琴待机、携琴行走和仰头停弦。正背两面的琴身都伸出躯干轮廓，手肘与琴臂之间留空。已检查六格边缘和 Godot 的 32、74 像素圆章。战场动画与关卡接入待制作。[六格、卡面与圆章对照](art/originals/orpheus-review.webp)
 
 ### 3.2 第 2 到第 8 章的敌人和首领
 

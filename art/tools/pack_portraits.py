@@ -23,6 +23,7 @@ FACE = 160
 # name: (centre x, centre y, side), as fractions of the packed picture's width and height
 # (side as a fraction of the width).
 BY_HAND = {
+    'orpheus': (.55, .36, .70),
     'penthesilea': (.58, .38, .74),
     'cassandra': (.56, .38, .73),
     'medusa': (.53, .39, .81),
