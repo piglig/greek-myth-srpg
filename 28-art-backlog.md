@@ -1099,13 +1099,15 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 
 2026-12-01 已交第五章卡珊德拉与美杜莎的角色原画，待美术复审。卡珊德拉的[六格](art/originals/cassandra.png)与[半身像](art/originals/portraits/cassandra.png)保留浅色长巾与白袍紫边，警示时举起空掌。美杜莎的[六格](art/originals/medusa.png)与[半身像](art/originals/portraits/medusa.png)保留深绿袍与盘蛇发团，待机和行走闭眼，凝视时睁眼，正背两面的蛇首都转向目标。已按 512×512 逐格核对轮廓、朝向及边缘留白，并用 Godot 检查两人的 32、74 像素头像圆章。战场动作与第五章关卡接入待制作。[六格、半身像与圆章对照](art/originals/aegean-companions-review.webp)
 
-#### [ ] 彭忒西勒亚（亚马逊女王，第 5–7 章）
+#### [x] 彭忒西勒亚（亚马逊女王，第 5–7 章）
 
 骑兵，按四足单位处理，参考图用半人马那一张。
 
 ```
 Original PC tactical game sprite atlas on transparent background, precisely 3 columns and 2 rows. Same Amazon queen on horseback, a lean warrior woman in a short patterned tunic and trousers, crescent-shaped light shield, long cavalry lance, riding a bay horse with a cropped mane, rider leaning forward along the horse's neck so horse and rider form one long wedge, in all six cells. Top row front three-quarter view facing right, bottom row rear three-quarter view facing away left. Columns idle, trotting, charging with the lance point lowered. High overhead 35 degree orthographic. Ancient Mediterranean gouache illustration, broad rich earthy color planes, distinctive readable silhouette, horse and rider fit within each cell, wide empty gutters. No text no dividers no backdrop or pedestal.
 ```
+
+2026-12-01 已交彭忒西勒亚的[骑兵六格](art/originals/penthesilea.png)与[半身像](art/originals/portraits/penthesilea.png)，待美术复审。三列依次为驻马、快步、伏低骑枪冲锋，上排正面朝右，下排背面朝左。已按 512×512 逐格核对月牙盾位置、持枪手、马蹄和枪尖留白，并用 Godot 检查 32、74 像素圆章。战场动画与决斗关卡待接入。[六格、卡面与圆章对照](art/originals/penthesilea-review.webp)
 
 #### [ ] 俄耳甫斯（歌者，第 6 章前）
 
