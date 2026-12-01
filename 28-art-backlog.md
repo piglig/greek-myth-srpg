@@ -1123,9 +1123,9 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 | [x] | 3 | 铜羽鸟（2026-11-30 重交通过） | `Stymphalian bird, a heavy vulture-like bird of prey as tall as a man, short thick neck with a pale ruff, hooked bronze beak, every feather a plate of polished bronze with sharp edges, bronze talons, wings half raised. Not a heron, not a crane, no long legs, no long neck` |
 | [x] | 3 | 鸟群 | `tight flock of five small dark marsh birds flying as one cluster` |
 | [x] | 3 | 沼地佣兵（改为大盾，见 0.6.2） | `Greek mercenary spearman of the marshes, mud-stained grey cloak, wide-brimmed felt hat, a huge hide-faced wicker body shield with arrows stuck in it, a long spear` |
-| [ ] | 4 | 克里特卫兵 | `Minoan palace guard, bare chest, tight waist belt, kilt with a blue wave pattern, tall figure-eight shield and short spear` |
-| [ ] | 4 | 青铜牛像 | `animated bronze statue of a bull, greenish patina, glowing seams at the joints` |
-| [ ] | 4 | 迷宫祭司 | `Cretan labyrinth priest, long layered skirt, bare shoulders, bull-horn headdress, a double axe held upright like a standard` |
+| [x] | 4 | 克里特卫兵 | `Minoan palace guard, bare chest, tight waist belt, kilt with a blue wave pattern, tall figure-eight shield and short spear` |
+| [x] | 4 | 青铜牛像 | `animated bronze statue of a bull, greenish patina, glowing seams at the joints` |
+| [x] | 4 | 迷宫祭司 | `Cretan labyrinth priest, long layered skirt, bare shoulders, bull-horn headdress, a double axe held upright like a standard` |
 | [ ] | 5 | 塞壬 | `siren, a woman's head and arms on a large seabird's body, grey-white feathers, mouth open in song` |
 | [ ] | 5 | 海盗 | `Aegean pirate, sun-bleached headscarf, bare tattooed arms, hooked boarding knife and a small round shield` |
 | [ ] | 5 | 石卫 | `warrior turned to grey stone and moving again, cracked limestone surface, frozen startled face, stone spear` |
@@ -1135,6 +1135,8 @@ Original PC tactical game sprite atlas on transparent background, precisely 3 co
 | [ ] | 7 | 地生巨人 | `earth-born giant, three times a man's height, rough clay-coloured skin, serpents for legs, carrying a boulder` |
 | [ ] | 7 | 狱卒 | `gaoler of Tartarus, a hulking figure in blackened iron plates, a ring of huge keys, a hooked chain` |
 | [ ] | 8 | 龙牙武士 | `sown warrior sprung from dragon's teeth, bone-white skin, bronze armour grown onto the body like bark, featureless helmet` |
+
+2026-12-01 第四章三名普通敌人的六格原画已交，待美术复审。[克里特卫兵](art/originals/minoan_guard.png)持八字盾和短矛突刺；[青铜牛像](art/originals/bronze_bull.png)抬蹄行进、低头沿直线冲锋，关节留有暖色亮缝；[迷宫祭司](art/originals/labyrinth_priest.png)立起双斧权杖，伸掌号令移墙。三张均为 1536×1024 透明底，上排正面朝右、下排背面朝左。已逐格检查动作、持械方向及角尖、矛尖和杖顶的留白。战场动画与关卡接入待制作。[十八格动作对照](art/originals/crete-enemies-review.webp)
 
 第二章三名普通敌人的六格透明原画位于 `art/originals/`，标识分别为 `marsh_snake`、`giant_crab`、`hera_priestess`。沼蛇从盘身到伸颈探咬，巨蟹横移时收钳、出手时张钳，女祭司始终用右手持石榴杖、左手施福。运行时像素帧位于同名的 `prototype/art/pixel/` 子目录。已在 2-1 地形上用正常游戏镜头核对相邻格占位和转镜后的背面。本项勾选范围为角色美术，正式沼泽遭遇与战斗规则另行实现。
 
